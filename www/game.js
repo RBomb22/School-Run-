@@ -624,10 +624,24 @@
       let ctx = null;
       let wantMusic = false;
 
-      const bgmTrack = new Audio('./menu-music.mp3');
-      bgmTrack.loop = true;
+      const normalPlaylist = ['./menu-music.mp3', './icicle-sprint.mp3'];
+      const mountainTrackSrc = './leap-into-gold.mp3';
+      let normalIndex = 0;
+      let currentTrack = 'normal'; // 'normal' | 'mountain'
+      let repeatMountain = false;
+
+      const bgmTrack = new Audio(normalPlaylist[0]);
+      bgmTrack.loop = false;
       bgmTrack.preload = 'auto';
       bgmTrack.volume = 0.55;
+
+      function loadTrack(src) {
+        if (!bgmTrack.paused) {
+          bgmTrack.pause();
+        }
+        bgmTrack.src = src;
+        try { bgmTrack.currentTime = 0; } catch (e) {}
+      }
 
       function tryPlayBgm() {
         if (!wantMusic || !saveData.musicOn) return;
@@ -640,8 +654,21 @@
 
       bgmTrack.addEventListener('ended', () => {
         if (!wantMusic || !saveData.musicOn) return;
-        try { bgmTrack.currentTime = 0; } catch (e) {}
-        tryPlayBgm();
+        if (currentTrack === 'mountain') {
+          if (repeatMountain) {
+            try { bgmTrack.currentTime = 0; } catch (e) {}
+            tryPlayBgm();
+          } else {
+            currentTrack = 'normal';
+            normalIndex = 0;
+            loadTrack(normalPlaylist[normalIndex]);
+            tryPlayBgm();
+          }
+        } else {
+          normalIndex = (normalIndex + 1) % normalPlaylist.length;
+          loadTrack(normalPlaylist[normalIndex]);
+          tryPlayBgm();
+        }
       });
 
       function pauseBgm(reset = false) {
@@ -687,8 +714,17 @@
         pauseBgm(resetTrack);
       }
 
-      function startMusic() {
+      function startMusic(mode = null) {
         wantMusic = true;
+        if (mode === 'mountain') {
+          repeatMountain = true;
+          if (currentTrack !== 'mountain') {
+            currentTrack = 'mountain';
+            loadTrack(mountainTrackSrc);
+          }
+        } else if (mode === 'menu' || mode === 'house' || mode === 'road') {
+          repeatMountain = false;
+        }
         if (!saveData.musicOn) {
           pauseBgm(false);
           return;
