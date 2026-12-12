@@ -622,9 +622,36 @@
     // =========================================================================
     function createAudioEngine() {
       let ctx = null;
-      let musicTimer = null;
-      let musicMode = 'house';
-      let step = 0;
+      let wantMusic = false;
+
+      const bgmTrack = new Audio('./menu-music.mp3');
+      bgmTrack.loop = true;
+      bgmTrack.preload = 'auto';
+      bgmTrack.volume = 0.55;
+
+      function tryPlayBgm() {
+        if (!wantMusic || !saveData.musicOn) return;
+        if (!bgmTrack.paused) return;
+        const p = bgmTrack.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {});
+        }
+      }
+
+      bgmTrack.addEventListener('ended', () => {
+        if (!wantMusic || !saveData.musicOn) return;
+        try { bgmTrack.currentTime = 0; } catch (e) {}
+        tryPlayBgm();
+      });
+
+      function pauseBgm(reset = false) {
+        if (!bgmTrack.paused) {
+          bgmTrack.pause();
+        }
+        if (reset) {
+          try { bgmTrack.currentTime = 0; } catch (e) {}
+        }
+      }
 
       function ensureCtx() {
         if (!ctx) {
@@ -655,39 +682,25 @@
         osc.stop(now + dur + 0.03);
       }
 
-      const houseMelody = [261.6, 0, 329.6, 0, 392.0, 329.6, 0, 293.7, 261.6, 0, 349.2, 0, 329.6, 0, 293.7, 0];
-      const houseBass   = [130.8, 0, 0, 0, 164.8, 0, 0, 0, 146.8, 0, 0, 0, 130.8, 0, 196.0, 0];
-
-      const roadMelody  = [293.7, 0, 369.9, 440.0, 0, 392.0, 369.9, 0, 329.6, 0, 392.0, 440.0, 493.9, 0, 440.0, 0];
-      const roadBass    = [146.8, 0, 146.8, 0, 196.0, 0, 196.0, 0, 164.8, 0, 164.8, 0, 220.0, 0, 196.0, 0];
-
-      function stopMusic() {
-        if (musicTimer) {
-          clearInterval(musicTimer);
-          musicTimer = null;
-        }
+      function stopMusic(resetTrack = false) {
+        wantMusic = false;
+        pauseBgm(resetTrack);
       }
 
-      function startMusic(mode = 'house') {
-        musicMode = mode;
-        stopMusic();
-        if (!saveData.musicOn) return;
-        const intervalMs = mode === 'mountain' ? 200 : (mode === 'road' ? 240 : 320);
-        musicTimer = setInterval(() => {
-          if (!saveData.musicOn) return;
-          if (!ctx || ctx.state !== 'running') return;
-          const mel = musicMode === 'house' ? houseMelody : roadMelody;
-          const bas = musicMode === 'house' ? houseBass : roadBass;
-          const mNote = mel[step % mel.length];
-          const bNote = bas[step % bas.length];
-          if (mNote) tone(mNote, musicMode === 'house' ? 0.28 : 0.19, 'sine', 0.032);
-          if (bNote) tone(bNote, 0.34, 'triangle', 0.025);
-          step++;
-        }, intervalMs);
+      function startMusic() {
+        wantMusic = true;
+        if (!saveData.musicOn) {
+          pauseBgm(false);
+          return;
+        }
+        tryPlayBgm();
       }
 
       return {
-        unlock() { ensureCtx(); },
+        unlock() {
+          ensureCtx();
+          tryPlayBgm();
+        },
         startMusic,
         stopMusic,
         pickup() {
@@ -4479,7 +4492,6 @@
       state.mode = 'result';
       state.pedaling = false;
       ui.btnPedal.classList.remove('active');
-      audio.stopMusic();
 
       const cfg = LEVELS[state.levelIndex];
       const elapsedSec = cfg.isMountain
@@ -4602,6 +4614,8 @@
               } else {
                 audio.stopMusic();
               }
+            } else if (state.mode !== 'paused' && saveData.musicOn) {
+              audio.startMusic();
             }
           });
         }
@@ -4614,10 +4628,22 @@
     // Prevent iOS Safari pinch-zoom and accidental double-tap zoom on canvas
     document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
     document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
-    document.addEventListener('touchstart', () => audio.unlock(), { passive: true });
+    function handleGestureUnlock(e) {
+      if (e && e.target && e.target.closest && e.target.closest('#btn-music-toggle, #btn-pause-music')) return;
+      audio.unlock();
+    }
+    document.addEventListener('touchstart', handleGestureUnlock, { passive: true });
+    document.addEventListener('pointerdown', handleGestureUnlock, { passive: true });
+    document.addEventListener('keydown', handleGestureUnlock);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && (state.mode === 'house' || state.mode === 'street')) {
-        togglePause(true);
+      if (document.hidden) {
+        if (state.mode === 'house' || state.mode === 'street') {
+          togglePause(true);
+        } else {
+          audio.stopMusic();
+        }
+      } else if (state.mode !== 'paused' && saveData.musicOn) {
+        audio.startMusic();
       }
     });
 
@@ -4625,14 +4651,16 @@
     // 10. MENU, SHOP, HALL OF FAME, SETTINGS, PAUSE & RESULT BUTTONS
     // =========================================================================
     function toggleMusicSetting() {
-      audio.unlock();
       saveData.musicOn = !saveData.musicOn;
       persistSave();
       updateMusicButtons();
       if (!saveData.musicOn) {
         audio.stopMusic();
-      } else if (state.mode === 'house' || state.mode === 'street') {
-        audio.startMusic(state.isMountain ? 'mountain' : (state.mode === 'street' ? 'road' : 'house'));
+      } else {
+        audio.unlock();
+        if (state.mode !== 'paused') {
+          audio.startMusic();
+        }
       }
     }
 
@@ -4641,7 +4669,7 @@
       state.mode = 'menu';
       state.pedaling = false;
       ui.btnPedal.classList.remove('active');
-      audio.stopMusic();
+      audio.startMusic('menu');
       ui.hud.classList.add('hidden');
       ui.pauseOverlay.classList.add('hidden');
       ui.resultOverlay.classList.add('hidden');
