@@ -3999,8 +3999,8 @@
     const keys = {};
     const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
     const houseDrag = { active: false, pointerId: null, startX: 0, startY: 0, dx: 0, dy: 0 };
-    const streetSwipe = { pointerId: null, lastX: 0 };
-    const pedalTouch = { pointerId: null, lastX: 0 };
+    const streetSwipe = { pointerId: null, startX: 0, swiped: false };
+    const pedalTouch = { pointerId: null, startX: 0, swiped: false };
 
     window.addEventListener('keydown', e => {
       keys[e.code] = true;
@@ -4082,7 +4082,8 @@
         houseDrag.dy = 0;
       } else if (state.mode === 'street' && streetSwipe.pointerId === null) {
         streetSwipe.pointerId = e.pointerId;
-        streetSwipe.lastX = e.clientX;
+        streetSwipe.startX = e.clientX;
+        streetSwipe.swiped = false;
       }
     });
 
@@ -4101,11 +4102,11 @@
           houseDrag.dy = 0;
         }
       }
-      if (state.mode === 'street' && e.pointerId === streetSwipe.pointerId) {
-        const diff = e.clientX - streetSwipe.lastX;
+      if (state.mode === 'street' && e.pointerId === streetSwipe.pointerId && !streetSwipe.swiped) {
+        const diff = e.clientX - streetSwipe.startX;
         if (Math.abs(diff) > 38) {
           shiftBikeLane(diff > 0 ? 1 : -1);
-          streetSwipe.lastX = e.clientX;
+          streetSwipe.swiped = true;
         }
       }
     });
@@ -4119,6 +4120,7 @@
       }
       if (e.pointerId === streetSwipe.pointerId) {
         streetSwipe.pointerId = null;
+        streetSwipe.swiped = false;
       }
     }
     window.addEventListener('pointerup', clearPointer);
@@ -4131,7 +4133,8 @@
       e.stopPropagation();
       audio.unlock();
       pedalTouch.pointerId = e.pointerId;
-      pedalTouch.lastX = e.clientX;
+      pedalTouch.startX = e.clientX;
+      pedalTouch.swiped = false;
       ui.btnPedal.setPointerCapture(e.pointerId);
       state.pedaling = true;
       state.pedalBoostTimer = 0.25;
@@ -4140,17 +4143,18 @@
     });
 
     ui.btnPedal.addEventListener('pointermove', e => {
-      if (e.pointerId !== pedalTouch.pointerId) return;
-      const diff = e.clientX - pedalTouch.lastX;
+      if (e.pointerId !== pedalTouch.pointerId || pedalTouch.swiped) return;
+      const diff = e.clientX - pedalTouch.startX;
       if (Math.abs(diff) > 38) {
         shiftBikeLane(diff > 0 ? 1 : -1);
-        pedalTouch.lastX = e.clientX;
+        pedalTouch.swiped = true;
       }
     });
 
     function releasePedal(e) {
       if (e.pointerId !== pedalTouch.pointerId) return;
       pedalTouch.pointerId = null;
+      pedalTouch.swiped = false;
       state.pedaling = false;
       ui.btnPedal.classList.remove('active');
     }
