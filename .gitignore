@@ -1,0 +1,7 @@
+node_modules/
+ios/
+android/
+build/
+original.html
+.DS_Store
+Thumbs.db

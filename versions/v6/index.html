@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="School Run!" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>School Run!</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./vendor/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="speed-lines" aria-hidden="true"></div>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-pill" id="hud-level">Lv 1</div>
+      <div class="hud-pill" id="hud-timer">00:58</div>
+      <button class="hud-pause-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+    </div>
+
+    <div id="house-tasks">
+      <div class="task-chip" data-task="uniform">👕 Uniform</div>
+      <div class="task-chip" data-task="teeth">🪥 Teeth</div>
+      <div class="task-chip" data-task="bag">🎒 Bag</div>
+      <div class="task-chip" data-task="breakfast">🥣 Breakfast</div>
+    </div>
+
+    <div id="street-progress-wrap" class="hidden">
+      <span id="prog-start-icon">🚲</span>
+      <div class="prog-track"><div id="street-prog-fill"></div></div>
+      <span id="prog-end-icon">🏫</span>
+      <div id="street-dist-label">145m</div>
+      <div id="hud-speed">⚡ 20 km/h</div>
+    </div>
+
+    <div id="toast">Ready!</div>
+
+    <div id="joystick-zone">
+      <div id="joystick-knob"></div>
+    </div>
+    <div id="house-hint">Drag anywhere or use joystick to get ready!</div>
+
+    <div id="street-controls" class="hidden">
+      <div class="steer-cluster">
+        <button class="steer-btn" id="btn-left" aria-label="Move Left">◀</button>
+        <button class="steer-btn" id="btn-right" aria-label="Move Right">▶</button>
+      </div>
+      <button id="btn-pedal" aria-label="Pedal Faster">
+        <span style="font-size:24px;">🚴</span>
+        <span>PEDAL</span>
+        <span class="speed-tag">Swipe to steer</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN MENU ==================== -->
+  <div id="menu-overlay" class="overlay">
+    <div class="card">
+      <div class="title-badge">☀️ School Run · ❄️ Snow · 🏔️ Epic Mountain</div>
+      <h1 class="game-title">School Run!</h1>
+      <p class="subtitle">Get ready in the house, hop on your bike &amp; beat the school bell!</p>
+
+      <div class="menu-top-row">
+        <div class="star-pill">⭐ <span id="menu-stars">50</span></div>
+        <div class="icon-row">
+          <button class="btn btn-hof" id="btn-open-hof">🏆 Hall of Fame</button>
+          <button class="btn btn-shop" id="btn-open-shop">🛍️ Shop</button>
+          <button class="btn btn-secondary" id="btn-music-toggle">🔊 Music</button>
+          <button class="btn btn-secondary" id="btn-open-settings" aria-label="Settings and Privacy">⚙️</button>
+        </div>
+      </div>
+
+      <div class="level-list" id="level-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== HALL OF FAME OVERLAY ==================== -->
+  <div id="hof-overlay" class="overlay hidden">
+    <div class="card">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:22px;">🏆 Hall of Fame</h2>
+        <div class="star-pill" style="font-size:13px;">Fastest Runs</div>
+      </div>
+      <p class="subtitle" style="margin-top:-6px;">Your personal best completion time on each level!</p>
+      <div class="hof-list" id="hof-list"></div>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-hof">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHOP OVERLAY ==================== -->
+  <div id="shop-overlay" class="overlay hidden">
+    <div class="card">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:22px;">🛍️ Gear &amp; Hair Shop</h2>
+        <div class="star-pill">⭐ <span id="shop-stars">50</span></div>
+      </div>
+      <div class="shop-tabs">
+        <button class="btn btn-primary" id="tab-bikes">🚲 Bikes</button>
+        <button class="btn btn-secondary" id="tab-hair">💇 Hair (Free)</button>
+        <button class="btn btn-secondary" id="tab-bags">🎒 Bags</button>
+        <button class="btn btn-secondary" id="tab-helmets">🪖 Helmets</button>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-shop">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & PRIVACY OVERLAY ==================== -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="card">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:22px;">⚙️ Settings &amp; Privacy</h2>
+        <div class="star-pill" style="font-size:12px;">v6 · Offline</div>
+      </div>
+      <div class="privacy-box">
+        <strong>Privacy Notice:</strong> School Run! is a completely offline game. It collects <strong>zero personal data</strong>, uses no third-party analytics or ads, and stores your stars, gear, and Hall of Fame times strictly on your own device.
+      </div>
+      <div class="privacy-box">
+        <strong>Controls:</strong><br />
+        • <strong>In House:</strong> Drag anywhere, use the joystick, or WASD / Arrow keys.<br />
+        • <strong>On Bike:</strong> Swipe left/right, tap ◀ ▶, or A/D to steer. Hold PEDAL or Space/W to pedal faster!
+      </div>
+      <button class="btn btn-danger" style="width:100%;" id="btn-reset-save">🗑️ Reset Saved Progress</button>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-settings">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE OVERLAY ==================== -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="card">
+      <h2 style="margin:0;font-size:26px;">⏸️ Game Paused</h2>
+      <div class="btn-row">
+        <button class="btn btn-success" id="btn-resume">▶ Resume</button>
+        <button class="btn btn-secondary" id="btn-pause-music">🔊 Music</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-restart">↻ Restart</button>
+        <button class="btn btn-danger" id="btn-quit">🏠 Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULT OVERLAY ==================== -->
+  <div id="result-overlay" class="overlay hidden">
+    <div class="card">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <div class="record-pill hidden" id="res-new-record">🎆 New Course Record!</div>
+      <h2 style="margin:0;font-size:28px;text-align:center;" id="result-title">Made It On Time!</h2>
+      <p class="subtitle" id="result-msg">Sunnyvale School cheered as you rolled in!</p>
+      <div class="result-stats">
+        <div>
+          <div class="stat-val" id="res-run-time">24.5s</div>
+          <div class="stat-lbl">Run Time</div>
+        </div>
+        <div id="res-time-wrap">
+          <div class="stat-val" id="res-time">00:18</div>
+          <div class="stat-lbl" id="res-time-lbl">Time Left</div>
+        </div>
+        <div>
+          <div class="stat-val" id="res-stars">+1 ⭐</div>
+          <div class="stat-lbl">Stars Earned</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-res-retry">↻ Replay</button>
+        <button class="btn btn-success" id="btn-res-next">Next Level ▶</button>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-res-menu">🏠 Level Select</button>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -62,29 +62,41 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN MENU ==================== -->
-  <div id="menu-overlay" class="overlay">
-    <div class="card">
-      <div class="title-badge">☀️ School Run · ❄️ Snow · 🏔️ Epic Mountain</div>
-      <h1 class="game-title">School Run!</h1>
-      <p class="subtitle">Get ready in the house, hop on your bike &amp; beat the school bell!</p>
-
-      <div class="menu-top-row">
-        <div class="star-pill">⭐ <span id="menu-stars">50</span></div>
-        <div class="icon-row">
-          <button class="btn btn-hof" id="btn-open-hof">🏆 Hall of Fame</button>
-          <button class="btn btn-shop" id="btn-open-shop">🛍️ Shop</button>
-          <button class="btn btn-secondary" id="btn-music-toggle">🔊 Music</button>
-          <button class="btn btn-secondary" id="btn-open-settings" aria-label="Settings and Privacy">⚙️</button>
-        </div>
+  <!-- ==================== MAIN MENU (HOME SCREEN) ==================== -->
+  <div id="menu-overlay" class="overlay menu-bg home-screen">
+    <div class="home-topbar">
+      <div class="star-pill home-star-pill">⭐ <span id="menu-stars">50</span></div>
+      <div class="icon-row">
+        <button class="btn btn-secondary home-icon-btn" id="btn-music-toggle">🔊 Music</button>
+        <button class="btn btn-secondary home-icon-btn" id="btn-open-settings" aria-label="Settings and Privacy">⚙️</button>
       </div>
+    </div>
 
+    <div class="home-dock">
+      <button class="btn btn-success home-btn-play" id="btn-open-levels">▶ PLAY</button>
+      <div class="home-sub-row">
+        <button class="btn btn-shop home-sub-btn" id="btn-open-shop">🛍️ Shop</button>
+        <button class="btn btn-hof home-sub-btn" id="btn-open-hof">🏆 Hall of Fame</button>
+      </div>
+      <div class="home-tip">🏠 Grab all 4 morning items · 🚲 Steer &amp; hold PEDAL to beat the bell!</div>
+    </div>
+  </div>
+
+  <!-- ==================== SELECT LEVEL OVERLAY ==================== -->
+  <div id="levels-overlay" class="overlay menu-bg hidden">
+    <div class="card">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:24px;">🗺️ Select Level</h2>
+        <div class="star-pill">⭐ <span id="levels-stars">50</span></div>
+      </div>
+      <p class="subtitle" style="margin-top:-6px;">Select a level to start your School Run!</p>
       <div class="level-list" id="level-list"></div>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-levels">← Back to Home</button>
     </div>
   </div>
 
   <!-- ==================== HALL OF FAME OVERLAY ==================== -->
-  <div id="hof-overlay" class="overlay hidden">
+  <div id="hof-overlay" class="overlay menu-bg hidden">
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:22px;">🏆 Hall of Fame</h2>
@@ -97,7 +109,7 @@
   </div>
 
   <!-- ==================== SHOP OVERLAY ==================== -->
-  <div id="shop-overlay" class="overlay hidden">
+  <div id="shop-overlay" class="overlay menu-bg hidden">
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:22px;">🛍️ Gear &amp; Hair Shop</h2>
@@ -115,11 +127,11 @@
   </div>
 
   <!-- ==================== SETTINGS & PRIVACY OVERLAY ==================== -->
-  <div id="settings-overlay" class="overlay hidden">
+  <div id="settings-overlay" class="overlay menu-bg hidden">
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:22px;">⚙️ Settings &amp; Privacy</h2>
-        <div class="star-pill" style="font-size:12px;">100% Offline</div>
+        <div class="star-pill" style="font-size:12px;">v6 · Offline</div>
       </div>
       <div class="privacy-box">
         <strong>Privacy Notice:</strong> School Run! is a completely offline game. It collects <strong>zero personal data</strong>, uses no third-party analytics or ads, and stores your stars, gear, and Hall of Fame times strictly on your own device.

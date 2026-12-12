@@ -66,16 +66,16 @@
         id: 1,
         name: 'Sunny Monday',
         desc: 'Flat street · Very light traffic · 145m',
-        timeLimit: 58,
+        timeLimit: 56,
         routeLength: 145,
         hillAmp: 0.0,
         carCount: 2,
         pramCount: 1,
         rampCount: 3,
-        puddleCount: 1,
+        puddleCount: 0,
         carSpeedMult: 0.65,
         crashPenalty: 0.5,
-        stunDuration: 0.65,
+        stunDuration: 0.6,
         rewardStars: 1,
         isSnow: false,
         isMountain: false
@@ -83,17 +83,17 @@
       {
         id: 2,
         name: 'Rolling Tuesday',
-        desc: 'Gentle hills · Busier lanes · 230m',
-        timeLimit: 50,
-        routeLength: 230,
-        hillAmp: 1.5,
-        carCount: 6,
-        pramCount: 3,
+        desc: 'Gentle hills · Busier lanes · 215m',
+        timeLimit: 54,
+        routeLength: 215,
+        hillAmp: 1.4,
+        carCount: 5,
+        pramCount: 2,
         rampCount: 3,
-        puddleCount: 3,
-        carSpeedMult: 0.98,
-        crashPenalty: 1.0,
-        stunDuration: 0.85,
+        puddleCount: 0,
+        carSpeedMult: 0.88,
+        crashPenalty: 0.7,
+        stunDuration: 0.75,
         rewardStars: 2,
         isSnow: false,
         isMountain: false
@@ -101,17 +101,17 @@
       {
         id: 3,
         name: 'Rush Hour Wednesday',
-        desc: 'Steeper hills · Quick traffic · 280m',
-        timeLimit: 52,
-        routeLength: 280,
-        hillAmp: 2.3,
-        carCount: 8,
+        desc: 'Steeper hills · Quick traffic · 265m',
+        timeLimit: 53,
+        routeLength: 265,
+        hillAmp: 2.1,
+        carCount: 7,
         pramCount: 3,
         rampCount: 4,
-        puddleCount: 4,
-        carSpeedMult: 1.12,
-        crashPenalty: 1.0,
-        stunDuration: 0.9,
+        puddleCount: 0,
+        carSpeedMult: 1.04,
+        crashPenalty: 0.9,
+        stunDuration: 0.85,
         rewardStars: 3,
         isSnow: false,
         isMountain: false
@@ -119,17 +119,17 @@
       {
         id: 4,
         name: 'Hilly Thursday',
-        desc: 'Big climbs · Heavy rush · 335m',
-        timeLimit: 55,
-        routeLength: 335,
-        hillAmp: 3.0,
-        carCount: 10,
+        desc: 'Big climbs · Heavy rush · 315m',
+        timeLimit: 52,
+        routeLength: 315,
+        hillAmp: 2.8,
+        carCount: 9,
         pramCount: 4,
         rampCount: 4,
-        puddleCount: 5,
-        carSpeedMult: 1.24,
+        puddleCount: 0,
+        carSpeedMult: 1.18,
         crashPenalty: 1.0,
-        stunDuration: 0.95,
+        stunDuration: 0.9,
         rewardStars: 4,
         isSnow: false,
         isMountain: false
@@ -137,17 +137,17 @@
       {
         id: 5,
         name: 'Final Bell Friday',
-        desc: 'Steep hills · Extreme traffic · 440m',
-        timeLimit: 50,
-        routeLength: 440,
-        hillAmp: 4.2,
-        carCount: 16,
-        pramCount: 7,
-        rampCount: 4,
-        puddleCount: 9,
-        carSpeedMult: 1.55,
-        crashPenalty: 1.5,
-        stunDuration: 1.15,
+        desc: 'Steep hills · Busy Friday rush · 365m',
+        timeLimit: 51,
+        routeLength: 365,
+        hillAmp: 3.4,
+        carCount: 12,
+        pramCount: 5,
+        rampCount: 5,
+        puddleCount: 0,
+        carSpeedMult: 1.3,
+        crashPenalty: 1.2,
+        stunDuration: 0.95,
         rewardStars: 5,
         isSnow: false,
         isMountain: false
@@ -155,16 +155,16 @@
       {
         id: 6,
         name: 'Frosty Morning',
-        desc: '❄️ Snow · Snowmen & snow ploughs · 290m',
-        timeLimit: 48,
-        routeLength: 290,
-        hillAmp: 1.8,
-        carCount: 8,
-        pramCount: 2,
+        desc: '❄️ Snow · Snowmen, ice & snow ploughs · 320m',
+        timeLimit: 50,
+        routeLength: 320,
+        hillAmp: 2.2,
+        carCount: 10,
+        pramCount: 3,
         snowmanCount: 5,
         rampCount: 4,
-        puddleCount: 4,
-        carSpeedMult: 1.08,
+        puddleCount: 5,
+        carSpeedMult: 1.2,
         crashPenalty: 1.0,
         stunDuration: 0.85,
         rewardStars: 5,
@@ -174,17 +174,17 @@
       {
         id: 7,
         name: 'Snowdrift Sprint',
-        desc: '❄️ Snow hills · Busier ploughs & ice · 330m',
-        timeLimit: 47,
-        routeLength: 330,
-        hillAmp: 2.5,
-        carCount: 10,
+        desc: '❄️ Snow hills · Busier ploughs & ice · 365m',
+        timeLimit: 50,
+        routeLength: 365,
+        hillAmp: 2.8,
+        carCount: 12,
         pramCount: 3,
         snowmanCount: 6,
-        rampCount: 4,
-        puddleCount: 5,
-        carSpeedMult: 1.18,
-        crashPenalty: 1.0,
+        rampCount: 5,
+        puddleCount: 0,
+        carSpeedMult: 1.3,
+        crashPenalty: 1.1,
         stunDuration: 0.9,
         rewardStars: 6,
         isSnow: true,
@@ -193,16 +193,16 @@
       {
         id: 8,
         name: 'Snowplough Avenue',
-        desc: '❄️ Heavy snow ploughs · Icy climbs · 375m',
-        timeLimit: 47,
-        routeLength: 375,
-        hillAmp: 3.1,
-        carCount: 12,
-        pramCount: 3,
+        desc: '❄️ Heavy snow ploughs · Icy climbs · 405m',
+        timeLimit: 51,
+        routeLength: 405,
+        hillAmp: 3.4,
+        carCount: 14,
+        pramCount: 4,
         snowmanCount: 7,
-        rampCount: 4,
-        puddleCount: 6,
-        carSpeedMult: 1.28,
+        rampCount: 5,
+        puddleCount: 7,
+        carSpeedMult: 1.4,
         crashPenalty: 1.2,
         stunDuration: 0.95,
         rewardStars: 7,
@@ -212,17 +212,17 @@
       {
         id: 9,
         name: 'Blizzard Rush',
-        desc: '❄️ Steep snowy hills · Fast ploughs · 415m',
-        timeLimit: 46,
-        routeLength: 415,
-        hillAmp: 3.7,
-        carCount: 14,
+        desc: '❄️ Steep snowy hills · Fast ploughs · 445m',
+        timeLimit: 51,
+        routeLength: 445,
+        hillAmp: 4.0,
+        carCount: 16,
         pramCount: 4,
         snowmanCount: 8,
-        rampCount: 5,
-        puddleCount: 7,
-        carSpeedMult: 1.38,
-        crashPenalty: 1.3,
+        rampCount: 6,
+        puddleCount: 8,
+        carSpeedMult: 1.48,
+        crashPenalty: 1.4,
         stunDuration: 1.0,
         rewardStars: 8,
         isSnow: true,
@@ -231,16 +231,16 @@
       {
         id: 10,
         name: 'Arctic Final Bell',
-        desc: '❄️ Ultimate snowstorm challenge · 455m',
-        timeLimit: 46,
-        routeLength: 455,
-        hillAmp: 4.3,
-        carCount: 16,
+        desc: '❄️ Ultimate snowstorm challenge · 485m',
+        timeLimit: 52,
+        routeLength: 485,
+        hillAmp: 4.5,
+        carCount: 18,
         pramCount: 5,
-        snowmanCount: 9,
-        rampCount: 5,
-        puddleCount: 8,
-        carSpeedMult: 1.48,
+        snowmanCount: 10,
+        rampCount: 6,
+        puddleCount: 9,
+        carSpeedMult: 1.56,
         crashPenalty: 1.5,
         stunDuration: 1.05,
         rewardStars: 10,
@@ -335,22 +335,73 @@
       }
     }
 
+    // IndexedDB backup so stars, gear & Hall of Fame records survive even if browser/iOS clears cookies or localStorage
+    function openSaveDB(cb) {
+      try {
+        if (!window.indexedDB) return;
+        const req = window.indexedDB.open('school_run_db', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves');
+        };
+        req.onsuccess = () => cb(req.result);
+      } catch (err) {
+        // Ignore IndexedDB errors in private/restricted modes
+      }
+    }
+
+    function writeIndexedDBSave(jsonStr) {
+      openSaveDB(db => {
+        try {
+          const tx = db.transaction('saves', 'readwrite');
+          tx.objectStore('saves').put(jsonStr, SAVE_KEY);
+        } catch (err) {
+          // Ignore write errors
+        }
+      });
+    }
+
+    function applyParsedSave(parsed) {
+      if (!parsed || typeof parsed !== 'object') return;
+      saveData = Object.assign(saveData, parsed);
+      if (!saveData.bestTimes || typeof saveData.bestTimes !== 'object') saveData.bestTimes = {};
+      if (!Array.isArray(saveData.clearedLevels)) saveData.clearedLevels = [];
+      if (!Array.isArray(saveData.ownedBikes)) saveData.ownedBikes = ['red_cruiser'];
+      if (!Array.isArray(saveData.ownedHair)) saveData.ownedHair = ['short_brown'];
+      if (!Array.isArray(saveData.ownedBags)) saveData.ownedBags = ['classic_red'];
+      if (!Array.isArray(saveData.ownedHelmets)) saveData.ownedHelmets = ['classic_red'];
+    }
+
     function loadSave() {
+      let loadedSync = false;
       try {
         const raw = localStorage.getItem(SAVE_KEY) || readCookieSave();
         if (raw) {
-          const parsed = JSON.parse(raw);
-          saveData = Object.assign(saveData, parsed);
-          if (!saveData.bestTimes || typeof saveData.bestTimes !== 'object') saveData.bestTimes = {};
-          if (!Array.isArray(saveData.clearedLevels)) saveData.clearedLevels = [];
-          if (!Array.isArray(saveData.ownedBikes)) saveData.ownedBikes = ['red_cruiser'];
-          if (!Array.isArray(saveData.ownedHair)) saveData.ownedHair = ['short_brown'];
-          if (!Array.isArray(saveData.ownedBags)) saveData.ownedBags = ['classic_red'];
-          if (!Array.isArray(saveData.ownedHelmets)) saveData.ownedHelmets = ['classic_red'];
+          applyParsedSave(JSON.parse(raw));
+          loadedSync = true;
         }
       } catch (err) {
-        // Fallback to default save state (50 stars)
+        // Fallback to IndexedDB or default save state
       }
+      // Restore from IndexedDB if localStorage/cookie was cleared by the browser/OS
+      openSaveDB(db => {
+        try {
+          const tx = db.transaction('saves', 'readonly');
+          const req = tx.objectStore('saves').get(SAVE_KEY);
+          req.onsuccess = () => {
+            if (!loadedSync && typeof req.result === 'string') {
+              try {
+                applyParsedSave(JSON.parse(req.result));
+                localStorage.setItem(SAVE_KEY, req.result);
+                if (typeof renderMenuLevels === 'function') renderMenuLevels();
+              } catch (e) {}
+            } else if (loadedSync) {
+              // Keep IndexedDB in sync with the loaded save
+              writeIndexedDBSave(JSON.stringify(saveData));
+            }
+          };
+        } catch (err) {}
+      });
     }
     loadSave();
 
@@ -359,11 +410,13 @@
       try {
         localStorage.setItem(SAVE_KEY, jsonStr);
       } catch (err) {
-        // Fallback handled by cookie
+        // Fallback handled by cookie + IndexedDB
       }
       writeCookieSave(jsonStr);
+      writeIndexedDBSave(jsonStr);
     }
 
+    window.addEventListener('beforeunload', persistSave);
     window.addEventListener('pagehide', persistSave);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') persistSave();
@@ -470,27 +523,96 @@
         `;
       }
 
-      let extraHair = '';
-      if (item.style === 'spiky') {
-        extraHair = `<polygon points="42,26 48,8 55,22 62,6 68,22 76,10 80,26" fill="${main}"/>`;
+      // Rich, illustrated cartoon portraits for all 6 hairstyles in the Shop!
+      const cBase = new THREE.Color(item.color);
+      const hi = '#' + cBase.clone().lerp(new THREE.Color(0xffffff), 0.28).getHexString();
+      const lo = '#' + cBase.clone().lerp(new THREE.Color(0x000000), 0.28).getHexString();
+      const outline = item.color === 0x1e293b ? '#64748b' : '#0f172a';
+
+      let backHair = '';
+      let frontHair = '';
+      if (item.style === 'short') {
+        backHair = `<path d="M34 44 C32 16, 46 8, 60 8 C74 8, 88 16, 86 44 Z" fill="${lo}" stroke="${outline}" stroke-width="2.2"/>`;
+        frontHair = `
+          <path d="M35 38 C35 16, 48 10, 60 10 C72 10, 85 16, 85 38 C78 27, 68 25, 60 28 C52 25, 42 27, 35 38 Z" fill="${main}" stroke="${outline}" stroke-width="2"/>
+          <path d="M44 17 Q60 12 75 18 Q62 19 44 17 Z" fill="${hi}" opacity="0.7"/>
+        `;
+      } else if (item.style === 'spiky') {
+        backHair = `<path d="M34 42 C32 22, 42 12, 60 12 C78 12, 88 22, 86 42 Z" fill="${lo}" stroke="${outline}" stroke-width="2"/>`;
+        frontHair = `
+          <path d="M35 38 L37 22 L45 10 L51 20 L59 5 L67 19 L77 9 L81 24 L85 38 C77 27, 68 26, 60 29 C52 26, 43 27, 35 38 Z" fill="${main}" stroke="${outline}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M47 16 L59 9 L64 19 L53 20 Z" fill="${hi}" opacity="0.65"/>
+        `;
       } else if (item.style === 'ponytail') {
-        extraHair = `<circle cx="88" cy="36" r="5" fill="#ec4899"/><ellipse cx="95" cy="48" rx="8" ry="15" transform="rotate(-14 95 48)" fill="${main}"/>`;
+        backHair = `
+          <path d="M80 28 C96 24, 106 38, 101 58 C97 66, 88 64, 86 54 C84 44, 83 36, 78 34 Z" fill="${main}" stroke="${outline}" stroke-width="2"/>
+          <path d="M88 33 C96 36, 98 46, 95 55" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="84" cy="31" r="5.5" fill="#ec4899" stroke="#0f172a" stroke-width="1.8"/>
+          <path d="M34 44 C32 16, 46 8, 60 8 C74 8, 88 16, 86 44 Z" fill="${lo}" stroke="${outline}" stroke-width="2"/>
+        `;
+        frontHair = `
+          <path d="M35 39 C35 16, 48 10, 60 10 C72 10, 85 16, 85 39 C77 26, 66 24, 58 29 C49 24, 41 28, 35 39 Z" fill="${main}" stroke="${outline}" stroke-width="2"/>
+          <path d="M45 16 Q60 11 74 17" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        `;
       } else if (item.style === 'buns') {
-        extraHair = `<circle cx="38" cy="20" r="10" fill="${main}"/><circle cx="82" cy="20" r="10" fill="${main}"/>`;
+        backHair = `
+          <circle cx="35" cy="20" r="12" fill="${main}" stroke="${outline}" stroke-width="2.2"/>
+          <path d="M29 16 Q35 11 41 16" fill="none" stroke="${hi}" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="85" cy="20" r="12" fill="${main}" stroke="${outline}" stroke-width="2.2"/>
+          <path d="M79 16 Q85 11 91 16" fill="none" stroke="${hi}" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <path d="M34 44 C32 16, 46 9, 60 9 C74 9, 88 16, 86 44 Z" fill="${lo}" stroke="${outline}" stroke-width="2"/>
+        `;
+        frontHair = `
+          <path d="M35 38 C35 17, 48 11, 60 11 C72 11, 85 17, 85 38 C76 27, 67 25, 60 28 C53 25, 44 27, 35 38 Z" fill="${main}" stroke="${outline}" stroke-width="2"/>
+          <path d="M46 17 Q60 13 74 17" fill="none" stroke="${hi}" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+        `;
       } else if (item.style === 'curly') {
-        extraHair = `<circle cx="42" cy="22" r="9" fill="${main}"/><circle cx="54" cy="16" r="10" fill="${main}"/><circle cx="67" cy="16" r="10" fill="${main}"/><circle cx="78" cy="22" r="9" fill="${main}"/>`;
+        backHair = `
+          <g fill="${main}" stroke="${outline}" stroke-width="2">
+            <circle cx="35" cy="34" r="11"/>
+            <circle cx="85" cy="34" r="11"/>
+            <circle cx="39" cy="20" r="12"/>
+            <circle cx="81" cy="20" r="12"/>
+            <circle cx="52" cy="14" r="12.5"/>
+            <circle cx="68" cy="14" r="12.5"/>
+            <circle cx="60" cy="12" r="12"/>
+          </g>
+        `;
+        frontHair = `
+          <path d="M37 36 C40 24, 49 22, 54 27 C59 22, 66 22, 71 27 C76 23, 81 26, 83 36 C77 28, 69 27, 60 29 C51 27, 43 28, 37 36 Z" fill="${hi}" opacity="0.55"/>
+        `;
       } else if (item.style === 'bob') {
-        extraHair = `<path d="M35 34 Q32 56 42 60 L45 44 Z" fill="${main}"/><path d="M85 34 Q88 56 78 60 L75 44 Z" fill="${main}"/>`;
+        backHair = `
+          <path d="M31 44 C29 14, 46 8, 60 8 C74 8, 91 14, 89 44 C90 58, 84 66, 76 66 L44 66 C36 66, 30 58, 31 44 Z" fill="${main}" stroke="${outline}" stroke-width="2.2"/>
+        `;
+        frontHair = `
+          <path d="M34 40 C34 15, 47 10, 60 10 C73 10, 86 15, 86 40 C78 27, 69 25, 60 27 C51 25, 42 27, 34 40 Z" fill="${main}" stroke="${outline}" stroke-width="2"/>
+          <path d="M44 17 Q60 12 76 17" fill="none" stroke="${hi}" stroke-width="3.2" stroke-linecap="round" opacity="0.75"/>
+        `;
       }
 
       return `
         <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
-          ${extraHair}
-          <circle cx="60" cy="45" r="22" fill="#fcd5b5" stroke="#0f172a" stroke-width="2"/>
-          <path d="M37 42 C37 22, 83 22, 83 42 C76 31, 44 31, 37 42 Z" fill="${main}"/>
-          <circle cx="52" cy="46" r="2.8" fill="#0f172a"/>
-          <circle cx="68" cy="46" r="2.8" fill="#0f172a"/>
-          <path d="M54 55 Q60 60 66 55" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M36 78 C38 64, 48 61, 60 61 C72 61, 82 64, 84 78 Z" fill="#3b82f6" stroke="#0f172a" stroke-width="2"/>
+          <rect x="57" y="62" width="6" height="16" fill="#facc15"/>
+          ${backHair}
+          <circle cx="38" cy="44" r="5" fill="#fcd5b5" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="82" cy="44" r="5" fill="#fcd5b5" stroke="#0f172a" stroke-width="1.8"/>
+          <ellipse cx="60" cy="43" rx="21" ry="23" fill="#fcd5b5" stroke="#0f172a" stroke-width="2.2"/>
+          <ellipse cx="47" cy="48" rx="4" ry="2.2" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="73" cy="48" rx="4" ry="2.2" fill="#fb7185" opacity="0.55"/>
+          <circle cx="51.5" cy="43" r="4.2" fill="#ffffff"/>
+          <circle cx="51.5" cy="43" r="2.8" fill="#0284c7"/>
+          <circle cx="51.5" cy="43" r="1.5" fill="#0f172a"/>
+          <circle cx="52.7" cy="41.7" r="1" fill="#ffffff"/>
+          <circle cx="68.5" cy="43" r="4.2" fill="#ffffff"/>
+          <circle cx="68.5" cy="43" r="2.8" fill="#0284c7"/>
+          <circle cx="68.5" cy="43" r="1.5" fill="#0f172a"/>
+          <circle cx="69.7" cy="41.7" r="1" fill="#ffffff"/>
+          <path d="M47 37 Q51.5 34.5 56 36.5" fill="none" stroke="${outline}" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 36.5 Q68.5 34.5 73 37" fill="none" stroke="${outline}" stroke-width="2" stroke-linecap="round"/>
+          <path d="M54 53 Q60 58 66 53" fill="none" stroke="#9f1239" stroke-width="2.3" stroke-linecap="round"/>
+          ${frontHair}
         </svg>
       `;
     }
@@ -1096,6 +1218,35 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('FINISH!', 256, 66);
+      } else if (kind === 'ice_sign') {
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 28;
+        ctx.strokeRect(20, 20, 472, 472);
+        // Red warning triangle with snowflake
+        ctx.beginPath();
+        ctx.moveTo(256, 56);
+        ctx.lineTo(356, 212);
+        ctx.lineTo(156, 212);
+        ctx.closePath();
+        ctx.fillStyle = '#fef08a';
+        ctx.fill();
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.fillStyle = '#0284c7';
+        ctx.font = 'bold 88px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('❄', 256, 158);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 82px Fredoka, sans-serif';
+        ctx.fillText('WARNING', 256, 305);
+        ctx.fillStyle = '#dc2626';
+        ctx.font = 'bold 108px Fredoka, sans-serif';
+        ctx.fillText('ICE!', 256, 412);
       } else if (kind === 'tv_screen') {
         const sky = ctx.createLinearGradient(0, 0, 0, 320);
         sky.addColorStop(0, '#0284c7');
@@ -1267,9 +1418,9 @@
         z = info.cz - info.rLane;
         rotY = Math.PI / 2;
       }
-      if (dir > 0) rotY += Math.PI;
+      if (dir < 0) rotY += Math.PI;
       const y = onStraight ? getRoadHeight(z) : 0;
-      const slope = onStraight ? (dir > 0 ? -getRoadSlope(z) : getRoadSlope(z)) : 0;
+      const slope = onStraight ? (dir > 0 ? getRoadSlope(z) : -getRoadSlope(z)) : 0;
       return { x, y, z, rotY, slope };
     }
 
@@ -1370,56 +1521,116 @@
     // =========================================================================
     // 5. CHARACTER, PUPPY, BIKES (INCLUDING MOUNTAIN BIKE!), VEHICLES & PROPS
     // =========================================================================
-    function buildSculptedHair(style, colorHex) {
+    // Option 1: Modern Low-Poly Stylized faceted material helper
+    function makeStylizedMat(color, roughness = 0.72, metalness = 0.04) {
+      return new THREE.MeshStandardMaterial({ color, roughness, metalness, flatShading: true });
+    }
+
+    // Shared Option 1 stylized hoodie torso (crisp 10-sided faceted silhouette with hem & chest taper)
+    const TORSO_LATHE_PTS = [
+      new THREE.Vector2(0.01, -0.28),
+      new THREE.Vector2(0.225, -0.27),
+      new THREE.Vector2(0.238, -0.18),
+      new THREE.Vector2(0.215, 0.02),
+      new THREE.Vector2(0.228, 0.17),
+      new THREE.Vector2(0.212, 0.255),
+      new THREE.Vector2(0.145, 0.285),
+      new THREE.Vector2(0.01, 0.29)
+    ];
+    const HIGH_POLY_TORSO_GEO = new THREE.LatheGeometry(TORSO_LATHE_PTS, 10);
+
+    // Smooth realistic egg-shaped head geometry (fuller cranium at top, gentle tapered chin at bottom)
+    function createEggHeadGeo() {
+      const geo = new THREE.SphereGeometry(0.225, 28, 22);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = pos.getZ(i);
+        const ny = y / 0.225; // -1 (chin) to +1 (crown)
+        // Subtle egg taper: slightly narrower at chin, slightly fuller at cranium
+        const eggFactor = 1.0 + ny * 0.09;
+        pos.setXYZ(i, x * 0.89 * eggFactor, y * 1.11, z * 0.94 * eggFactor);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+    const EGG_HEAD_GEO = createEggHeadGeo();
+
+    function buildSculptedHair(style, colorHex, withHelmet = false) {
       const grp = new THREE.Group();
       const hMat = makeMat(colorHex, 0.65, 0.04);
 
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.245, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.62), hMat);
-      cap.position.y = 0.025;
+      // Keep hair tucked cleanly under the helmet when riding so nothing pokes through
+      if (withHelmet) {
+        if (style === 'ponytail') {
+          const tie = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.02, 8, 12), makeMat(0xec4899, 0.5));
+          tie.position.set(0, -0.01, -0.225);
+          const tail = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), hMat);
+          tail.scale.set(0.75, 1.75, 0.85);
+          tail.position.set(0, -0.13, -0.285);
+          tail.rotation.x = 0.38;
+          grp.add(tie, tail);
+        } else if (style === 'bob') {
+          const backBob = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.235, 0.16, 18, 1, false, Math.PI * 0.5, Math.PI * 1.0), hMat);
+          backBob.position.set(0, -0.08, -0.02);
+          grp.add(backBob);
+        }
+        return grp;
+      }
+
+      // Clean smooth round hair cap tilted back (-0.30 rad) so the front rim sits cleanly ABOVE the eyebrows!
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.240, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.48), hMat);
+      cap.scale.set(0.95, 1.08, 0.98);
+      cap.position.set(0, 0.055, -0.015);
+      cap.rotation.x = -0.32;
       grp.add(cap);
 
-      [-0.19, 0.19].forEach(sx => {
-        const side = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), hMat);
-        side.scale.set(0.65, 1.35, 1.1);
-        side.position.set(sx, -0.02, 0.02);
+      // Neat side hair tucked behind the ears
+      [-0.182, 0.182].forEach(sx => {
+        const side = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 10), hMat);
+        side.scale.set(0.55, 1.25, 0.95);
+        side.position.set(sx, 0.03, -0.035);
         grp.add(side);
       });
-      const bangs = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), hMat);
-      bangs.scale.set(1.35, 0.42, 0.65);
-      bangs.position.set(0, 0.13, 0.17);
-      bangs.rotation.x = 0.25;
-      grp.add(bangs);
+
+      // Subtle, flush rounded fringe blending cleanly into the upper hairline (well above eyebrows!)
+      const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 14), hMat);
+      fringe.scale.set(1.18, 0.28, 0.42);
+      fringe.position.set(0, 0.175, 0.135);
+      fringe.rotation.x = -0.18;
+      grp.add(fringe);
 
       if (style === 'spiky') {
         for (let i = 0; i < 6; i++) {
-          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.17, 7), hMat);
-          spike.position.set((i - 2.5) * 0.065, 0.26, -0.02 + (i % 2) * 0.07);
+          const spike = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 8), hMat);
+          spike.position.set((i - 2.5) * 0.058, 0.28, -0.02 + (i % 2) * 0.06);
           spike.rotation.z = -(i - 2.5) * 0.16;
           grp.add(spike);
         }
       } else if (style === 'ponytail') {
         const tie = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.02, 8, 12), makeMat(0xec4899, 0.5));
-        tie.position.set(0, 0.08, -0.24);
-        const tail = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), hMat);
+        tie.position.set(0, 0.09, -0.23);
+        const tail = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), hMat);
         tail.scale.set(0.75, 1.75, 0.85);
-        tail.position.set(0, -0.04, -0.31);
+        tail.position.set(0, -0.03, -0.30);
         tail.rotation.x = 0.35;
         grp.add(tie, tail);
       } else if (style === 'buns') {
-        [-0.19, 0.19].forEach(bx => {
-          const bun = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 10), hMat);
-          bun.position.set(bx, 0.21, -0.06);
+        [-0.18, 0.18].forEach(bx => {
+          const bun = new THREE.Mesh(new THREE.SphereGeometry(0.10, 14, 12), hMat);
+          bun.position.set(bx, 0.23, -0.06);
           grp.add(bun);
         });
       } else if (style === 'curly') {
         for (let i = 0; i < 10; i++) {
           const ang = (i / 10) * Math.PI * 2;
-          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), hMat);
-          puff.position.set(Math.cos(ang) * 0.18, 0.14 + (i % 2) * 0.07, Math.sin(ang) * 0.18);
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), hMat);
+          puff.position.set(Math.cos(ang) * 0.17, 0.18 + (i % 2) * 0.06, Math.sin(ang) * 0.17 - 0.02);
           grp.add(puff);
         }
       } else if (style === 'bob') {
-        const backBob = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.26, 16, 1, false, Math.PI * 0.25, Math.PI * 1.5), hMat);
+        const backBob = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.238, 0.26, 18, 1, false, Math.PI * 0.3, Math.PI * 1.4), hMat);
         backBob.position.set(0, -0.04, -0.02);
         grp.add(backBob);
       }
@@ -1427,118 +1638,211 @@
       return grp;
     }
 
-    function createStudentCharacter(withHelmet = false, isUniform = false, hairCfg = null, bagColor = 0xf43f5e, bagAccent = 0xfef08a, helmetCfg = null) {
+    function createStudentCharacter(withHelmet = false, isUniform = false, hairCfg = null, bagColor = 0xe11d48, bagAccent = 0xfef08a, helmetCfg = null) {
       const group = new THREE.Group();
-      const skinMat = makeMat(0xfcd5b5, 0.72, 0.02);
-      const shirtMat = makeMat(isUniform ? 0x2563eb : 0x38bdf8, 0.78, 0.02);
-      const pantsMat = makeMat(isUniform ? 0x1e293b : 0x60a5fa, 0.82, 0.02);
-      const shoeMat = makeMat(0x0f172a, 0.65, 0.08);
+      const skinMat = makeMat(0xfcd5b5, 0.65, 0.02);
+      const shirtMat = makeStylizedMat(isUniform ? 0x3b82f6 : 0x38bdf8, 0.72, 0.04);
+      const hoodAccentMat = makeStylizedMat(0x2563eb, 0.74, 0.04);
+      const pantsMat = makeStylizedMat(isUniform ? 0x1e3a5f : 0x475569, 0.8, 0.02);
+      const cuffMat = makeStylizedMat(0x334155, 0.78, 0.02);
+      const shoeMat = makeStylizedMat(0x1e293b, 0.55, 0.08);
+      const soleMat = makeStylizedMat(0xf8fafc, 0.65, 0.02);
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.56, 14), shirtMat);
+      // Option 1: Stylized Zip-Up Hoodie Torso with yellow center zip stripe, hood, white drawstrings & pocket!
+      const torso = new THREE.Mesh(HIGH_POLY_TORSO_GEO, shirtMat);
       torso.position.y = 0.86;
+      torso.scale.set(1.04, 1.0, 0.9);
       torso.castShadow = true;
       group.add(torso);
 
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.18, 0.09, 12), makeMat(0xf8fafc, 0.7));
-      collar.position.y = 1.14;
-      collar.visible = isUniform;
-      group.add(collar);
+      // Hoodie ribbed bottom hem
+      const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.232, 0.075, 10), hoodAccentMat);
+      hem.scale.set(1.04, 1, 0.91);
+      hem.position.y = 0.60;
+      group.add(hem);
 
+      // Signature Option 1 vertical yellow hoodie zipper stripe + kangaroo pocket + 2 white drawstrings!
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.52, 0.03), makeStylizedMat(0xfacc15, 0.48));
+      tie.position.set(0, 0.87, 0.205);
+      const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.045), hoodAccentMat);
+      pocket.position.set(0, 0.73, 0.195);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.055, 7, 10), hoodAccentMat);
+      collar.rotation.x = Math.PI / 2 + 0.18;
+      collar.position.set(0, 1.14, -0.03);
+      group.add(tie, pocket, collar);
+
+      [-0.055, 0.055].forEach(dx => {
+        const stringMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.18, 6), soleMat);
+        stringMesh.position.set(dx, 1.03, 0.218);
+        group.add(stringMesh);
+      });
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.088, 0.13, 12), skinMat);
+      neck.position.y = 1.19;
+      group.add(neck);
+
+      // Option 1 Expressive Stylized Egg-Shaped Head with big bright blue eyes & warm smile
       const headGrp = new THREE.Group();
-      headGrp.position.y = 1.38;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 16), skinMat);
+      headGrp.position.y = 1.42;
+      const head = new THREE.Mesh(EGG_HEAD_GEO, skinMat);
       head.castShadow = true;
       headGrp.add(head);
 
-      [-0.215, 0.215].forEach(ex => {
-        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), skinMat);
-        ear.position.set(ex, -0.01, 0.0);
+      [-0.205, 0.205].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 10), skinMat);
+        ear.scale.set(0.68, 1.12, 0.85);
+        ear.position.set(ex, -0.01, -0.005);
         headGrp.add(ear);
       });
 
-      const eyeW = makeMat(0xffffff, 0.25);
-      const pupilM = makeMat(0x0f172a, 0.15);
-      const browM = makeMat(hairCfg ? hairCfg.color : 0x451a03, 0.7);
-      const cheekM = makeMat(0xfb7185, 0.8);
-      [-0.075, 0.075].forEach(ex => {
-        const ew = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeW);
-        ew.scale.set(1, 1.12, 0.6);
-        ew.position.set(ex, 0.02, 0.198);
-        const ep = new THREE.Mesh(new THREE.SphereGeometry(0.021, 8, 8), pupilM);
-        ep.position.set(ex, 0.02, 0.215);
-        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.008, 6, 6), eyeW);
-        glint.position.set(ex + 0.008, 0.03, 0.228);
-        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.014, 0.014), browM);
-        brow.position.set(ex, 0.078, 0.205);
-        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), cheekM);
-        cheek.scale.set(1.2, 0.7, 0.4);
-        cheek.position.set(ex * 1.48, -0.035, 0.185);
-        headGrp.add(ew, ep, glint, brow, cheek);
+      const eyeW = makeMat(0xffffff, 0.16);
+      const irisM = makeGlossyMat(0x0284c7, 0.16, 0.12);
+      const pupilM = makeMat(0x0f172a, 0.1);
+      const browM = makeStylizedMat(hairCfg ? hairCfg.color : 0x5a351a, 0.6);
+      const cheekM = makeMat(0xfb7185, 0.78);
+      [-1, 1].forEach(side => {
+        const ex = side * 0.072;
+        // Eyes sit FLUSH on the curved egg face surface (no bug-eye protrusion!)
+        const eyeGrp = new THREE.Group();
+        eyeGrp.position.set(ex, 0.008, 0.186);
+        eyeGrp.rotation.y = side * 0.34;
+
+        const ew = new THREE.Mesh(new THREE.SphereGeometry(0.040, 16, 14), eyeW);
+        ew.scale.set(0.98, 1.12, 0.24);
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.027, 16, 12), irisM);
+        iris.scale.set(1.0, 1.08, 0.22);
+        iris.position.set(0, 0, 0.007);
+        const ep = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 10), pupilM);
+        ep.scale.set(1.0, 1.05, 0.22);
+        ep.position.set(0, 0, 0.012);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.008, 10, 8), eyeW);
+        glint.scale.set(1, 1, 0.3);
+        glint.position.set(0.009, 0.012, 0.016);
+        eyeGrp.add(ew, iris, ep, glint);
+
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.016, 0.014), browM);
+        brow.rotation.set(0, side * 0.32, side * -0.1);
+        brow.position.set(ex, 0.075, 0.188);
+
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 10), cheekM);
+        cheek.scale.set(1.15, 0.62, 0.22);
+        cheek.rotation.y = side * 0.45;
+        cheek.position.set(side * 0.11, -0.042, 0.168);
+
+        headGrp.add(eyeGrp, brow, cheek);
       });
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), makeMat(0xf5b792, 0.7));
-      nose.position.set(0, -0.015, 0.22);
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 10), makeMat(0xf5b792, 0.65));
+      nose.scale.set(0.95, 0.85, 0.9);
+      nose.position.set(0, -0.022, 0.205);
       const smile = new THREE.Mesh(
-        new THREE.TorusGeometry(0.045, 0.01, 8, 12, Math.PI),
-        makeMat(0x9f1239, 0.5)
+        new THREE.TorusGeometry(0.044, 0.01, 10, 16, Math.PI),
+        makeMat(0x9f1239, 0.45)
       );
       smile.rotation.z = Math.PI;
-      smile.position.set(0, -0.055, 0.205);
+      smile.position.set(0, -0.062, 0.194);
       headGrp.add(nose, smile);
 
       const hSpec = hairCfg || getEquippedHair();
-      const hairMesh = buildSculptedHair(hSpec.style, hSpec.color);
+      const hairMesh = buildSculptedHair(hSpec.style, hSpec.color, withHelmet);
       headGrp.add(hairMesh);
 
       if (withHelmet) {
         const helm = helmetCfg || getEquippedHelmet();
         const helmet = new THREE.Mesh(
-          new THREE.SphereGeometry(0.265, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.56),
-          makeGlossyMat(helm.color, 0.22, 0.15)
+          new THREE.SphereGeometry(0.272, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.54),
+          makeStylizedMat(helm.color, 0.24, 0.18)
         );
-        helmet.position.y = 0.05;
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.44), makeMat(helm.stripe, 0.4));
-        stripe.position.set(0, 0.24, 0);
-        headGrp.add(helmet, stripe);
+        helmet.position.set(0, 0.058, -0.01);
+        helmet.rotation.x = -0.1;
+        const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.285, 0.034, 14, 1, false, -0.55, 1.1), makeStylizedMat(0x1e293b, 0.45));
+        visor.position.set(0, 0.108, 0.03);
+        visor.rotation.x = 0.16;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.16, 0.45), makeStylizedMat(helm.stripe, 0.35));
+        stripe.position.set(0, 0.248, -0.01);
+        headGrp.add(helmet, visor, stripe);
       }
       group.add(headGrp);
 
+      // Option 1: Stylized faceted hoodie sleeves + articulated forearms & hands
       function makeArm(side) {
         const piv = new THREE.Group();
-        piv.position.set(side * 0.27, 1.07, 0);
-        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.058, 0.42, 10), shirtMat);
-        upper.position.y = -0.2;
+        piv.position.set(side * 0.26, 1.07, 0);
+        const shoulder = new THREE.Mesh(new THREE.IcosahedronGeometry(0.084, 1), shirtMat);
+        shoulder.castShadow = true;
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.062, 0.28, 8), shirtMat);
+        upper.position.y = -0.14;
         upper.castShadow = true;
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), skinMat);
-        hand.position.y = -0.43;
-        piv.add(upper, hand);
+
+        const forearmPiv = new THREE.Group();
+        forearmPiv.position.set(0, -0.27, 0);
+        const elbow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 1), shirtMat);
+        const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.052, 0.22, 8), shirtMat);
+        lower.position.y = -0.11;
+        lower.castShadow = true;
+        const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.05, 8), hoodAccentMat);
+        wristCuff.position.y = -0.225;
+
+        const handGrp = new THREE.Group();
+        handGrp.position.set(0, -0.275, 0);
+        const palm = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 12), skinMat);
+        palm.scale.set(0.95, 1.08, 0.88);
+        const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), skinMat);
+        thumb.position.set(-side * 0.044, 0.01, 0.032);
+        handGrp.add(palm, thumb);
+
+        forearmPiv.add(elbow, lower, wristCuff, handGrp);
+        piv.add(shoulder, upper, forearmPiv);
+        piv.forearmPiv = forearmPiv;
+        piv.handGrp = handGrp;
         return piv;
       }
       const armL = makeArm(-1);
       const armR = makeArm(1);
       group.add(armL, armR);
 
+      // Option 1: Cuffed dark-navy jeans & crisp modern low-poly sneakers!
       function makeLeg(side) {
         const piv = new THREE.Group();
-        piv.position.set(side * 0.11, 0.58, 0);
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.46, 10), pantsMat);
-        leg.position.y = -0.23;
+        piv.position.set(side * 0.112, 0.58, 0);
+        const hip = new THREE.Mesh(new THREE.IcosahedronGeometry(0.082, 1), pantsMat);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.07, 0.42, 8), pantsMat);
+        leg.position.y = -0.21;
         leg.castShadow = true;
-        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.24), shoeMat);
-        shoe.position.set(0, -0.5, 0.04);
-        piv.add(leg, shoe);
+        const jeanCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.065, 8), cuffMat);
+        jeanCuff.position.y = -0.425;
+
+        // Crisp stylized sneaker with white sole & white lace accents
+        const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.09, 0.255), shoeMat);
+        shoeUpper.position.set(0, -0.485, 0.045);
+        const laceBar = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.09), soleMat);
+        laceBar.position.set(0, -0.438, 0.075);
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.158, 0.036, 0.27), soleMat);
+        sole.position.set(0, -0.535, 0.045);
+        piv.add(hip, leg, jeanCuff, shoeUpper, laceBar, sole);
         return piv;
       }
       const legL = makeLeg(-1);
       const legR = makeLeg(1);
       group.add(legL, legR);
 
+      // Option 1: Faceted backpack with bold straps wrapping cleanly over the hoodie shoulders
       const backpack = new THREE.Group();
-      const bagMain = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.38, 0.18), makeMat(bagColor, 0.72, 0.04));
-      bagMain.position.set(0, 0.9, -0.25);
+      const bagMat = makeStylizedMat(bagColor, 0.65, 0.05);
+      const bagAccMat = makeStylizedMat(bagAccent, 0.62, 0.05);
+      const bagMain = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.40, 0.19), bagMat);
+      bagMain.position.set(0, 0.89, -0.245);
       bagMain.castShadow = true;
-      const bagPocket = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.06), makeMat(bagAccent, 0.7));
-      bagPocket.position.set(0, 0.81, -0.35);
-      backpack.add(bagMain, bagPocket);
+      const bagTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.19, 8), bagMat);
+      bagTop.rotation.x = Math.PI / 2;
+      bagTop.position.set(0, 1.07, -0.245);
+      const bagPocket = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.17, 0.07), bagAccMat);
+      bagPocket.position.set(0, 0.80, -0.355);
+      [-0.15, 0.15].forEach(sx => {
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.38, 0.24), bagMat);
+        strap.position.set(sx, 0.96, -0.04);
+        backpack.add(strap);
+      });
+      backpack.add(bagMain, bagTop, bagPocket);
       backpack.visible = isUniform;
       group.add(backpack);
 
@@ -1546,6 +1850,7 @@
         group,
         torso,
         collar,
+        tie,
         shirtMat,
         pantsMat,
         backpack,
@@ -1555,6 +1860,64 @@
         legR,
         headGrp
       };
+    }
+
+    // Exact 2-bone IK pose so the rider's hands physically grip the bicycle handlebars!
+    function poseRiderOnBike(rider, bikeSpec) {
+      const isMTB = !!bikeSpec.isMountain;
+      const riderY = isMTB ? 0.36 : 0.32;
+      const riderZ = 0.18;
+      rider.group.position.set(0, riderY, riderZ);
+      rider.group.rotation.y = Math.PI;
+      rider.torso.rotation.x = 0.26;
+      rider.headGrp.position.z = 0.05;
+
+      // Exact handlebar grip targets in bike rig space
+      const gripY = isMTB ? 1.04 : 0.96;
+      const gripZ = isMTB ? -0.45 : -0.46;
+      const gripHalfW = isMTB ? 0.36 : 0.28;
+
+      const upperLen = 0.27;
+      const lowerLen = 0.265;
+      const reachTargetY = gripY - riderY;
+      const reachTargetZ = riderZ - gripZ; // positive +Z in rider local space
+
+      [
+        { arm: rider.armL, side: -1 },
+        { arm: rider.armR, side: 1 }
+      ].forEach(({ arm, side }) => {
+        // Shift shoulder slightly forward with torso lean
+        arm.position.set(side * 0.245, 1.06, 0.07);
+        const dx = side * gripHalfW - arm.position.x;
+        const dy = reachTargetY - arm.position.y;
+        const dz = reachTargetZ - arm.position.z;
+        const dist = Math.hypot(dx, dy, dz);
+        const maxArm = upperLen + lowerLen;
+
+        // If grip is slightly farther than arm length, gently stretch forearm to lock hand right onto grip
+        const scaleReach = dist > maxArm * 0.96 ? (dist / (maxArm * 0.96)) : 1.0;
+        const L1 = upperLen * scaleReach;
+        const L2 = lowerLen * scaleReach;
+        if (scaleReach > 1.0) {
+          arm.scale.set(1, scaleReach, 1);
+        }
+
+        const clampedD = Math.min(L1 + L2 - 0.005, Math.max(0.1, dist));
+        // Pitch angle to target in YZ plane (measured from -Y downward toward +Z forward)
+        const pitchToTarget = Math.atan2(dz, -dy);
+        const cosA = Math.max(-1, Math.min(1, (L1 * L1 + clampedD * clampedD - L2 * L2) / (2 * L1 * clampedD)));
+        const cosB = Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - clampedD * clampedD) / (2 * L1 * L2)));
+        const angleA = Math.acos(cosA);
+        const elbowBend = Math.PI - Math.acos(cosB);
+
+        // Rotate upper arm forward (-X rotation swings -Y toward +Z) and outward to grip width
+        arm.rotation.order = 'YXZ';
+        arm.rotation.x = -(pitchToTarget - angleA * 0.65);
+        arm.rotation.z = side * Math.atan2(Math.abs(dx), Math.hypot(dy, dz));
+        if (arm.forearmPiv) {
+          arm.forearmPiv.rotation.x = -elbowBend * 0.95;
+        }
+      });
     }
 
     function createHiker3D(seed = 0) {
@@ -1592,67 +1955,69 @@
 
     function createCutePuppy3D() {
       const grp = new THREE.Group();
-      const furMain = makeMat(0xd99b52, 0.84, 0.02);
-      const furLight = makeMat(0xfde68a, 0.85, 0.02);
-      const earMat = makeMat(0x854d0e, 0.85, 0.02);
-      const noseMat = makeMat(0x0f172a, 0.3, 0.2);
+      // Option 1: Modern Low-Poly Stylized Golden Puppy (crisp facets + red collar + gold tag!)
+      const furMain = makeStylizedMat(0xdcb072, 0.78, 0.02);
+      const furLight = makeStylizedMat(0xfef3c7, 0.8, 0.02);
+      const earMat = makeStylizedMat(0xb67b3c, 0.8, 0.02);
+      const noseMat = makeMat(0x0f172a, 0.25, 0.15);
 
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), furMain);
-      body.scale.set(0.86, 0.82, 1.38);
+      const body = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), furMain);
+      body.scale.set(0.84, 0.82, 1.38);
       body.position.set(0, 0.28, 0);
       body.castShadow = true;
 
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10), furLight);
-      belly.scale.set(0.75, 0.65, 1.15);
-      belly.position.set(0, 0.23, 0.02);
+      const belly = new THREE.Mesh(new THREE.IcosahedronGeometry(0.165, 1), furLight);
+      belly.scale.set(0.75, 0.68, 1.15);
+      belly.position.set(0, 0.23, 0.04);
 
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.028, 8, 16), makeMat(0xef4444, 0.5));
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.028, 7, 10), makeStylizedMat(0xdc2626, 0.48));
       collar.rotation.x = Math.PI / 2 - 0.3;
       collar.position.set(0, 0.38, 0.22);
+      const goldTag = new THREE.Mesh(new THREE.OctahedronGeometry(0.036, 0), makeGlossyMat(0xfacc15, 0.2, 0.75));
+      goldTag.position.set(0, 0.31, 0.34);
 
       const head = new THREE.Group();
-      head.position.set(0, 0.46, 0.29);
-      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.175, 14, 12), furMain);
+      head.position.set(0, 0.47, 0.29);
+      const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.185, 1), furMain);
       skull.castShadow = true;
-      const snout = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), furLight);
-      snout.scale.set(1.05, 0.78, 1.15);
-      snout.position.set(0, -0.04, 0.15);
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), noseMat);
-      nose.position.set(0, -0.01, 0.23);
-      const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), makeMat(0xf472b6, 0.5));
-      tongue.scale.set(0.8, 1.3, 0.4);
-      tongue.position.set(0, -0.09, 0.19);
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.105, 0.14), furLight);
+      snout.position.set(0, -0.045, 0.165);
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.044, 0.045), noseMat);
+      nose.position.set(0, -0.012, 0.235);
+      const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.056, 0.02), makeStylizedMat(0xf472b6, 0.45));
+      tongue.position.set(0, -0.095, 0.205);
       head.add(skull, snout, nose, tongue);
 
-      [-0.075, 0.075].forEach(ex => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), noseMat);
-        eye.position.set(ex, 0.04, 0.148);
-        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.009, 6, 6), makeMat(0xffffff, 0.1));
-        glint.position.set(ex + 0.008, 0.05, 0.168);
-        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), earMat);
-        ear.scale.set(0.55, 1.55, 0.9);
-        ear.position.set(ex * 2.15, -0.02, -0.02);
-        ear.rotation.z = ex > 0 ? -0.25 : 0.25;
+      [-0.078, 0.078].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), noseMat);
+        eye.position.set(ex, 0.042, 0.155);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 6), makeMat(0xffffff, 0.1));
+        glint.position.set(ex + 0.009, 0.052, 0.176);
+        // Option 1 faceted triangular floppy ears
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.20, 4), earMat);
+        ear.position.set(ex * 2.35, -0.01, -0.01);
+        ear.rotation.z = ex > 0 ? 2.75 : -2.75;
+        ear.rotation.y = ex > 0 ? 0.35 : -0.35;
         head.add(eye, glint, ear);
       });
 
       const tailPivot = new THREE.Group();
-      tailPivot.position.set(0, 0.34, -0.26);
-      const tailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.042, 0.24, 8), furMain);
+      tailPivot.position.set(0, 0.35, -0.26);
+      const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.24, 5), furMain);
       tailMesh.position.set(0, 0.1, -0.06);
       tailMesh.rotation.x = -0.65;
       tailPivot.add(tailMesh);
 
       const legs = [];
       [[-0.1, 0.15], [0.1, 0.15], [-0.1, -0.15], [0.1, -0.15]].forEach(([lx, lz]) => {
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.22, 8), furMain);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.04, 0.22, 6), furMain);
         leg.position.set(lx, 0.11, lz);
         leg.castShadow = true;
         grp.add(leg);
         legs.push(leg);
       });
 
-      grp.add(body, belly, collar, head, tailPivot);
+      grp.add(body, belly, collar, goldTag, head, tailPivot);
       grp.traverse(obj => { obj.frustumCulled = false; });
 
       return { group: grp, head, tailPivot, legs };
@@ -1772,13 +2137,21 @@
       const palette = [0xef4444, 0x2563eb, 0x10b981, 0xf59e0b, 0x8b5cf6, 0x06b6d4, 0xec4899];
       const col = isParked ? 0x1d4ed8 : palette[seed % palette.length];
       const grp = new THREE.Group();
-      const bodyMat = makeGlossyMat(col, 0.22, 0.35);
-      const glassMat = makeGlossyMat(0xbae6fd, 0.1, 0.55);
+      grp.rotation.order = 'YXZ';
+      const bodyMat = makeGlossyMat(col, 0.2, 0.38);
+      const glassMat = makeGlossyMat(0xbae6fd, 0.08, 0.6);
       const darkMat = makeMat(0x1e293b, 0.75, 0.15);
+      const chromeMat = makeGlossyMat(0xe2e8f0, 0.18, 0.8);
 
-      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.68, 4.15), bodyMat);
+      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.66, 4.18), bodyMat);
       lower.position.y = 0.64;
       lower.castShadow = true;
+      const bumperF = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 0.24), darkMat);
+      bumperF.position.set(0, 0.42, -2.06);
+      const bumperR = bumperF.clone();
+      bumperR.position.z = 2.06;
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.24, 0.08), chromeMat);
+      grille.position.set(0, 0.64, -2.1);
       const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.62, 2.15), bodyMat);
       cabin.position.set(0, 1.24, 0.1);
       cabin.castShadow = true;
@@ -1786,33 +2159,117 @@
       winFront.position.set(0, 1.24, 0.1);
       const winSide = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.44, 1.75), glassMat);
       winSide.position.set(0, 1.24, 0.1);
+      [-1.02, 1.02].forEach(mx => {
+        const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.14), bodyMat);
+        mirror.position.set(mx, 1.06, -0.68);
+        grp.add(mirror);
+      });
 
       const headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0x991b1b });
       [-0.68, 0.68].forEach(lx => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.08), headMat);
-        hl.position.set(lx, 0.68, -2.08);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.18, 0.08), tailMat);
-        tl.position.set(lx, 0.68, 2.08);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 0.08), headMat);
+        hl.position.set(lx, 0.68, -2.1);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.18, 0.08), tailMat);
+        tl.position.set(lx, 0.68, 2.1);
         grp.add(hl, tl);
       });
 
       const wheels = [];
-      [[-1.02, -1.25], [1.02, -1.25], [-1.02, 1.25], [1.02, 1.25]].forEach(([wx, wz]) => {
-        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 14), darkMat);
-        w.rotation.z = Math.PI / 2;
-        w.position.set(wx, 0.38, wz);
-        w.castShadow = true;
-        grp.add(w);
-        wheels.push(w);
+      [[-1.03, -1.25], [1.03, -1.25], [-1.03, 1.25], [1.03, 1.25]].forEach(([wx, wz]) => {
+        const wGrp = new THREE.Group();
+        wGrp.position.set(wx, 0.38, wz);
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 14), darkMat);
+        tire.rotation.z = Math.PI / 2;
+        tire.castShadow = true;
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.28, 10), chromeMat);
+        hub.rotation.z = Math.PI / 2;
+        wGrp.add(tire, hub);
+        grp.add(wGrp);
+        wheels.push(wGrp);
       });
 
-      grp.add(lower, cabin, winFront, winSide);
-      return { group: grp, wheels, halfW: 1.04, halfL: 2.08 };
+      grp.add(lower, bumperF, bumperR, grille, cabin, winFront, winSide);
+      return { group: grp, wheels, tailMat, halfW: 1.04, halfL: 2.12 };
+    }
+
+    function createTruck3D(seed = 0) {
+      const isBus = seed % 2 === 0;
+      const grp = new THREE.Group();
+      grp.rotation.order = 'YXZ';
+      const darkMat = makeMat(0x1e293b, 0.78, 0.15);
+      const chromeMat = makeGlossyMat(0xe2e8f0, 0.2, 0.75);
+      const glassMat = makeGlossyMat(0xbae6fd, 0.1, 0.55);
+      const headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0x991b1b });
+
+      if (isBus) {
+        const busMat = makeGlossyMat(0xf59e0b, 0.28, 0.22);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.18, 1.75, 5.1), busMat);
+        body.position.set(0, 1.38, 0.15);
+        body.castShadow = true;
+        const hood = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.92, 1.05), busMat);
+        hood.position.set(0, 0.94, -2.55);
+        hood.castShadow = true;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.16, 5.12), darkMat);
+        stripe.position.set(0, 1.15, 0.15);
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.62, 0.12), glassMat);
+        windshield.position.set(0, 1.72, -2.38);
+        const sideWins = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.56, 4.25), glassMat);
+        sideWins.position.set(0, 1.72, 0.22);
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(2.08, 0.14, 4.9), makeMat(0xfef3c7, 0.6));
+        roof.position.set(0, 2.31, 0.15);
+        grp.add(body, hood, stripe, windshield, sideWins, roof);
+      } else {
+        const cabCols = [0x0284c7, 0x16a34a, 0xdc2626, 0x7c3aed];
+        const cabMat = makeGlossyMat(cabCols[seed % cabCols.length], 0.26, 0.3);
+        const boxMat = makeMat(0xf8fafc, 0.65, 0.08);
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.45, 5.1), darkMat);
+        chassis.position.set(0, 0.58, 0.1);
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(2.06, 1.4, 1.65), cabMat);
+        cab.position.set(0, 1.48, -1.72);
+        cab.castShadow = true;
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.62, 1.7), glassMat);
+        windshield.position.set(0, 1.66, -1.72);
+        const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.85, 3.45), boxMat);
+        cargo.position.set(0, 1.72, 0.92);
+        cargo.castShadow = true;
+        const accentStripe = new THREE.Mesh(new THREE.BoxGeometry(2.24, 0.26, 3.47), cabMat);
+        accentStripe.position.set(0, 1.42, 0.92);
+        grp.add(chassis, cab, windshield, cargo, accentStripe);
+      }
+
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.34, 0.1), chromeMat);
+      grille.position.set(0, 0.85, isBus ? -3.08 : -2.56);
+      grp.add(grille);
+      [-0.74, 0.74].forEach(lx => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.08), headMat);
+        hl.position.set(lx, 0.86, isBus ? -3.08 : -2.56);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.08), tailMat);
+        tl.position.set(lx, 0.88, 2.72);
+        grp.add(hl, tl);
+      });
+
+      const wheels = [];
+      [[-1.08, -1.55], [1.08, -1.55], [-1.08, 1.55], [1.08, 1.55]].forEach(([wx, wz]) => {
+        const wGrp = new THREE.Group();
+        wGrp.position.set(wx, 0.44, wz);
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.3, 14), darkMat);
+        tire.rotation.z = Math.PI / 2;
+        tire.castShadow = true;
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.32, 10), chromeMat);
+        hub.rotation.z = Math.PI / 2;
+        wGrp.add(tire, hub);
+        grp.add(wGrp);
+        wheels.push(wGrp);
+      });
+
+      return { group: grp, wheels, tailMat, halfW: 1.12, halfL: 2.75, isTruck: true };
     }
 
     function createSnowPlow3D(seed = 0) {
       const grp = new THREE.Group();
+      grp.rotation.order = 'YXZ';
       const cabCols = [0xf59e0b, 0xea580c, 0xeab308];
       const cabMat = makeGlossyMat(cabCols[seed % cabCols.length], 0.28, 0.35);
       const bedMat = makeMat(0x475569, 0.7, 0.25);
@@ -1876,7 +2333,7 @@
       });
 
       grp.add(chassis, cab, windshield, bed, saltMound, beaconBar, beacon, blade, bladeEdge, strutL, strutR);
-      return { group: grp, wheels, beacon, halfW: 1.24, halfL: 2.58, isPlow: true };
+      return { group: grp, wheels, beacon, tailMat, halfW: 1.24, halfL: 2.58, isPlow: true };
     }
 
     function createSnowman3D(seed = 0) {
@@ -2113,16 +2570,16 @@
       houseGroup.add(parkedCar.group);
 
       const parkedBike = createBicycle3D(getEquippedBike());
-      parkedBike.group.position.set(2.8, 0, 7.25);
-      parkedBike.group.rotation.y = -0.65;
+      parkedBike.group.position.set(6.95, 0, 8.35);
+      parkedBike.group.rotation.y = -0.35;
       parkedBike.group.rotation.z = 0.14;
       houseGroup.add(parkedBike.group);
 
       const porchStep = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 1.05), makeMat(0xcbd5e1, 0.75, 0.05));
-      porchStep.position.set(0, 0.01, 6.55);
+      porchStep.position.set(0, -0.005, 6.62);
       porchStep.receiveShadow = true;
       const welcomeMat = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.03, 0.72), makeMat(0x92400e, 0.92, 0.02));
-      welcomeMat.position.set(0, 0.085, 6.55);
+      welcomeMat.position.set(0, 0.08, 6.65);
       houseGroup.add(porchStep, welcomeMat);
 
       let stepIdx = 0;
@@ -2311,8 +2768,8 @@
       addFloor(-3.5,  3.0, 5.0, 6.0, woodMat, 0.01);
       addFloor( 3.5, -3.0, 5.0, 6.0, bathMat, 0.01);
       addFloor( 3.5,  3.0, 5.0, 6.0, kitchMat, 0.01);
-      addFloor( 0.0,  0.0, 2.2, 12.0, makeMat(0x94a3b8, 0.85), 0.015);
-      addFloor( 0.0,  0.6, 1.5, 10.6, makeMat(0xe11d48, 0.85), 0.045);
+      addFloor( 0.0,  0.0, 2.0, 11.7, makeMat(0x94a3b8, 0.85), 0.022);
+      addFloor( 0.0,  0.4, 1.45, 10.2, makeMat(0xe11d48, 0.85), 0.048);
       addFloor(-3.9, 3.2, 3.6, 3.4, makeMat(0x60a5fa, 0.9), 0.04);
 
       // ---- HOUSE WALLS + FLUSH CONNECTED FRONT DOOR FRAME & HINGED DOOR ----
@@ -2347,35 +2804,36 @@
       const doorWoodMat = makeMat(0x9a3412, 0.62, 0.06);
       const brassMat = makeGlossyMat(0xfacc15, 0.2, 0.8);
 
-      [-1.36, 1.36].forEach(jx => {
-        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.2, 0.38), frameMat);
-        jamb.position.set(jx, 1.1, 6.0);
+      // Non-overlapping jambs, header, threshold, and door panels (zero z-fighting!)
+      [-1.31, 1.31].forEach(jx => {
+        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.02, 0.36), frameMat);
+        jamb.position.set(jx, 1.01, 6.0);
         jamb.castShadow = true;
         houseGroup.add(jamb);
       });
-      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.88, 0.2, 0.38), frameMat);
+      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.22, 0.42), frameMat);
       doorHeader.position.set(0, 2.13, 6.0);
       doorHeader.castShadow = true;
-      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.05, 0.36), makeMat(0x94a3b8, 0.7));
-      threshold.position.set(0, 0.025, 6.0);
+      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.46, 0.05, 0.34), makeMat(0x94a3b8, 0.7));
+      threshold.position.set(0, 0.055, 6.0);
       houseGroup.add(doorHeader, threshold);
 
       const doorPivot = new THREE.Group();
-      doorPivot.position.set(1.28, 0, 5.88);
-      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.02, 1.52), doorWoodMat);
-      doorLeaf.position.set(0, 1.01, -0.76);
+      doorPivot.position.set(1.22, 0.02, 5.84);
+      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.0, 1.52), doorWoodMat);
+      doorLeaf.position.set(0, 1.0, -0.76);
       doorLeaf.castShadow = true;
-      const doorPanel1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.68, 1.1), makeMat(0x7c2d12, 0.7));
-      doorPanel1.position.set(0, 1.46, -0.76);
-      const doorPanel2 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.68, 1.1), makeMat(0x7c2d12, 0.7));
-      doorPanel2.position.set(0, 0.56, -0.76);
+      const doorPanel1 = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.68, 1.08), makeMat(0x7c2d12, 0.7));
+      doorPanel1.position.set(0, 1.45, -0.76);
+      const doorPanel2 = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.68, 1.08), makeMat(0x7c2d12, 0.7));
+      doorPanel2.position.set(0, 0.55, -0.76);
       const knobL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), brassMat);
-      knobL.position.set(-0.08, 0.98, -1.32);
+      knobL.position.set(-0.09, 0.98, -1.32);
       const knobR = knobL.clone();
-      knobR.position.x = 0.08;
+      knobR.position.x = 0.09;
       [0.45, 1.55].forEach(hy => {
         const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.14, 8), brassMat);
-        hinge.position.set(0.02, hy, -0.02);
+        hinge.position.set(0.03, hy, -0.02);
         doorPivot.add(hinge);
       });
       doorPivot.add(doorLeaf, doorPanel1, doorPanel2, knobL, knobR);
@@ -2430,13 +2888,14 @@
       const mirrorFrame = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.07, 24), makeGlossyMat(0xcbd5e1, 0.18, 0.85));
       mirrorFrame.rotation.x = Math.PI / 2;
       mirrorFrame.scale.set(0.84, 1, 1.15);
-      const mirrorGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.08, 24), makeGlossyMat(0xe0f2fe, 0.04, 0.92));
+      const mirrorGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.06, 24), makeGlossyMat(0xe0f2fe, 0.04, 0.92));
       mirrorGlass.rotation.x = Math.PI / 2;
+      mirrorGlass.position.z = 0.02;
       mirrorGlass.scale.set(0.84, 1, 1.15);
       const shine1 = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.56), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }));
-      shine1.position.set(-0.1, 0.06, 0.048); shine1.rotation.z = -0.35;
+      shine1.position.set(-0.1, 0.06, 0.065); shine1.rotation.z = -0.35;
       const shine2 = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.4), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 }));
-      shine2.position.set(0.08, -0.06, 0.048); shine2.rotation.z = -0.35;
+      shine2.position.set(0.08, -0.06, 0.065); shine2.rotation.z = -0.35;
       const lightBar = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.09, 0.12), makeGlossyMat(0x94a3b8, 0.25, 0.7));
       lightBar.position.set(0, 0.68, 0.05);
       [-0.28, 0, 0.28].forEach(bx => {
@@ -2507,9 +2966,9 @@
         new THREE.PlaneGeometry(1.64, 0.9),
         new THREE.MeshBasicMaterial({ map: getProceduralTexture('tv_screen', 1, 1) })
       );
-      tvDisplay.position.set(-4.3, 1.28, 0.62);
+      tvDisplay.position.set(-4.3, 1.28, 0.635);
       const tvLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.02), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
-      tvLed.position.set(-3.54, 0.8, 0.62);
+      tvLed.position.set(-3.54, 0.8, 0.635);
       houseGroup.add(tvCabinet, tvShelf, tvStandNeck, tvStandBase, tvBezel, tvDisplay, tvLed);
       addColliderBox(-4.3, 0.56, 2.15, 0.68);
 
@@ -2791,7 +3250,7 @@
         polygonOffset: true,
         polygonOffsetFactor: -1
       });
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 3.3, TURN_RADIUS + 3.3, 0.002, 32, 12, curveRoadMat));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 3.3, TURN_RADIUS + 3.3, 0.01, 32, 12, curveRoadMat));
 
       const exitRoadLen = 52;
       const exitRoadMat = new THREE.MeshStandardMaterial({
@@ -2801,13 +3260,13 @@
       const exitRoad = new THREE.Mesh(new THREE.PlaneGeometry(6.6, exitRoadLen), exitRoadMat);
       exitRoad.rotation.x = -Math.PI / 2;
       exitRoad.rotation.z = Math.PI / 2;
-      exitRoad.position.set(turnCx - exitRoadLen / 2, 0.002, turnCz - TURN_RADIUS);
+      exitRoad.position.set(turnCx - exitRoadLen / 2, 0.016, turnCz - TURN_RADIUS);
       exitRoad.receiveShadow = true;
       streetGroup.add(exitRoad);
 
       const dashTex = getProceduralTexture('center_dash', 1, Math.ceil((straightRoadLen - 4) / 5.5));
       const dashMat = new THREE.MeshBasicMaterial({ map: dashTex, transparent: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -2 });
-      streetGroup.add(buildHillRibbon(0.32, zStart - 4, turnStartZ, 0.04, dashMat, 0, roadSegs));
+      streetGroup.add(buildHillRibbon(0.32, zStart - 4, turnStartZ, 0.045, dashMat, 0, roadSegs));
 
       const curveDashMat = new THREE.MeshBasicMaterial({
         map: getProceduralTexture('center_dash', 1, 1),
@@ -2816,7 +3275,7 @@
         polygonOffsetFactor: -3,
         polygonOffsetUnits: -2
       });
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 0.16, TURN_RADIUS + 0.16, 0.04, 28, 5.5, curveDashMat));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 0.16, TURN_RADIUS + 0.16, 0.055, 28, 5.5, curveDashMat));
 
       const exitDashMat = new THREE.MeshBasicMaterial({
         map: getProceduralTexture('center_dash', 1, Math.ceil(exitRoadLen / 5.5)),
@@ -2828,7 +3287,7 @@
       const exitDash = new THREE.Mesh(new THREE.PlaneGeometry(0.32, exitRoadLen), exitDashMat);
       exitDash.rotation.x = -Math.PI / 2;
       exitDash.rotation.z = Math.PI / 2;
-      exitDash.position.set(turnCx - exitRoadLen / 2, 0.04, turnCz - TURN_RADIUS);
+      exitDash.position.set(turnCx - exitRoadLen / 2, 0.06, turnCz - TURN_RADIUS);
       streetGroup.add(exitDash);
 
       const paveMat = new THREE.MeshStandardMaterial({
@@ -2873,12 +3332,12 @@
             hBody.position.y = 2.2; hBody.castShadow = true;
             const hRoof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 2.5, 4), makeMat(isSnow ? 0xe2e8f0 : roofColors[seed % roofColors.length], 0.75, 0.04));
             hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 5.65;
-            const win = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.2, 1.5), makeGlossyMat(0xbae6fd, 0.15, 0.5));
-            win.position.set(-side * 3.12, 2.7, -1.3);
+            const win = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.2, 1.5), makeGlossyMat(0xbae6fd, 0.15, 0.5));
+            win.position.set(-side * 3.16, 2.7, -1.3);
             const win2 = win.clone();
             win2.position.z = 1.4;
-            const door = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.9, 1.0), makeMat(roofColors[(seed + 1) % roofColors.length], 0.7));
-            door.position.set(-side * 3.12, 0.95, 0.05);
+            const door = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.9, 1.0), makeMat(roofColors[(seed + 1) % roofColors.length], 0.7));
+            door.position.set(-side * 3.16, 0.95, 0.05);
             hGrp.add(hBody, hRoof, win, win2, door);
             hGrp.position.set(side * 10.2, y - 0.2, z);
             streetGroup.add(hGrp);
@@ -2941,25 +3400,63 @@
         rampZones.push({ z: rz, laneIdx });
       }
 
-      for (let i = 0; i < cfg.puddleCount; i++) {
-        const frac = (i + 0.4) / (cfg.puddleCount + 0.4);
-        let pz = -(20 + frac * (cfg.routeLength - 52));
-        if (rampZones.some(r => Math.abs(r.z - pz) < 8)) pz -= 6;
-        const laneIdx = (i % 2 === 0) ? 2 : 1;
-        const px = LANES[laneIdx];
-        const pudMat = new THREE.MeshStandardMaterial({
-          color: isSnow ? 0xbae6fd : 0x0284c7,
-          roughness: isSnow ? 0.04 : 0.08,
-          metalness: isSnow ? 0.45 : 0.35,
+      // Summer levels have NO water puddles; Winter levels place ice strictly at the bottoms (valleys) of hills!
+      if (isSnow && cfg.puddleCount > 0) {
+        const valleys = [];
+        for (let z = -26; z >= -(cfg.routeLength - 34); z -= 1) {
+          const h = getRoadHeight(z);
+          const hPrev = getRoadHeight(z + 1);
+          const hNext = getRoadHeight(z - 1);
+          if (h <= hPrev && h <= hNext && (h < getRoadHeight(z + 4) - 0.05 || h < getRoadHeight(z - 4) - 0.05)) {
+            if (valleys.length === 0 || Math.abs(valleys[valleys.length - 1] - z) > 12) {
+              valleys.push(z);
+            }
+          }
+        }
+        const iceMat = new THREE.MeshStandardMaterial({
+          color: 0xbae6fd,
+          roughness: 0.04,
+          metalness: 0.45,
           transparent: true,
-          opacity: isSnow ? 0.88 : 0.82,
+          opacity: 0.88,
           polygonOffset: true,
           polygonOffsetFactor: -3,
           polygonOffsetUnits: -2
         });
-        const pudMesh = buildHillRibbon(isSnow ? 2.5 : 2.2, pz + 1.9, pz - 1.9, 0.05, pudMat, px, 6);
-        streetGroup.add(pudMesh);
-        state.puddles.push({ x: px, z: pz, halfW: isSnow ? 1.25 : 1.1, halfL: 1.85, isIce: isSnow });
+        const signPostMat = makeGlossyMat(0x64748b, 0.35, 0.65);
+        const signBackMat = makeMat(0x1e293b, 0.6, 0.2);
+        const iceSignFaceMat = new THREE.MeshBasicMaterial({
+          map: getProceduralTexture('ice_sign', 1, 1),
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2
+        });
+        for (let i = 0; i < valleys.length; i++) {
+          const pz = valleys[i];
+          if (rampZones.some(r => Math.abs(r.z - pz) < 6.5)) continue;
+          const laneIdx = (i % 2 === 0) ? 2 : 1;
+          const px = LANES[laneIdx];
+          const iceMesh = buildHillRibbon(2.5, pz + 2.2, pz - 2.2, 0.05, iceMat, px, 6);
+          streetGroup.add(iceMesh);
+          state.puddles.push({ x: px, z: pz, halfW: 1.25, halfL: 2.1, isIce: true });
+
+          // "WARNING ICE!" road sign on the pavement edge right beside the ice patch
+          const signGrp = new THREE.Group();
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.35, 8), signPostMat);
+          pole.position.y = 1.175;
+          pole.castShadow = true;
+          const board = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.18, 0.08), signBackMat);
+          board.position.set(0, 2.15, 0);
+          board.castShadow = true;
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.08), iceSignFaceMat);
+          face.position.set(0, 2.15, 0.055);
+          signGrp.add(pole, board, face);
+          const signX = laneIdx === 2 ? 5.45 : -5.45;
+          const signZ = pz + 2.3;
+          signGrp.position.set(signX, getRoadHeight(signZ) + 0.14, signZ);
+          signGrp.rotation.y = laneIdx === 2 ? -0.18 : 0.18;
+          streetGroup.add(signGrp);
+        }
       }
 
       const snowmanZones = [];
@@ -3030,7 +3527,8 @@
         const s = 38 + i * spacing;
         const pose = sampleCarPath(s, laneIdx, dir);
         const usePlow = isSnow && (i % 2 === 0);
-        const veh = usePlow ? createSnowPlow3D(i) : createCar3D(i, false);
+        const useTruck = !usePlow && (i % 3 === 1);
+        const veh = usePlow ? createSnowPlow3D(i) : (useTruck ? createTruck3D(i) : createCar3D(i, false));
         veh.group.position.set(pose.x, pose.y, pose.z);
         veh.group.rotation.y = pose.rotY;
         veh.group.rotation.x = pose.slope;
@@ -3049,63 +3547,87 @@
 
       const plaza = new THREE.Mesh(
         new THREE.PlaneGeometry(24, 18),
-        new THREE.MeshStandardMaterial({ map: getProceduralTexture('pavement', 4, 3), roughness: 0.82 })
+        new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('pavement', 4, 3),
+          roughness: 0.82,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2
+        })
       );
       plaza.rotation.x = -Math.PI / 2;
-      plaza.position.set(0, finishY + 0.135, finishZ - 4.9);
+      plaza.position.set(0, finishY + 0.18, finishZ - 4.9);
       plaza.receiveShadow = true;
       streetGroup.add(plaza);
 
-      const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 10.0), makeMat(0xdc2626, 0.78, 0.05));
+      const carpetMat = makeMat(0xdc2626, 0.78, 0.05);
+      carpetMat.polygonOffset = true;
+      carpetMat.polygonOffsetFactor = -3;
+      const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 10.0), carpetMat);
       carpet.rotation.x = -Math.PI / 2;
-      carpet.position.set(0, finishY + 0.175, finishZ + 0.3);
+      carpet.position.set(0, finishY + 0.23, finishZ + 0.3);
       streetGroup.add(carpet);
 
       const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -2 });
       [-1.2, -0.4, 0.4, 1.2].forEach(sx => {
         const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 2.2), stripeMat);
         stripe.rotation.x = -Math.PI / 2;
-        stripe.position.set(sx, finishY + 0.05, finishZ + 9.8);
+        stripe.position.set(sx, finishY + 0.08, finishZ + 9.8);
         streetGroup.add(stripe);
       });
 
       const brickMat = new THREE.MeshStandardMaterial({ map: getProceduralTexture('brick', 4, 2), roughness: 0.85 });
       const schoolGrp = new THREE.Group();
-      schoolGrp.position.set(0, finishY + 0.12, finishZ - 9.2);
+      schoolGrp.position.set(0, finishY + 0.18, finishZ - 9.2);
 
       const mainHall = new THREE.Mesh(new THREE.BoxGeometry(18, 6.8, 7.5), brickMat);
       mainHall.position.y = 3.4; mainHall.castShadow = true;
       const roof = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.65, 8.2), makeMat(isSnow ? 0xe2e8f0 : 0x1e293b, 0.7, 0.1));
-      roof.position.y = 7.1;
+      roof.position.y = 7.13;
       const tower = new THREE.Mesh(new THREE.BoxGeometry(3.8, 3.2, 3.8), brickMat);
-      tower.position.set(0, 8.8, 0.5);
+      tower.position.set(0, 9.05, 0.5);
       const spire = new THREE.Mesh(new THREE.ConeGeometry(2.9, 2.8, 4), makeMat(isSnow ? 0xf8fafc : 0x1e3a8a, 0.6, 0.1));
-      spire.rotation.y = Math.PI / 4; spire.position.set(0, 11.8, 0.5);
+      spire.rotation.y = Math.PI / 4; spire.position.set(0, 12.05, 0.5);
 
-      const clockFace = new THREE.Mesh(new THREE.CircleGeometry(1.1, 20), makeMat(0xffffff, 0.3, 0.05));
-      clockFace.position.set(0, 8.9, 2.45);
-      const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.72, 0.06), makeMat(0x0f172a, 0.5, 0.1));
-      hand1.position.set(0, 9.16, 2.52);
-      const hand2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.06), makeMat(0x0f172a, 0.5, 0.1));
-      hand2.position.set(0.22, 8.9, 2.52);
+      // 3D clock rim + well-separated clock face & hands (zero distant z-fighting)
+      const clockRim = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.22, 20), makeMat(0x1e3a8a, 0.5, 0.2));
+      clockRim.rotation.x = Math.PI / 2;
+      clockRim.position.set(0, 9.15, 2.48);
+      const clockFace = new THREE.Mesh(new THREE.CircleGeometry(1.06, 20), makeMat(0xffffff, 0.3, 0.05));
+      clockFace.position.set(0, 9.15, 2.61);
+      const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.72, 0.08), makeMat(0x0f172a, 0.5, 0.1));
+      hand1.position.set(0, 9.41, 2.68);
+      const hand2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.08), makeMat(0x0f172a, 0.5, 0.1));
+      hand2.position.set(0.22, 9.15, 2.68);
 
       const doorway = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.4, 0.5), makeMat(0x0f172a, 0.9, 0.02));
-      doorway.position.set(0, 1.7, 3.65);
+      doorway.position.set(0, 1.7, 3.72);
+
+      // 3D signboard frame + proud sign face (completely eliminates school sign flashing!)
+      const signBack = new THREE.Mesh(new THREE.BoxGeometry(7.55, 1.95, 0.28), makeMat(0x1e3a8a, 0.6, 0.15));
+      signBack.position.set(0, 5.2, 3.92);
       const signMesh = new THREE.Mesh(
         new THREE.PlaneGeometry(7.2, 1.7),
-        new THREE.MeshBasicMaterial({ map: getProceduralTexture('school_sign', 1, 1) })
+        new THREE.MeshBasicMaterial({
+          map: getProceduralTexture('school_sign', 1, 1),
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -4
+        })
       );
-      signMesh.position.set(0, 5.2, 3.84);
+      signMesh.position.set(0, 5.2, 4.10);
 
+      // 3D framed school windows instead of coplanar flat planes
+      const winGlassMat = makeGlossyMat(0xfef08a, 0.2, 0.3);
       [-6.2, -3.6, 3.6, 6.2].forEach(wx => {
         [2.2, 4.8].forEach(wy => {
-          const w = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.4), makeGlossyMat(0xfef08a, 0.2, 0.3));
-          w.position.set(wx, wy, 3.84);
+          const w = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.4, 0.22), winGlassMat);
+          w.position.set(wx, wy, 3.88);
           schoolGrp.add(w);
         });
       });
 
-      schoolGrp.add(mainHall, roof, tower, spire, clockFace, hand1, hand2, doorway, signMesh);
+      schoolGrp.add(mainHall, roof, tower, spire, clockRim, clockFace, hand1, hand2, doorway, signBack, signMesh);
       streetGroup.add(schoolGrp);
 
       const star = createUprightGoldStar();
@@ -3132,11 +3654,7 @@
       const bike = createBicycle3D(bikeSpec);
       const eqBag = getEquippedBag();
       const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
-      rider.group.position.set(0, bikeSpec.isMountain ? 0.5 : 0.46, 0.22);
-      rider.group.rotation.y = Math.PI;
-      rider.torso.rotation.x = 0.3;
-      rider.armL.rotation.x = -1.05;
-      rider.armR.rotation.x = -1.05;
+      poseRiderOnBike(rider, bikeSpec);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
       state.bikeRig = { group: rigGroup, bike, rider };
@@ -3245,17 +3763,6 @@
           }
         });
       }
-
-      // Summit Starting Gate Arch
-      const startY = getRoadHeight(-1.5);
-      [-6.5, 6.5].forEach(px => {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 5.4, 10), postMat);
-        pole.position.set(px, startY + 2.7, -1.5);
-        streetGroup.add(pole);
-      });
-      const startBeam = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.75, 0.32), makeMat(0x16a34a, 0.65));
-      startBeam.position.set(0, startY + 5.1, -1.5);
-      streetGroup.add(startBeam);
 
       // ---- 27 DIRT JUMPS ACROSS THE 1260m MOUNTAIN DESCENT ----
       const dirtRampTex = getProceduralTexture('dirt_ramp', 1, 1);
@@ -3395,9 +3902,14 @@
       bannerBoard.position.set(0, finishY + 5.2, finishZ);
       const bannerFront = new THREE.Mesh(
         new THREE.PlaneGeometry(13.6, 1.8),
-        new THREE.MeshBasicMaterial({ map: getProceduralTexture('finish_banner', 1, 1) })
+        new THREE.MeshBasicMaterial({
+          map: getProceduralTexture('finish_banner', 1, 1),
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -4
+        })
       );
-      bannerFront.position.set(0, finishY + 5.2, finishZ + 0.24);
+      bannerFront.position.set(0, finishY + 5.2, finishZ + 0.28);
       streetGroup.add(bannerBoard, bannerFront);
 
       const star = createUprightGoldStar();
@@ -3451,11 +3963,7 @@
       const bike = createBicycle3D(mtbSpec);
       const eqBag = getEquippedBag();
       const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
-      rider.group.position.set(0, 0.5, 0.22);
-      rider.group.rotation.y = Math.PI;
-      rider.torso.rotation.x = 0.34;
-      rider.armL.rotation.x = -1.08;
-      rider.armR.rotation.x = -1.08;
+      poseRiderOnBike(rider, mtbSpec);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
       state.bikeRig = { group: rigGroup, bike, rider };
@@ -3683,6 +4191,8 @@
     function renderMenuLevels() {
       ui.menuStars.textContent = saveData.stars;
       ui.shopStars.textContent = saveData.stars;
+      const levelsStarsEl = document.getElementById('levels-stars');
+      if (levelsStarsEl) levelsStarsEl.textContent = saveData.stars;
       updateMusicButtons();
       ui.levelList.innerHTML = '';
 
@@ -3862,6 +4372,8 @@
       ui.btnPedal.classList.remove('active');
 
       ui.menuOverlay.classList.add('hidden');
+      const levelsOverlayEl = document.getElementById('levels-overlay');
+      if (levelsOverlayEl) levelsOverlayEl.classList.add('hidden');
       ui.hofOverlay.classList.add('hidden');
       ui.shopOverlay.classList.add('hidden');
       ui.pauseOverlay.classList.add('hidden');
@@ -4135,6 +4647,8 @@
       ui.resultOverlay.classList.add('hidden');
       ui.hofOverlay.classList.add('hidden');
       ui.shopOverlay.classList.add('hidden');
+      const levelsOverlay = document.getElementById('levels-overlay');
+      if (levelsOverlay) levelsOverlay.classList.add('hidden');
       const settingsOverlay = document.getElementById('settings-overlay');
       if (settingsOverlay) settingsOverlay.classList.add('hidden');
       ui.menuOverlay.classList.remove('hidden');
@@ -4184,7 +4698,24 @@
       if (state.levelIndex + 1 < LEVELS.length) startLevel(state.levelIndex + 1);
       else returnToMenu();
     });
-    ui.btnResMenu.addEventListener('click', returnToMenu);
+    const btnOpenLevels = document.getElementById('btn-open-levels');
+    const levelsOverlay = document.getElementById('levels-overlay');
+    const btnCloseLevels = document.getElementById('btn-close-levels');
+    if (btnOpenLevels && levelsOverlay) {
+      btnOpenLevels.addEventListener('click', () => {
+        audio.unlock();
+        renderMenuLevels();
+        levelsOverlay.classList.remove('hidden');
+      });
+    }
+    if (btnCloseLevels && levelsOverlay) {
+      btnCloseLevels.addEventListener('click', () => levelsOverlay.classList.add('hidden'));
+    }
+
+    ui.btnResMenu.addEventListener('click', () => {
+      returnToMenu();
+      if (levelsOverlay) levelsOverlay.classList.remove('hidden');
+    });
 
     // Settings & Privacy modal (App Store compliance)
     const btnOpenSettings = document.getElementById('btn-open-settings');
@@ -4368,6 +4899,7 @@
             state.player.shirtMat.color.setHex(0x2563eb);
             state.player.pantsMat.color.setHex(0x1e293b);
             state.player.collar.visible = true;
+            if (state.player.tie) state.player.tie.visible = true;
           }
           if (key === 'bag' && state.player) {
             state.player.backpack.visible = true;
@@ -4598,6 +5130,14 @@
         c.veh.group.rotation.x = pose.slope;
 
         c.veh.wheels.forEach(w => { w.rotation.x -= c.speed * dt * 1.8; });
+        // Dynamic hill visual feedback: bright red brake lights going downhill, exhaust puffs climbing uphill!
+        if (c.veh.tailMat) {
+          c.veh.tailMat.color.setHex(pose.slope < -0.035 ? 0xff1e1e : 0x991b1b);
+        }
+        if (pose.slope > 0.04 && Math.random() < dt * 3.5 && Math.abs(state.bikeZ - c.z) < 42) {
+          const backSign = c.dir > 0 ? 1 : -1;
+          spawnFxBurst(c.x - 0.55 * backSign, pose.y + 0.42, c.z + backSign * (c.veh.halfL + 0.1), [0xcbd5e1, 0x94a3b8], 1, 1.1, 1.4, 0.45, 0.75);
+        }
         if (c.veh.beacon) {
           c.veh.beacon.material.color.setHex(Math.floor(t * 7 + i) % 2 === 0 ? 0xfacc15 : 0xf97316);
         }
@@ -4607,13 +5147,25 @@
         }
       }
 
-      // ---- PRAM WALKERS & DOG WALKER (PAVEMENT) ----
+      // ---- PRAM WALKERS & DOG WALKER (PAVEMENT — never walk through ramps or snowmen) ----
+      function isPavementBlocked(laneIdx, zPos) {
+        for (let j = 0; j < state.snowmen.length; j++) {
+          if (state.snowmen[j].laneIdx === laneIdx && Math.abs(state.snowmen[j].z - zPos) < 2.6) return true;
+        }
+        for (let j = 0; j < state.ramps.length; j++) {
+          if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 3.4) return true;
+        }
+        return false;
+      }
+
       const maxPaveZ = -state.routeLength + 24;
       for (let i = 0; i < state.prams.length; i++) {
         const pr = state.prams[i];
-        pr.z += pr.dir * pr.speed * dt;
-        if (pr.z > -12) pr.dir = -1;
-        if (pr.z < maxPaveZ) pr.dir = 1;
+        const nextZ = pr.z + pr.dir * pr.speed * dt;
+        if (nextZ > -12) pr.dir = -1;
+        else if (nextZ < maxPaveZ) pr.dir = 1;
+        else if (isPavementBlocked(pr.laneIdx, nextZ + pr.dir * 1.1)) pr.dir = -pr.dir;
+        else pr.z = nextZ;
         const py = getRoadHeight(pr.z) + 0.14;
         pr.obj.group.position.set(pr.x, py, pr.z);
         pr.obj.group.rotation.y = pr.dir > 0 ? 0 : Math.PI;
@@ -4628,9 +5180,11 @@
 
       if (state.dogWalker) {
         const dw = state.dogWalker;
-        dw.z += dw.dir * dw.speed * dt;
-        if (dw.z > -12) dw.dir = -1;
-        if (dw.z < maxPaveZ) dw.dir = 1;
+        const nextZ = dw.z + dw.dir * dw.speed * dt;
+        if (nextZ > -12) dw.dir = -1;
+        else if (nextZ < maxPaveZ) dw.dir = 1;
+        else if (isPavementBlocked(dw.laneIdx, nextZ + dw.dir * 1.2)) dw.dir = -dw.dir;
+        else dw.z = nextZ;
         const dy = getRoadHeight(dw.z) + 0.14;
         dw.obj.group.position.set(dw.x, dy, dw.z);
         dw.obj.group.rotation.y = dw.dir > 0 ? 0 : Math.PI;
@@ -4652,8 +5206,18 @@
         }
       }
 
-      // ---- MOUNTAIN TRAIL TREES & UPHILL TREKKERS ----
+      // ---- MOUNTAIN TRAIL TREES & UPHILL TREKKERS (Trekkers sidestep around dirt ramps & trees!) ----
       if (state.isMountain) {
+        function isTrailLaneBlocked(laneIdx, zPos) {
+          for (let j = 0; j < state.ramps.length; j++) {
+            if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 4.4) return true;
+          }
+          for (let j = 0; j < state.trailTrees.length; j++) {
+            if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 2.6) return true;
+          }
+          return false;
+        }
+
         for (let i = 0; i < state.trailTrees.length; i++) {
           const tr = state.trailTrees[i];
           if (airborneHeight < 2.2 && Math.abs(state.bikeX - tr.x) < 1.05 && Math.abs(state.bikeZ - tr.z) < 1.05) {
@@ -4663,9 +5227,36 @@
 
         for (let i = 0; i < state.hikers.length; i++) {
           const hk = state.hikers[i];
-          hk.z += hk.speed * dt;
+          if (typeof hk.rotY !== 'number') hk.rotY = 0;
+          const lookMidZ = hk.z + 4.5;
+          const lookFarZ = hk.z + 8.0;
+          if (isTrailLaneBlocked(hk.laneIdx, lookMidZ) || isTrailLaneBlocked(hk.laneIdx, lookFarZ)) {
+            const cands = [hk.laneIdx - 1, hk.laneIdx + 1, hk.laneIdx - 2, hk.laneIdx + 2]
+              .filter(l => l >= 0 && l <= 3);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isTrailLaneBlocked(cands[c], hk.z) && !isTrailLaneBlocked(cands[c], lookMidZ) && !isTrailLaneBlocked(cands[c], lookFarZ)) {
+                hk.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          const targetHkX = LANES[hk.laneIdx];
+          const dxLane = targetHkX - hk.x;
+          const maxStep = 1.35 * dt;
+          let targetRotY = 0;
+          if (Math.abs(dxLane) <= maxStep) {
+            hk.x = targetHkX;
+          } else {
+            hk.x += Math.sign(dxLane) * maxStep;
+            targetRotY = Math.sign(dxLane) * (Math.PI / 4); // Smooth 45-degree turn while changing lanes!
+          }
+          hk.rotY += (targetRotY - hk.rotY) * Math.min(1, dt * 8);
+          if (!isTrailLaneBlocked(hk.laneIdx, hk.z + 1.2)) {
+            hk.z += hk.speed * dt;
+          }
           if (hk.z > -14) hk.z = -state.routeLength + 34;
           hk.char.group.position.set(hk.x, getRoadHeight(hk.z), hk.z);
+          hk.char.group.rotation.y = hk.rotY;
           const sw = Math.sin(t * 6.5 + hk.phase) * 0.5;
           hk.char.legL.rotation.x = sw;
           hk.char.legR.rotation.x = -sw;
