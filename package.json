@@ -1,0 +1,25 @@
+{
+  "name": "school-run",
+  "version": "1.0.0",
+  "description": "School Run! — 3D morning rush & downhill mountain biking arcade game packaged for Web and Apple iOS App Store.",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve www -l 8080",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "assets": "npx @capacitor/assets generate --ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  }
+}
