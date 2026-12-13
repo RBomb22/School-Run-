@@ -850,17 +850,19 @@
     // =========================================================================
     // 3. THREE.JS SCENE, HIGH-PRECISION DEPTH CAMERA, LIGHTING & TEXTURES
     // =========================================================================
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x38bdf8);
     scene.fog = new THREE.FogExp2(0x38bdf8, 0.0044);
 
-    // Near plane at 0.45 dramatically improves depth-buffer precision & eliminates distant mountain flicker!
-    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, 420);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Near plane at 0.45 improves depth-buffer precision; tighter far clip on iPhone/mobile boosts FPS!
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, isMobile ? 250 : 420);
+    const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = isMobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     ui.container.appendChild(renderer.domElement);
@@ -871,10 +873,11 @@
     const dirLight = new THREE.DirectionalLight(0xfff7d6, 1.24);
     dirLight.position.set(16, 30, 18);
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isMobile ? 512 : 2048;
+    dirLight.shadow.mapSize.set(shadowSize, shadowSize);
     dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 130;
-    const sc = 34;
+    dirLight.shadow.camera.far = isMobile ? 85 : 130;
+    const sc = isMobile ? 22 : 34;
     dirLight.shadow.camera.left = -sc;
     dirLight.shadow.camera.right = sc;
     dirLight.shadow.camera.top = sc;
@@ -1064,7 +1067,7 @@
     }
 
     // Falling snow particles for snow levels 6-10
-    const snowCount = 700;
+    const snowCount = isMobile ? 240 : 700;
     const snowPositions = new Float32Array(snowCount * 3);
     for (let i = 0; i < snowCount; i++) {
       snowPositions[i * 3] = (Math.random() - 0.5) * 44;
@@ -1474,7 +1477,7 @@
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(repeatX, repeatY);
-      tex.anisotropy = 4;
+      tex.anisotropy = isMobile ? 1 : 4;
       textureCache[key] = tex;
       return tex;
     }
@@ -4231,6 +4234,33 @@
       state.invulnTimer = 0;
       state.slowTimer = 0;
       state.pedalBoostTimer = 0;
+
+      // Freeze static world matrices on mobile/desktop to eliminate per-frame matrix updates on thousands of static meshes
+      if (isMobile) {
+        const dynamicRoots = new Set();
+        if (state.bikeRig) dynamicRoots.add(state.bikeRig.group);
+        if (state.schoolStar) dynamicRoots.add(state.schoolStar);
+        if (state.trailBear) dynamicRoots.add(state.trailBear.group);
+        if (state.fishermanBobber) dynamicRoots.add(state.fishermanBobber.group);
+        if (state.dogWalker) dynamicRoots.add(state.dogWalker.obj.group);
+        state.cars.forEach(c => dynamicRoots.add(c.veh.group));
+        state.prams.forEach(p => dynamicRoots.add(p.obj.group));
+        state.aiRacers.forEach(a => dynamicRoots.add(a.rig.group));
+        state.hikers.forEach(h => dynamicRoots.add(h.char.group));
+        state.schoolFriends.forEach(f => dynamicRoots.add(f.char.group));
+        state.canyonBirds.forEach(b => dynamicRoots.add(b.group));
+        state.riverRipples.forEach(r => dynamicRoots.add(r.group));
+        streetGroup.children.forEach(ch => {
+          if (!dynamicRoots.has(ch)) {
+            ch.traverse(o => {
+              o.updateMatrix();
+              o.matrixAutoUpdate = false;
+              if (o.isMesh && o.castShadow) o.castShadow = false;
+            });
+          }
+        });
+        if (state.fishermanBobber) state.fishermanBobber.group.matrixAutoUpdate = true;
+      }
     }
 
     // =========================================================================
@@ -4320,7 +4350,8 @@
         const cliffDeepMat = new THREE.MeshStandardMaterial({ map: strataTex, color: 0xc97b55, roughness: 0.94, metalness: 0.02 });
         const talusMat = new THREE.MeshStandardMaterial({ map: getProceduralTexture('canyon_rock', 3, 2), color: 0xc98b5b, roughness: 0.96 });
 
-        for (let cz = -485; cz >= finishZ - 60; cz -= 34) {
+        const wallStep = isMobile ? 44 : 34;
+        for (let cz = -485; cz >= finishZ - 60; cz -= wallStep) {
           // Wide natural gorge gap between the canyon walls for the crossing blue river (-858 to -928)!
           if (cz <= -858 && cz >= -928) continue;
           const cy = getRoadHeight(cz);
@@ -4727,7 +4758,8 @@
       const postMat = makeMat(0x78350f, 0.88);
       const flagCols = [0xef4444, 0xfacc15, 0x38bdf8, 0xf97316];
       let flagIdx = 0;
-      for (let z = 8; z >= finishZ + 14; z -= 11) {
+      const edgeStep = isMobile ? 16 : 11;
+      for (let z = 8; z >= finishZ + 14; z -= edgeStep) {
         if (isCanyon && ((z <= -418 && z >= -492) || (z <= -878 && z >= -908))) continue;
         const y = getRoadHeight(z);
         [-(halfW + 0.35), halfW + 0.35].forEach(sideX => {
@@ -5287,6 +5319,33 @@
       state.invulnTimer = 0;
       state.slowTimer = 0;
       state.pedalBoostTimer = 0;
+
+      // Freeze static world matrices on mobile/desktop to eliminate per-frame matrix updates on thousands of static meshes
+      if (isMobile) {
+        const dynamicRoots = new Set();
+        if (state.bikeRig) dynamicRoots.add(state.bikeRig.group);
+        if (state.schoolStar) dynamicRoots.add(state.schoolStar);
+        if (state.trailBear) dynamicRoots.add(state.trailBear.group);
+        if (state.fishermanBobber) dynamicRoots.add(state.fishermanBobber.group);
+        if (state.dogWalker) dynamicRoots.add(state.dogWalker.obj.group);
+        state.cars.forEach(c => dynamicRoots.add(c.veh.group));
+        state.prams.forEach(p => dynamicRoots.add(p.obj.group));
+        state.aiRacers.forEach(a => dynamicRoots.add(a.rig.group));
+        state.hikers.forEach(h => dynamicRoots.add(h.char.group));
+        state.schoolFriends.forEach(f => dynamicRoots.add(f.char.group));
+        state.canyonBirds.forEach(b => dynamicRoots.add(b.group));
+        state.riverRipples.forEach(r => dynamicRoots.add(r.group));
+        streetGroup.children.forEach(ch => {
+          if (!dynamicRoots.has(ch)) {
+            ch.traverse(o => {
+              o.updateMatrix();
+              o.matrixAutoUpdate = false;
+              if (o.isMesh && o.castShadow) o.castShadow = false;
+            });
+          }
+        });
+        if (state.fishermanBobber) state.fishermanBobber.group.matrixAutoUpdate = true;
+      }
     }
 
     function buildRacePodium3D(finishY, finishZ, standings) {
@@ -7344,25 +7403,36 @@
         fr.char.armR.rotation.z = 2.3 - Math.sin(t * 9 + fr.phase) * 0.35;
       }
 
-      // ---- HUD PROGRESS BAR, SPEEDOMETER & SPEED LINES ----
+      // ---- HUD PROGRESS BAR, SPEEDOMETER & SPEED LINES (throttled DOM writes for smooth iOS Safari FPS) ----
       const distDone = Math.max(0, Math.min(state.routeLength, -state.bikeZ));
-      const pct = (distDone / state.routeLength) * 100;
-      ui.streetProgFill.style.width = `${pct.toFixed(1)}%`;
-      ui.streetDistLabel.textContent = `${Math.max(0, Math.ceil(state.routeLength - distDone))}m`;
+      const pct = Math.round((distDone / state.routeLength) * 200) * 0.5;
+      if (pct !== state._lastPct) {
+        state._lastPct = pct;
+        ui.streetProgFill.style.width = `${pct.toFixed(1)}%`;
+      }
+      const distRem = Math.max(0, Math.ceil(state.routeLength - distDone));
+      if (distRem !== state._lastDistRem) {
+        state._lastDistRem = distRem;
+        ui.streetDistLabel.textContent = `${distRem}m`;
+      }
 
       const kmh = Math.round(state.bikeSpeed * 2.4);
-      if (hudSpeedEl) {
+      if (hudSpeedEl && kmh !== state._lastKmh) {
+        state._lastKmh = kmh;
         hudSpeedEl.textContent = `⚡ ${kmh} km/h`;
         hudSpeedEl.classList.toggle('fast', kmh >= 34);
       }
       if (speedLinesEl) {
-        const lineAlpha = Math.max(0, Math.min(0.65, (state.bikeSpeed - 12.5) / 14));
-        speedLinesEl.style.opacity = lineAlpha.toFixed(2);
+        const lineAlpha = Math.round(Math.max(0, Math.min(0.65, (state.bikeSpeed - 12.5) / 14)) * 20) / 20;
+        if (lineAlpha !== state._lastLineAlpha) {
+          state._lastLineAlpha = lineAlpha;
+          speedLinesEl.style.opacity = lineAlpha.toFixed(2);
+        }
       }
 
       // ---- CAMERA, DYNAMIC SPEED FOV, SHAKE, LIGHTING & SKY FOLLOW ----
       const targetFov = 56 + Math.max(0, Math.min(11, (state.bikeSpeed - 9) * 0.65)) + (airborneHeight > 0.3 ? 3.5 : 0);
-      if (Math.abs(camera.fov - targetFov) > 0.05) {
+      if (Math.abs(camera.fov - targetFov) > 0.25) {
         camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 6);
         camera.updateProjectionMatrix();
       }
