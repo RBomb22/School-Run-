@@ -120,7 +120,7 @@
         id: 4,
         name: 'Hilly Thursday',
         desc: 'Big climbs · Heavy rush · 315m',
-        timeLimit: 52,
+        timeLimit: 42,
         routeLength: 315,
         hillAmp: 2.8,
         carCount: 9,
@@ -138,7 +138,7 @@
         id: 5,
         name: 'Final Bell Friday',
         desc: 'Steep hills · Busy Friday rush · 365m',
-        timeLimit: 51,
+        timeLimit: 41,
         routeLength: 365,
         hillAmp: 3.4,
         carCount: 12,
@@ -156,7 +156,7 @@
         id: 6,
         name: 'Frosty Morning',
         desc: '❄️ Snow · Snowmen, ice & snow ploughs · 320m',
-        timeLimit: 50,
+        timeLimit: 43,
         routeLength: 320,
         hillAmp: 2.2,
         carCount: 10,
@@ -176,7 +176,7 @@
         id: 7,
         name: 'Snowdrift Sprint',
         desc: '❄️ Snow hills · Busier ploughs & ice · 365m',
-        timeLimit: 50,
+        timeLimit: 43,
         routeLength: 365,
         hillAmp: 2.8,
         carCount: 12,
@@ -196,7 +196,7 @@
         id: 8,
         name: 'Snowplough Avenue',
         desc: '❄️ Heavy snow ploughs · Icy climbs · 405m',
-        timeLimit: 51,
+        timeLimit: 44,
         routeLength: 405,
         hillAmp: 3.4,
         carCount: 14,
@@ -216,7 +216,7 @@
         id: 9,
         name: 'Blizzard Rush',
         desc: '❄️ Steep snowy hills · Fast ploughs · 445m',
-        timeLimit: 51,
+        timeLimit: 44,
         routeLength: 445,
         hillAmp: 4.0,
         carCount: 16,
@@ -236,7 +236,7 @@
         id: 10,
         name: 'Arctic Final Bell',
         desc: '❄️ Ultimate snowstorm challenge · 485m',
-        timeLimit: 52,
+        timeLimit: 45,
         routeLength: 485,
         hillAmp: 4.5,
         carCount: 18,
@@ -673,9 +673,11 @@
 
       const normalPlaylist = ['./menu-music.mp3', './icicle-sprint.mp3'];
       const mountainTrackSrc = './leap-into-gold.mp3';
+      const snowTrackSrc = './midnight-alpine-run.mp3';
       let normalIndex = 0;
-      let currentTrack = 'normal'; // 'normal' | 'mountain'
+      let currentTrack = 'normal'; // 'normal' | 'mountain' | 'snow'
       let repeatMountain = false;
+      let repeatSnow = false;
 
       const bgmTrack = new Audio(normalPlaylist[0]);
       bgmTrack.loop = false;
@@ -716,6 +718,16 @@
         if (!wantMusic || !saveData.musicOn) return;
         if (currentTrack === 'mountain') {
           if (repeatMountain) {
+            try { bgmTrack.currentTime = 0; } catch (e) {}
+            tryPlayBgm();
+          } else {
+            currentTrack = 'normal';
+            normalIndex = 0;
+            loadTrack(normalPlaylist[normalIndex]);
+            tryPlayBgm();
+          }
+        } else if (currentTrack === 'snow') {
+          if (repeatSnow) {
             try { bgmTrack.currentTime = 0; } catch (e) {}
             tryPlayBgm();
           } else {
@@ -778,12 +790,21 @@
         wantMusic = true;
         if (mode === 'mountain') {
           repeatMountain = true;
+          repeatSnow = false;
           if (currentTrack !== 'mountain') {
             currentTrack = 'mountain';
             loadTrack(mountainTrackSrc);
           }
+        } else if (mode === 'snow') {
+          repeatSnow = true;
+          repeatMountain = false;
+          if (currentTrack !== 'snow') {
+            currentTrack = 'snow';
+            loadTrack(snowTrackSrc);
+          }
         } else if (mode === 'menu' || mode === 'house' || mode === 'road') {
           repeatMountain = false;
+          repeatSnow = false;
         }
         if (!saveData.musicOn) {
           pauseBgm(false);
@@ -1471,6 +1492,80 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('MORNING NEWS 7:45', 256, 466);
+      } else if (kind === 'tv_screen_ice') {
+        // Icy storm background
+        const bg = ctx.createLinearGradient(0, 0, 0, 418);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(0.55, '#1e3a8a');
+        bg.addColorStop(1, '#0284c7');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 512, 418);
+
+        // Falling snow dots in background
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+        for (let i = 0; i < 42; i++) {
+          const sx = (i * 97 + 23) % 512;
+          const sy = (i * 61 + 88) % 320 + 86;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3) + 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Top alert header bar
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, 0, 512, 78);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 40px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('WEATHER WARNING', 256, 40);
+
+        // Yellow/red warning triangle on left
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(116, 114);
+        ctx.lineTo(192, 248);
+        ctx.lineTo(40, 248);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 84px Fredoka, sans-serif';
+        ctx.fillText('!', 116, 206);
+
+        // Glowing snowflake crystal on right
+        ctx.strokeStyle = '#bae6fd';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        const cx = 396, cy = 188, sr = 62;
+        for (let a = 0; a < 3; a++) {
+          const ang = (a * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(ang) * sr, cy - Math.sin(ang) * sr);
+          ctx.lineTo(cx + Math.cos(ang) * sr, cy + Math.sin(ang) * sr);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main ICE WARNING text
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 64px Fredoka, sans-serif';
+        ctx.fillText('ICE ALERT!', 256, 316);
+        ctx.fillStyle = '#bae6fd';
+        ctx.font = 'bold 34px Fredoka, sans-serif';
+        ctx.fillText('-4°C · BLACK ICE & SNOW', 256, 376);
+
+        // Bottom breaking-news red ticker
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(0, 418, 512, 94);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 40px Fredoka, sans-serif';
+        ctx.fillText('SEVERE ICE WARNING!', 256, 466);
       }
 
       const tex = new THREE.CanvasTexture(canvas);
@@ -3420,7 +3515,7 @@
       tvBezel.position.set(-3.8, 1.28, 0.45); tvBezel.castShadow = true;
       const tvDisplay = new THREE.Mesh(
         new THREE.PlaneGeometry(1.58, 0.88),
-        new THREE.MeshBasicMaterial({ map: getProceduralTexture('tv_screen', 1, 1) })
+        new THREE.MeshBasicMaterial({ map: getProceduralTexture(isSnow ? 'tv_screen_ice' : 'tv_screen', 1, 1) })
       );
       tvDisplay.position.set(-3.8, 1.28, 0.525);
       const tvLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.02), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
@@ -5912,7 +6007,7 @@
       camera.lookAt(0, 0.5, 0.5);
       skyGroup.position.set(0, 0, 0);
 
-      audio.startMusic('house');
+      audio.startMusic(cfg.isSnow ? 'snow' : 'house');
       if (state.puppyStolenKind) {
         const stolenWord = state.puppyStolenKind === 'shoe' ? 'shoe' : 'backpack';
         showToast(`🐶 Cheeky puppy grabbed your ${stolenWord}! Chase him!`, 2700);
@@ -5936,7 +6031,7 @@
       ui.streetControls.classList.remove('hidden');
 
       audio.doorOpen();
-      audio.startMusic('road');
+      audio.startMusic(cfg.isSnow ? 'snow' : 'road');
       showToast(cfg.isSnow ? '❄️ Watch out for Snow Ploughs & Snowmen!' : '🚲 Pedal & Swipe to Sunnyvale School!', 2200);
     }
 
@@ -5950,7 +6045,8 @@
       } else {
         state.mode = state.prevMode;
         ui.pauseOverlay.classList.add('hidden');
-        audio.startMusic(state.isMountain ? 'mountain' : (state.mode === 'street' ? 'road' : 'house'));
+        const cfg = LEVELS[state.levelIndex];
+        audio.startMusic(state.isMountain ? 'mountain' : (cfg && cfg.isSnow ? 'snow' : (state.mode === 'street' ? 'road' : 'house')));
       }
     }
 
