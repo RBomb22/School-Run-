@@ -945,7 +945,8 @@
     // Near plane at 0.45 dramatically improves depth-buffer precision & eliminates distant mountain flicker!
     const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, IS_MOBILE_GPU ? 340 : 420);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GPU ? 1.5 : 2));
+    // Full crisp 2x Retina resolution + MSAA antialiasing on iPhone/iPad for razor-smooth character & bike edges!
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1109,11 +1110,44 @@
       }
     }
 
+    // Normalizes Tripo character SkinnedMesh materials so characters NEVER turn black on mobile or desktop!
+    function normalizeCharacterGlbMaterials(root) {
+      if (!root) return;
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        o.castShadow = true;
+        o.receiveShadow = true;
+        o.frustumCulled = false;
+        if (o.geometry && o.geometry.attributes && o.geometry.attributes.tangent) {
+          o.geometry.deleteAttribute('tangent');
+        }
+        if (o.material) {
+          const fixCharMat = mat => {
+            if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
+            const opts = {
+              map: mat.map || null,
+              color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+              roughness: 0.78,
+              metalness: 0.04,
+              skinning: !!o.isSkinnedMesh,
+              side: THREE.DoubleSide
+            };
+            if (mat.normalMap && !IS_MOBILE_GPU) {
+              opts.normalMap = mat.normalMap;
+              opts.normalScale = new THREE.Vector2(1.0, 1.0);
+            }
+            return new THREE.MeshStandardMaterial(opts);
+          };
+          o.material = Array.isArray(o.material) ? o.material.map(fixCharMat) : fixCharMat(o.material);
+        }
+      });
+    }
+
     // Loads an independent SkinnedMesh instance of any character GLB (boy, boy2, girl1, girl2) for school friends & podium rivals!
     function attachRecoloredBoyGlb(hostGroup, opts = {}) {
       const { modelName = 'boy', hoodieHex = null, animName = 'cheer', height = 1.66, phase = 0, keepChild = null, onMixer = null } = opts;
       if (!gltfLoader || !AVAILABLE_GLB_MODELS[modelName] || !hostGroup) return;
-      gltfLoader.load(`./models/${modelName}.glb`, gltf => {
+      gltfLoader.load(`./models/${modelName}.glb?v=10e`, gltf => {
         if (!gltf || !gltf.scene || !hostGroup) return;
         const model = gltf.scene;
         model.position.set(0, 0, 0);
@@ -1128,12 +1162,10 @@
         const scale = height / Math.max(0.001, size.y);
         model.scale.setScalar(scale);
         model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-        model.traverse(o => {
-          if (o.isMesh) {
-            o.castShadow = true;
-            o.receiveShadow = true;
-            o.frustumCulled = false;
-            if (hoodieHex && o.material) {
+        normalizeCharacterGlbMaterials(model);
+        if (hoodieHex) {
+          model.traverse(o => {
+            if (o.isMesh && o.material) {
               const applyTint = mat => {
                 const recolored = mat.map ? recolorChildTexture(mat.map, hoodieHex) : null;
                 if (!recolored) return mat;
@@ -1144,8 +1176,8 @@
               };
               o.material = Array.isArray(o.material) ? o.material.map(applyTint) : applyTint(o.material);
             }
-          }
-        });
+          });
+        }
         hostGroup.children.forEach(ch => {
           if (keepChild && ch === keepChild) return;
           ch.visible = false;
@@ -5042,13 +5074,7 @@
         const scale = 1.72 / Math.max(0.001, size.y);
         model.scale.setScalar(scale);
         model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-        model.traverse(obj => {
-          if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            obj.frustumCulled = false;
-          }
-        });
+        normalizeCharacterGlbMaterials(model);
         // Hide procedural body parts so the real 3D boy shines!
         state.player.group.children.forEach(ch => { ch.visible = false; });
         state.player.group.add(model);
@@ -8314,7 +8340,7 @@
               const scale = 1.72 / Math.max(0.001, size.y);
               pBoy.scale.setScalar(scale);
               pBoy.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-              pBoy.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+              normalizeCharacterGlbMaterials(pBoy);
               charObj.group.children.forEach(ch => { ch.visible = false; });
               charObj.group.add(pBoy);
               if (gltf.animations && gltf.animations.length > 0) {
@@ -9442,25 +9468,33 @@
 
       const mag = Math.hypot(mx, mz);
       const speed = 4.86;
-      let moving = false;
-      if (mag > 0.08) {
-        moving = true;
-        const scale = Math.min(1, mag) / mag;
-        const vx = mx * scale * speed * dt;
-        const vz = mz * scale * speed * dt;
-
-        if (!isCollidingHouse(state.playerX + vx, state.playerZ)) {
-          state.playerX += vx;
+      const targetVx = mag > 0.08 ? (mx * (Math.min(1, mag) / mag) * speed) : 0;
+      const targetVz = mag > 0.08 ? (mz * (Math.min(1, mag) / mag) * speed) : 0;
+      const accel = mag > 0.08 ? Math.min(1, dt * 14) : Math.min(1, dt * 16);
+      state.playerVelX = (state.playerVelX || 0) + (targetVx - (state.playerVelX || 0)) * accel;
+      state.playerVelZ = (state.playerVelZ || 0) + (targetVz - (state.playerVelZ || 0)) * accel;
+      const curSpd = Math.hypot(state.playerVelX, state.playerVelZ);
+      const moving = curSpd > 0.25;
+      if (curSpd > 0.02) {
+        const dxStep = state.playerVelX * dt;
+        const dzStep = state.playerVelZ * dt;
+        if (!isCollidingHouse(state.playerX + dxStep, state.playerZ)) {
+          state.playerX += dxStep;
+        } else {
+          state.playerVelX = 0;
         }
-        if (!isCollidingHouse(state.playerX, state.playerZ + vz)) {
-          state.playerZ += vz;
+        if (!isCollidingHouse(state.playerX, state.playerZ + dzStep)) {
+          state.playerZ += dzStep;
+        } else {
+          state.playerVelZ = 0;
         }
-
-        const targetRot = Math.atan2(mx, mz);
-        let diff = targetRot - state.playerRot;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        state.playerRot += diff * Math.min(1, dt * 14);
+        if (mag > 0.08) {
+          const targetRot = Math.atan2(mx, mz);
+          let diff = targetRot - state.playerRot;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          state.playerRot += diff * Math.min(1, dt * 11);
+        }
       }
 
       if (state.player) {
@@ -9833,7 +9867,7 @@
       const activeLanes = getActiveLanes();
       const targetX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, state.bikeLane))];
       const steerDelta = targetX - state.bikeX;
-      state.bikeX += steerDelta * Math.min(1, dt * 12.5);
+      state.bikeX += steerDelta * Math.min(1, dt * 10.5);
 
       // Ground height (pavement is +0.14 on outer lanes 0 & 3 in regular/snow street levels; arched bridge deck on Jungle Race)
       const isPavement = !state.isMountain && (state.bikeLane === 0 || state.bikeLane === 3);
@@ -9890,16 +9924,17 @@
         }
       }
 
-      // Update bike & rider 3D transform + animations (including steering yaw into lane changes!)
+      // Update bike & rider 3D transform + smooth damped lean, yaw, pitch & continuous pedaling!
       if (state.bikeRig) {
         state.bikeRig.group.position.set(state.bikeX, state.bikeY, state.bikeZ);
-        state.bikeRig.group.rotation.z = Math.max(-0.35, Math.min(0.35, -steerDelta * 0.16));
-        const targetBikeYaw = Math.max(-0.36, Math.min(0.36, -steerDelta * 0.16));
-        state.bikeRig.group.rotation.y += (targetBikeYaw - state.bikeRig.group.rotation.y) * Math.min(1, dt * 14);
+        const targetBikeRoll = Math.max(-0.34, Math.min(0.34, -steerDelta * 0.15));
+        state.bikeRig.group.rotation.z += (targetBikeRoll - state.bikeRig.group.rotation.z) * Math.min(1, dt * 10);
+        const targetBikeYaw = Math.max(-0.32, Math.min(0.32, -steerDelta * 0.14));
+        state.bikeRig.group.rotation.y += (targetBikeYaw - state.bikeRig.group.rotation.y) * Math.min(1, dt * 10);
         const targetBikePitch = airborneHeight > 0.15
           ? Math.max(-0.42, Math.min(0.45, state.bikeVelY * 0.04))
           : effectiveSlope;
-        state.bikeRig.group.rotation.x += (targetBikePitch - state.bikeRig.group.rotation.x) * Math.min(1, dt * 12);
+        state.bikeRig.group.rotation.x += (targetBikePitch - state.bikeRig.group.rotation.x) * Math.min(1, dt * 9);
 
         // Blink gently during brief invulnerability after crash
         state.bikeRig.group.visible = state.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
@@ -9908,9 +9943,10 @@
         state.bikeRig.bike.frontWheel.rotation.x -= wheelSpin;
         state.bikeRig.bike.backWheel.rotation.x -= wheelSpin;
 
-        const pedPhase = t * (isPedaling ? 13 : 6.5);
-        state.bikeRig.rider.legL.rotation.x = Math.sin(pedPhase) * 0.55;
-        state.bikeRig.rider.legR.rotation.x = -Math.sin(pedPhase) * 0.55;
+        // Accumulate pedal phase continuously so pressing/releasing PEDAL never snaps leg positions!
+        state.pedalPhase = (state.pedalPhase || 0) + dt * (isPedaling ? 13 : 6.5);
+        state.bikeRig.rider.legL.rotation.x = Math.sin(state.pedalPhase) * 0.55;
+        state.bikeRig.rider.legR.rotation.x = -Math.sin(state.pedalPhase) * 0.55;
 
         // Animate the cute puppy peeking out of the backpack (and full body floating UP with wagging paws for 2.5s on the big canyon drop!)
         if (state.bikeRig.backpackPup) {
