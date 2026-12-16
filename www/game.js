@@ -945,8 +945,16 @@
     // Near plane at 0.45 dramatically improves depth-buffer precision & eliminates distant mountain flicker!
     const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, IS_MOBILE_GPU ? 340 : 420);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    // Full crisp 2x Retina resolution + MSAA antialiasing on iPhone/iPad for razor-smooth character & bike edges!
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Full crisp 2x Retina on iPhones; smart ~1.4x-1.5x Retina cap on large iPads so framebuffer stays <=2.2M pixels (prevents iPadOS WebKit VRAM black-texture eviction!)
+    function getSafePixelRatio() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (!IS_MOBILE_GPU) return dpr;
+      const cssPixels = Math.max(1, window.innerWidth * window.innerHeight);
+      const maxMobilePixels = 2200000; // Full 2x on iPhone (~1.3M), ~1.4x-1.5x on huge iPad Pro/Air screens
+      const capped = Math.sqrt(maxMobilePixels / cssPixels);
+      return Math.max(1.0, Math.min(dpr, capped));
+    }
+    renderer.setPixelRatio(getSafePixelRatio());
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -983,13 +991,66 @@
         glbCache[url] = new Promise(resolve => {
           gltfLoader.load(
             url,
-            gltf => resolve(gltf),
+            gltf => {
+              if (gltf && gltf.scene) {
+                gltf.scene.traverse(o => {
+                  if (o.isMesh && o.geometry) {
+                    o.geometry.userData = o.geometry.userData || {};
+                    o.geometry.userData.sharedAsset = true;
+                  }
+                });
+              }
+              resolve(gltf);
+            },
             undefined,
             () => resolve(null)
           );
         });
       }
       return glbCache[url];
+    }
+
+    // Re-bake GLB ImageBitmap textures onto clean power-of-2 2D canvases (max 512px on mobile) to bypass iPadOS/iOS Safari's Metal ImageBitmap black-texture bug and cut GLB VRAM by ~16x!
+    const bakedGlbTexCache = new WeakMap();
+    function bakeSafeGlbTexture(tex, maxDim = 512) {
+      if (!tex || !tex.image) return tex;
+      if (!IS_MOBILE_GPU) {
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+      if (bakedGlbTexCache.has(tex)) return bakedGlbTexCache.get(tex);
+      try {
+        const img = tex.image;
+        const srcW = img.width || img.naturalWidth || 512;
+        const srcH = img.height || img.naturalHeight || 512;
+        // Snap to clean power-of-2 <= maxDim so iOS Metal mipmaps never fail or render black
+        let targetW = 1, targetH = 1;
+        while (targetW * 2 <= Math.min(srcW, maxDim)) targetW *= 2;
+        while (targetH * 2 <= Math.min(srcH, maxDim)) targetH *= 2;
+        targetW = Math.max(64, targetW);
+        targetH = Math.max(64, targetH);
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+        const safeTex = new THREE.CanvasTexture(canvas);
+        safeTex.flipY = tex.flipY;
+        safeTex.wrapS = THREE.ClampToEdgeWrapping;
+        safeTex.wrapT = THREE.ClampToEdgeWrapping;
+        safeTex.minFilter = THREE.LinearMipmapLinearFilter;
+        safeTex.magFilter = THREE.LinearFilter;
+        safeTex.anisotropy = 1;
+        safeTex.encoding = THREE.sRGBEncoding;
+        safeTex.needsUpdate = true;
+        bakedGlbTexCache.set(tex, safeTex);
+        if (typeof img.close === 'function') { try { img.close(); } catch (e) {} }
+        tex.dispose();
+        return safeTex;
+      } catch (e) {
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
     }
 
     // Cache normalized geometry, bounds & ONE shared MeshStandardMaterial per GLB so 100+ cloned trees never blow out iOS VRAM or turn black!
@@ -1006,28 +1067,37 @@
       // Normalize materials ONCE on the cached source scene so every clone shares the exact same GPU material & texture!
       root.traverse(obj => {
         if (obj.isMesh) {
-          if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
-            obj.geometry.deleteAttribute('tangent');
+          if (obj.geometry) {
+            obj.geometry.userData = obj.geometry.userData || {};
+            obj.geometry.userData.sharedAsset = true;
+            if (obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
           }
           if (obj.material) {
             const fixMat = mat => {
-              if (mat.map) {
-                mat.map.encoding = THREE.sRGBEncoding;
-                if (IS_MOBILE_GPU) mat.map.anisotropy = 1;
+              const safeMap = mat.map ? bakeSafeGlbTexture(mat.map, 512) : null;
+              if (IS_MOBILE_GPU) {
+                if (mat.normalMap) mat.normalMap.dispose();
+                if (mat.roughnessMap) mat.roughnessMap.dispose();
+                if (mat.metalnessMap) mat.metalnessMap.dispose();
+                if (mat.aoMap) mat.aoMap.dispose();
               }
               const opts = {
-                map: mat.map || null,
-                color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+                map: safeMap,
+                color: safeMap ? 0xffffff : (mat.color || 0xffffff),
                 roughness: 0.78,
                 metalness: 0.04,
                 side: THREE.DoubleSide
               };
-              // Skip heavy normalMap on mobile trees to cut VRAM & shader lookups in half
-              if (mat.normalMap && !(IS_MOBILE_GPU && isTree)) {
+              // Skip heavy normalMap on mobile GLBs to cut VRAM & shader lookups in half
+              if (mat.normalMap && !IS_MOBILE_GPU) {
                 opts.normalMap = mat.normalMap;
                 opts.normalScale = new THREE.Vector2(1.2, 1.2);
               }
-              return new THREE.MeshStandardMaterial(opts);
+              const out = new THREE.MeshStandardMaterial(opts);
+              out.userData = { sharedAsset: true };
+              return out;
             };
             obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
           }
@@ -1188,10 +1258,16 @@
         }
         if (o.material) {
           const fixCharMat = mat => {
-            if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
+            const safeMap = mat.map ? bakeSafeGlbTexture(mat.map, 512) : null;
+            if (IS_MOBILE_GPU) {
+              if (mat.normalMap) mat.normalMap.dispose();
+              if (mat.roughnessMap) mat.roughnessMap.dispose();
+              if (mat.metalnessMap) mat.metalnessMap.dispose();
+              if (mat.aoMap) mat.aoMap.dispose();
+            }
             const opts = {
-              map: mat.map || null,
-              color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+              map: safeMap,
+              color: safeMap ? 0xffffff : (mat.color || 0xffffff),
               roughness: 0.78,
               metalness: 0.04,
               skinning: !!o.isSkinnedMesh,
@@ -2342,7 +2418,7 @@
           ctx.fill();
         }
       } else if (kind === 'speed_bump') {
-        // Real residential tarmac speed hump with crisp white painted triangular chevrons & subtle yellow kerb edge
+        // Full-width residential tarmac speed hump spanning both road lanes with white chevrons & yellow/black kerb ends
         ctx.fillStyle = '#475569';
         ctx.fillRect(0, 0, 512, 512);
         // Subtle asphalt grain
@@ -2350,31 +2426,102 @@
           ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.12)';
           ctx.fillRect((i * 73) % 512, (i * 139) % 512, 4, 4);
         }
-        // Yellow/black kerb side borders
+        // Yellow/black kerb side borders on the far left & right road edges
         ctx.fillStyle = '#facc15';
-        ctx.fillRect(0, 0, 26, 512);
-        ctx.fillRect(486, 0, 26, 512);
+        ctx.fillRect(0, 0, 18, 512);
+        ctx.fillRect(494, 0, 18, 512);
         ctx.fillStyle = '#1e293b';
         for (let y = 0; y < 512; y += 64) {
-          ctx.fillRect(0, y, 26, 32);
-          ctx.fillRect(486, y, 26, 32);
+          ctx.fillRect(0, y, 18, 32);
+          ctx.fillRect(494, y, 18, 32);
         }
-        // Crisp white speed-hump triangular chevron arrows pointing forward (top of canvas = -Z)
+        // Subtle dashed yellow center line running over the middle of the speed bump
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+        ctx.fillRect(250, 32, 12, 180);
+        ctx.fillRect(250, 296, 12, 180);
+        // Crisp white triangular speed-hump chevrons across BOTH lanes (left lane + right lane)
         ctx.fillStyle = '#f8fafc';
-        [105, 256, 407].forEach(cx => {
+        [88, 178, 334, 424].forEach(cx => {
           ctx.beginPath();
           ctx.moveTo(cx, 72);
-          ctx.lineTo(cx + 58, 224);
-          ctx.lineTo(cx - 58, 224);
+          ctx.lineTo(cx + 34, 224);
+          ctx.lineTo(cx - 34, 224);
           ctx.closePath();
           ctx.fill();
           ctx.beginPath();
           ctx.moveTo(cx, 286);
-          ctx.lineTo(cx + 58, 438);
-          ctx.lineTo(cx - 58, 438);
+          ctx.lineTo(cx + 34, 438);
+          ctx.lineTo(cx - 34, 438);
           ctx.closePath();
           ctx.fill();
         });
+      } else if (kind === 'speed_bump_snow') {
+        // Full-width residential speed bump covered in a cozy blanket of winter snow with frosted chevrons peeking through
+        ctx.fillStyle = '#e6eff8';
+        ctx.fillRect(0, 0, 512, 512);
+        // Subtle kerb edges peeking out along the outer sides under the snow
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.72)';
+        ctx.fillRect(0, 0, 18, 512);
+        ctx.fillRect(494, 0, 18, 512);
+        ctx.fillStyle = 'rgba(30, 41, 59, 0.65)';
+        for (let y = 0; y < 512; y += 64) {
+          ctx.fillRect(0, y, 18, 32);
+          ctx.fillRect(494, y, 18, 32);
+        }
+        // Faint snow-dusted yellow center dash
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.42)';
+        ctx.fillRect(250, 32, 12, 180);
+        ctx.fillRect(250, 296, 12, 180);
+        // Soft pale-blue winter snow-drift shading across the curved hump
+        let rng = 5521;
+        const nextR = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
+        for (let i = 0; i < 30; i++) {
+          const cx = nextR() * 512, cy = nextR() * 512;
+          const rx = 36 + nextR() * 64, ry = 18 + nextR() * 34;
+          const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+          g.addColorStop(0, i % 2 === 0 ? 'rgba(255, 255, 255, 0.82)' : 'rgba(148, 179, 212, 0.30)');
+          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle darker tarmac shadows + frosted white chevrons across BOTH lanes
+        [88, 178, 334, 424].forEach(cx => {
+          ctx.fillStyle = 'rgba(100, 116, 139, 0.28)';
+          ctx.beginPath();
+          ctx.moveTo(cx, 68); ctx.lineTo(cx + 38, 228); ctx.lineTo(cx - 38, 228); ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx, 282); ctx.lineTo(cx + 38, 442); ctx.lineTo(cx - 38, 442); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.beginPath();
+          ctx.moveTo(cx, 78); ctx.lineTo(cx + 30, 218); ctx.lineTo(cx - 30, 218); ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx, 292); ctx.lineTo(cx + 30, 432); ctx.lineTo(cx - 30, 432); ctx.closePath(); ctx.fill();
+        });
+        for (let i = 0; i < 900; i++) {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.85)' : 'rgba(148, 179, 212, 0.22)';
+          ctx.fillRect(nextR() * 512, nextR() * 512, 4, 4);
+        }
+      } else if (kind === 'slow_sign') {
+        // Bright yellow roadside warning sign saying "SLOW" with a crisp speed-hump pictogram!
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 26;
+        ctx.strokeRect(24, 24, 464, 464);
+        // Cute speed-bump hump icon at top
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(78, 218, 356, 28);
+        ctx.beginPath();
+        ctx.arc(256, 222, 92, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fill();
+        // Bold "SLOW" lettering below
+        ctx.font = '900 132px "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SLOW', 256, 372);
       } else if (kind === 'roadworks_plate') {
         // Ribbed steel roadworks trench ramp plate with yellow/black hazard edges & subtle directional chevron
         ctx.fillStyle = '#64748b';
@@ -2650,7 +2797,8 @@
       podiumScene: null,
       dogWalker: null,
       schoolStar: null,
-      schoolFriends: []
+      schoolFriends: [],
+      windowWavers: []
     };
 
     function getRoadHeight(z) {
@@ -4314,6 +4462,21 @@
     scene.add(streetGroup);
 
     function clearGroup(grp) {
+      // Properly dispose per-level procedural geometries & non-shared materials so playing multiple levels on iPad never leaks GPU VRAM!
+      grp.traverse(obj => {
+        if (!obj.isMesh) return;
+        if (obj.geometry && !(obj.geometry.userData && obj.geometry.userData.sharedAsset)) {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach(m => {
+            if (m && !(m.userData && m.userData.sharedAsset)) {
+              m.dispose();
+            }
+          });
+        }
+      });
       while (grp.children.length > 0) {
         grp.remove(grp.children[0]);
       }
@@ -5492,6 +5655,7 @@
       state.dogWalker = null;
       state.schoolStar = null;
       state.schoolFriends = [];
+      state.windowWavers = [];
       const isSnow = !!cfg.isSnow;
 
       const zStart = 18;
@@ -5870,116 +6034,68 @@
         streetGroup.add(trR);
       });
 
-      const speedBumpTex = getProceduralTexture('speed_bump', 1, 1);
-      const roadworksTex = getProceduralTexture('roadworks_plate', 1, 1);
-      const snowRampTex = getProceduralTexture('snow', 2, 2);
-      const coneOrangeMat = makeMat(0xf97316, 0.55, 0.06);
-      const coneWhiteMat = makeMat(0xf8fafc, 0.45, 0.05);
-      const coneBaseMat = makeMat(0x1e293b, 0.85, 0.05);
-      const trenchMat = makeMat(0x1e293b, 0.92, 0.04);
+      const speedBumpTex = getProceduralTexture(isSnow ? 'speed_bump_snow' : 'speed_bump', 1, 1);
+      const slowSignFaceMat = new THREE.MeshBasicMaterial({
+        map: getProceduralTexture('slow_sign', 1, 1),
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2
+      });
+      const slowPostMat = makeGlossyMat(0x64748b, 0.35, 0.65);
+      const slowBackMat = makeMat(0x1e293b, 0.6, 0.2);
+      const coneBaseMat = makeMat(isSnow ? 0xcbd5e1 : 0x1e293b, 0.85, 0.05);
       const poleTipMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       const rampZones = [];
       for (let i = 0; i < cfg.rampCount; i++) {
         const frac = (i + 0.65) / (cfg.rampCount + 0.5);
         const rz = -(26 + frac * (cfg.routeLength - 62));
-        const laneIdx = (i % 2 === 0) ? 1 : 2;
-        const rx = LANES[laneIdx];
+        const rx = 0; // Full-width speed bump crossing BOTH lanes of the road!
         const ry = getRoadHeight(rz);
 
         const rampGrp = new THREE.Group();
-        let rampMat;
-
-        if (isSnow) {
-          // Winter Snow Street: sculpted packed snowdrift / snowplough wedge + bright orange winter marker poles!
-          rampMat = new THREE.MeshStandardMaterial({ map: snowRampTex, color: 0xf8fafc, roughness: 0.78, emissive: 0x000000, emissiveIntensity: 0 });
-          const driftShape = new THREE.Shape();
-          // Profile in (z, y) extruded along X: gentle takeoff slope from z=+2.0 up to crest at z=-1.35, steeper back drop to z=-2.1
-          driftShape.moveTo(-2.1, 0);
-          driftShape.lineTo(2.05, 0);
-          driftShape.quadraticCurveTo(0.4, 0.24, -1.25, 0.82);
-          driftShape.quadraticCurveTo(-1.75, 0.86, -2.1, 0);
-          const driftGeo = new THREE.ExtrudeGeometry(driftShape, { depth: 2.38, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
-          driftGeo.translate(0, 0, -1.19);
-          driftGeo.rotateY(-Math.PI / 2); // Now x = width [-1.19..1.19], z = length [-2.1..2.05] with gentle slope facing +Z player!
-          const driftMesh = new THREE.Mesh(driftGeo, rampMat);
-          driftMesh.castShadow = true;
-          driftMesh.receiveShadow = true;
-          rampGrp.add(driftMesh);
-
-          // Twin bright orange-and-white roadside winter snow-marker poles flanking the jump
-          [-1.32, 1.32].forEach(px => {
-            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 1.35, 8), coneOrangeMat);
-            pole.position.set(px, 0.67, -1.25);
-            pole.castShadow = true;
-            const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.22, 8), coneWhiteMat);
-            stripe.position.set(px, 0.98, -1.25);
-            const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.14, 8), poleTipMat);
-            tip.position.set(px, 1.28, -1.25);
-            rampGrp.add(pole, stripe, tip);
-          });
-        } else if (i % 2 === 0) {
-          // Easy Street Style A: Real residential curved Speed Bump with crisp white chevron arrows pointing forward!
-          rampMat = new THREE.MeshStandardMaterial({ map: speedBumpTex, roughness: 0.72, emissive: 0x000000, emissiveIntensity: 0 });
-          const humpGeo = new THREE.PlaneGeometry(2.46, 3.85, 2, 16);
-          humpGeo.rotateX(-Math.PI / 2); // Lies flat in XZ, u across X, v forward along -Z
-          const hPos = humpGeo.attributes.position;
-          for (let vi = 0; vi < hPos.count; vi++) {
-            const vz = hPos.getZ(vi); // [-1.925 .. +1.925]
-            const tH = (vz + 1.925) / 3.85; // 0 at far edge (-Z), 1 at near edge (+Z)
-            hPos.setY(vi, Math.sin(tH * Math.PI) * 0.54);
-          }
-          humpGeo.computeVertexNormals();
-          const humpMesh = new THREE.Mesh(humpGeo, rampMat);
-          humpMesh.position.y = 0.02;
-          humpMesh.castShadow = true;
-          humpMesh.receiveShadow = true;
-          rampGrp.add(humpMesh);
-
-          // Solid side cheeks closing the left & right arched edges + yellow reflective studs
-          const cheekShape = new THREE.Shape();
-          cheekShape.moveTo(-1.925, 0);
-          for (let s = 0; s <= 12; s++) {
-            const tH = s / 12;
-            cheekShape.lineTo(-1.925 + tH * 3.85, Math.sin(tH * Math.PI) * 0.54);
-          }
-          cheekShape.lineTo(1.925, 0);
-          cheekShape.closePath();
-          const cheekGeo = new THREE.ShapeGeometry(cheekShape);
-          cheekGeo.rotateY(-Math.PI / 2);
-          [-1.23, 1.23].forEach(ex => {
-            const cheek = new THREE.Mesh(cheekGeo, coneBaseMat);
-            cheek.position.set(ex, 0.02, 0);
-            if (ex > 0) cheek.rotation.y = Math.PI;
-            const refl = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.28), poleTipMat);
-            refl.position.set(ex * 1.03, 0.14, 0.85);
-            rampGrp.add(cheek, refl);
-          });
-        } else {
-          // Easy Street Style B: Roadworks Steel Ramp Plate bridging a street trench + orange traffic cones!
-          rampMat = new THREE.MeshStandardMaterial({ map: roadworksTex, roughness: 0.52, metalness: 0.25, emissive: 0x000000, emissiveIntensity: 0 });
-          const trench = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.08, 1.55), trenchMat);
-          trench.position.set(0, 0.04, -1.25);
-          const plate = new THREE.Mesh(new THREE.BoxGeometry(2.34, 0.16, 4.05), rampMat);
-          plate.rotation.x = 0.21;
-          plate.position.set(0, 0.42, 0.05);
-          plate.castShadow = true;
-          plate.receiveShadow = true;
-          const support = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.52, 1.15), trenchMat);
-          support.position.set(0, 0.26, -1.32);
-          rampGrp.add(trench, plate, support);
-
-          // Classic orange-and-white striped roadwork cones flanking the ramp
-          [-1.32, 1.32].forEach(cx => {
-            const cBase = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.38), coneBaseMat);
-            cBase.position.set(cx, 0.03, -1.2);
-            const cBody = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.62, 10), coneOrangeMat);
-            cBody.position.set(cx, 0.36, -1.2);
-            cBody.castShadow = true;
-            const cBand = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.105, 0.16, 10), coneWhiteMat);
-            cBand.position.set(cx, 0.40, -1.2);
-            rampGrp.add(cBase, cBody, cBand);
-          });
+        // Full-width residential curved Speed Bump (tarmac on Easy Lv 1-5; snow-covered on Snow Lv 6-10!)
+        const rampMat = new THREE.MeshStandardMaterial({
+          map: speedBumpTex,
+          roughness: isSnow ? 0.82 : 0.72,
+          emissive: 0x000000,
+          emissiveIntensity: 0
+        });
+        const bumpWidth = 6.38; // Spans both lanes cleanly between left & right kerbs (±3.19m)
+        const humpGeo = new THREE.PlaneGeometry(bumpWidth, 3.85, 4, 16);
+        humpGeo.rotateX(-Math.PI / 2); // Lies flat in XZ, u across X, v forward along -Z
+        const hPos = humpGeo.attributes.position;
+        for (let vi = 0; vi < hPos.count; vi++) {
+          const vz = hPos.getZ(vi); // [-1.925 .. +1.925]
+          const tH = (vz + 1.925) / 3.85; // 0 at far edge (-Z), 1 at near edge (+Z)
+          hPos.setY(vi, Math.sin(tH * Math.PI) * 0.54);
         }
+        humpGeo.computeVertexNormals();
+        const humpMesh = new THREE.Mesh(humpGeo, rampMat);
+        humpMesh.position.y = 0.02;
+        humpMesh.castShadow = true;
+        humpMesh.receiveShadow = true;
+        rampGrp.add(humpMesh);
+
+        // Solid side cheeks closing the left & right arched edges + yellow reflective road studs
+        const cheekShape = new THREE.Shape();
+        cheekShape.moveTo(-1.925, 0);
+        for (let s = 0; s <= 12; s++) {
+          const tH = s / 12;
+          cheekShape.lineTo(-1.925 + tH * 3.85, Math.sin(tH * Math.PI) * 0.54);
+        }
+        cheekShape.lineTo(1.925, 0);
+        cheekShape.closePath();
+        const cheekGeo = new THREE.ShapeGeometry(cheekShape);
+        cheekGeo.rotateY(-Math.PI / 2);
+        const halfBW = bumpWidth * 0.5;
+        [-halfBW, halfBW].forEach(ex => {
+          const cheek = new THREE.Mesh(cheekGeo, coneBaseMat);
+          cheek.position.set(ex, 0.02, 0);
+          if (ex > 0) cheek.rotation.y = Math.PI;
+          const refl = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 0.28), poleTipMat);
+          refl.position.set(ex + Math.sign(ex) * 0.06, 0.14, 0.85);
+          rampGrp.add(cheek, refl);
+        });
 
         mergeStaticGroupByMaterial(rampGrp);
         rampGrp.position.set(rx, ry, rz);
@@ -5987,8 +6103,25 @@
         streetGroup.add(rampGrp);
         if (state.cullableTrees) state.cullableTrees.push(rampGrp);
 
-        state.ramps.push({ x: rx, z: rz, laneIdx, used: false, mat: rampMat });
-        rampZones.push({ z: rz, laneIdx });
+        // "SLOW" speed-bump road sign on the left pavement edge right beside each speed bump!
+        const slowSignGrp = new THREE.Group();
+        const sPole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 2.35, 8), slowPostMat);
+        sPole.position.y = 1.175;
+        sPole.castShadow = true;
+        const sBoard = new THREE.Mesh(new THREE.BoxGeometry(1.18, 1.18, 0.08), slowBackMat);
+        sBoard.position.set(0, 2.18, 0);
+        sBoard.castShadow = true;
+        const sFace = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.08), slowSignFaceMat);
+        sFace.position.set(0, 2.18, 0.055);
+        slowSignGrp.add(sPole, sBoard, sFace);
+        const signZ = rz + 2.4;
+        slowSignGrp.position.set(-5.45, getRoadHeight(signZ) + 0.14, signZ);
+        slowSignGrp.rotation.y = 0.18;
+        streetGroup.add(slowSignGrp);
+        if (state.cullableTrees) state.cullableTrees.push(slowSignGrp);
+
+        state.ramps.push({ x: rx, z: rz, laneIdx: -1, halfW: 3.25, fullWidth: true, used: false, mat: rampMat });
+        rampZones.push({ z: rz, laneIdx: 1 }, { z: rz, laneIdx: 2 });
       }
 
       // Summer levels have NO water puddles; Winter levels place ice strictly at the bottoms (valleys) of hills!
@@ -6322,25 +6455,43 @@
       );
       signMesh.position.set(0, 5.95, 4.13);
 
-      // Helper for crisp multi-pane framed school windows with white sills & stone lintels
-      const addSchoolWindow = (wx, wy, wz, warm = false, wWidth = 1.65, wHeight = 1.65) => {
+      // Helper for crisp multi-pane framed school windows with white sills & stone lintels (and optional waving kids inside!)
+      const schoolGlassSheenMat = new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.24, depthWrite: false });
+      const schoolClassroomMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+      const waverWindowSpecs = [];
+      const addSchoolWindow = (wx, wy, wz, warm = false, wWidth = 1.65, wHeight = 1.65, hasWaver = false) => {
         const wg = new THREE.Group();
         const frame = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.22, wHeight + 0.22, 0.18), schoolTrimMat);
-        const pane = new THREE.Mesh(new THREE.BoxGeometry(wWidth, wHeight, 0.22), warm ? schoolWarmWinMat : schoolWinMat);
-        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.10, wHeight + 0.04, 0.26), schoolTrimMat);
-        const hBar = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.04, 0.10, 0.26), schoolTrimMat);
-        const sill = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.16, 0.32), schoolStoneMat);
+        if (hasWaver) {
+          // Warm lit classroom backing + translucent glass sheen + proud mullions in front so the child waves from INSIDE!
+          const back = new THREE.Mesh(new THREE.PlaneGeometry(wWidth, wHeight), schoolClassroomMat);
+          back.position.z = 0.06;
+          const glass = new THREE.Mesh(new THREE.PlaneGeometry(wWidth, wHeight), schoolGlassSheenMat);
+          glass.position.z = 0.18;
+          const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.10, wHeight + 0.04, 0.08), schoolTrimMat);
+          vBar.position.z = 0.20;
+          const hBar = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.04, 0.10, 0.08), schoolTrimMat);
+          hBar.position.z = 0.20;
+          wg.add(frame, back, glass, vBar, hBar);
+          waverWindowSpecs.push({ wx, wy, wz, wWidth, wHeight });
+        } else {
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(wWidth, wHeight, 0.22), warm ? schoolWarmWinMat : schoolWinMat);
+          const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.10, wHeight + 0.04, 0.26), schoolTrimMat);
+          const hBar = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.04, 0.10, 0.26), schoolTrimMat);
+          wg.add(frame, pane, vBar, hBar);
+        }
+        const sill = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.16, 0.34), schoolStoneMat);
         sill.position.y = -wHeight * 0.5 - 0.14;
-        const lintel = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.20, 0.28), schoolStoneMat);
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.20, 0.30), schoolStoneMat);
         lintel.position.y = wHeight * 0.5 + 0.15;
-        wg.add(frame, pane, vBar, hBar, sill, lintel);
+        wg.add(sill, lintel);
         wg.position.set(wx, wy, wz);
         schoolGrp.add(wg);
       };
 
       [-6.8, -4.4, 4.4, 6.8].forEach((wx, idx) => {
-        addSchoolWindow(wx, 2.35, 3.84, idx % 2 === 0);
-        addSchoolWindow(wx, 5.15, 3.84, idx % 2 === 1);
+        addSchoolWindow(wx, 2.35, 3.84, idx % 2 === 0, 1.65, 1.65, idx === 0 || idx === 1 || idx === 2);
+        addSchoolWindow(wx, 5.15, 3.84, idx % 2 === 1, 1.65, 1.65, idx === 0 || idx === 2 || idx === 3);
       });
 
       // ---- GRAND EXTENDED RIGHT-SIDE SCHOOL WING (2-Story Classroom & Gym Wing!) ----
@@ -6383,9 +6534,9 @@
           sideAwning.rotation.x = 0.18;
           schoolGrp.add(sideDoorFrame, sideDoor, sideAwning);
         } else {
-          addSchoolWindow(wx, 2.20, rightWingZ + 4.44, idx % 2 === 1, 1.55, 1.55);
+          addSchoolWindow(wx, 2.20, rightWingZ + 4.44, idx % 2 === 1, 1.55, 1.55, idx === 0);
         }
-        addSchoolWindow(wx, 4.85, rightWingZ + 4.44, idx % 2 === 0, 1.55, 1.55);
+        addSchoolWindow(wx, 4.85, rightWingZ + 4.44, idx % 2 === 0, 1.55, 1.55, idx === 1);
       });
 
       // Trimmed green hedges & bright flower planters along the right wing front!
@@ -6427,15 +6578,54 @@
             flag.position.set(bx, by, 4.25);
             schoolGrp.add(flag);
           }
-          const gatePillar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.1, 1.1), brickMat);
-          gatePillar.position.set(side * 4.4, 1.55, 8.2);
-          const gateCap = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.28, 1.3), schoolTrimMat);
-          gateCap.position.set(side * 4.4, 3.22, 8.2);
-          schoolGrp.add(gatePillar, gateCap);
         });
       }
       mergeStaticGroupByMaterial(schoolGrp);
       streetGroup.add(schoolGrp);
+
+      // ---- CUTE ANIMATED CHILDREN WAVING FROM INSIDE SUNNYVALE SCHOOL WINDOWS! ----
+      const waverSkins = [0xfcd5b5, 0x8d5524, 0xf5cba7, 0xc68642, 0xfde2c8, 0x6f4228];
+      const waverHairs = [0x3b2314, 0x1e1b18, 0xeab308, 0x7c2d12, 0x5c3a21, 0x0f172a];
+      const waverShirts = [0xef4444, 0x3b82f6, 0x22c55e, 0xa855f7, 0xf97316, 0xec4899, 0x06b6d4, 0xeab308];
+      const waverEyeMat = makeMat(0x0f172a, 0.4, 0.05);
+      waverWindowSpecs.forEach((ws, idx) => {
+        const wGrp = new THREE.Group();
+        const skinMat = makeMat(waverSkins[idx % waverSkins.length], 0.72, 0.02);
+        const hairMat = makeMat(waverHairs[idx % waverHairs.length], 0.78, 0.02);
+        const shirtMat = makeMat(waverShirts[idx % waverShirts.length], 0.72, 0.02);
+
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.25, 0.50, 10), shirtMat);
+        torso.position.set(0, -0.44, 0);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), skinMat);
+        head.position.set(0, -0.02, 0.02);
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.245, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+        hair.position.set(0, 0.02, 0.01);
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), waverEyeMat);
+        eyeL.position.set(-0.075, -0.01, 0.22);
+        const eyeR = eyeL.clone();
+        eyeR.position.x = 0.075;
+
+        // Raised waving arm pivoted at the shoulder
+        const armSide = idx % 2 === 0 ? 1 : -1;
+        const armPivot = new THREE.Group();
+        armPivot.position.set(armSide * 0.22, -0.26, 0.04);
+        const armMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.062, 0.40, 8), shirtMat);
+        armMesh.position.y = 0.18;
+        const handMesh = new THREE.Mesh(new THREE.SphereGeometry(0.068, 8, 8), skinMat);
+        handMesh.position.y = 0.40;
+        armPivot.add(armMesh, handMesh);
+
+        wGrp.add(torso, head, hair, eyeL, eyeR, armPivot);
+        // Flatten Z slightly so the child sits neatly inside the window recess behind the mullions & glass!
+        wGrp.scale.set(1.0, 1.0, 0.36);
+        wGrp.position.set(
+          schoolGrp.position.x + ws.wx + (armSide > 0 ? -0.14 : 0.14),
+          schoolGrp.position.y + ws.wy - 0.04,
+          schoolGrp.position.z + ws.wz + 0.11
+        );
+        streetGroup.add(wGrp);
+        state.windowWavers.push({ group: wGrp, armPivot, head, armSide, baseY: wGrp.position.y, phase: idx * 1.15 });
+      });
 
       // ---- SCHOOL BUS CARPARK TO THE LEFT OF SUNNYVALE SCHOOL (with parked yellow school buses!) ----
       const carparkGrp = new THREE.Group();
@@ -6575,6 +6765,7 @@
       state.dogWalker = null;
       state.schoolStar = null;
       state.schoolFriends = [];
+      state.windowWavers = [];
 
       const isRace = !!cfg.isMountainRace;
       const isCanyon = !!cfg.isCanyon;
@@ -10320,7 +10511,7 @@
             r.mat.emissiveIntensity = 0;
           }
         }
-        if (!r.used && Math.abs(state.bikeX - r.x) < 1.55 && Math.abs(state.bikeZ - r.z) < 2.6) {
+        if (!r.used && Math.abs(state.bikeX - r.x) < (r.halfW || 1.55) && Math.abs(state.bikeZ - r.z) < 2.6) {
           r.used = true;
           if (r.isMegaCliff) {
             state.cliffLaunched = true;
@@ -10767,11 +10958,15 @@
         const c = state.cars[i];
         const info = getCarPathInfo(c.laneIdx);
 
-        // Traffic "Gap Sync" around ramp Landing Danger Zones (16m–26m past each ramp)
+        // Traffic "Gap Sync" around speed-bump landing zones + slow gentle roll over speed bumps!
         let speedFactor = 1.0;
+        let onSpeedBump = false;
         for (let rIdx = 0; rIdx < state.ramps.length; rIdx++) {
           const r = state.ramps[rIdx];
-          if (r.laneIdx !== c.laneIdx) continue;
+          if (!r.fullWidth && r.laneIdx !== c.laneIdx) continue;
+          if (Math.abs(c.z - r.z) < (c.veh.halfL + 2.2)) {
+            onSpeedBump = true;
+          }
           if (state.bikeZ > r.z - 2 && state.bikeZ < r.z + 18) {
             if (c.z >= r.z - 29 && c.z <= r.z - 12) {
               if (c.dir < 0) {
@@ -10783,23 +10978,48 @@
             }
           }
         }
+        if (onSpeedBump) speedFactor *= 0.52;
 
         c.s += c.dir * c.speed * speedFactor * dt;
         if (c.s < 0) c.s += info.total;
         if (c.s > info.total) c.s -= info.total;
 
         const pose = sampleCarPath(c.s, c.laneIdx, c.dir);
+        // Smooth 2-axle wheel contact over street speed bumps (cars roll up & down slowly, never jump!)
+        let bumpY = 0;
+        let bumpPitch = 0;
+        if (!state.isMountain && state.ramps.length > 0) {
+          const wbHalf = Math.min(1.35, c.veh.halfL * 0.58);
+          const zFront = pose.z - c.dir * wbHalf;
+          const zRear = pose.z + c.dir * wbHalf;
+          let yFront = 0;
+          let yRear = 0;
+          for (let rIdx = 0; rIdx < state.ramps.length; rIdx++) {
+            const r = state.ramps[rIdx];
+            if (!r.fullWidth && r.laneIdx !== c.laneIdx) continue;
+            if (Math.abs(pose.z - r.z) > wbHalf + 2.1) continue;
+            const uF = (zFront - (r.z - 1.925)) / 3.85;
+            if (uF > 0 && uF < 1) yFront = Math.max(yFront, Math.sin(uF * Math.PI) * 0.54);
+            const uR = (zRear - (r.z - 1.925)) / 3.85;
+            if (uR > 0 && uR < 1) yRear = Math.max(yRear, Math.sin(uR * Math.PI) * 0.54);
+          }
+          bumpY = (yFront + yRear) * 0.5;
+          if (yFront > 0 || yRear > 0) {
+            bumpPitch = Math.atan2(yFront - yRear, wbHalf * 2);
+          }
+        }
+
         c.x = pose.x;
         c.z = pose.z;
         c.rotY = pose.rotY;
-        c.veh.group.position.set(pose.x, pose.y, pose.z);
+        c.veh.group.position.set(pose.x, pose.y + bumpY, pose.z);
         c.veh.group.rotation.y = pose.rotY;
-        c.veh.group.rotation.x = pose.slope;
+        c.veh.group.rotation.x = pose.slope + bumpPitch;
 
         c.veh.wheels.forEach(w => { w.rotation.x -= c.speed * speedFactor * dt * 1.8; });
-        // Dynamic hill visual feedback: bright red brake lights going downhill, exhaust puffs climbing uphill!
+        // Dynamic hill & speed-bump visual feedback: bright red brake lights going downhill or slowing for a speed bump!
         if (c.veh.tailMat) {
-          c.veh.tailMat.color.setHex(pose.slope < -0.035 ? 0xff1e1e : 0x991b1b);
+          c.veh.tailMat.color.setHex((pose.slope < -0.035 || onSpeedBump) ? 0xff1e1e : 0x991b1b);
         }
         if (pose.slope > 0.04 && Math.random() < dt * 3.5 && Math.abs(state.bikeZ - c.z) < 42) {
           const backSign = c.dir > 0 ? 1 : -1;
@@ -11252,6 +11472,11 @@
           fr.char.armR.rotation.z = 2.3 - Math.sin(t * 9 + fr.phase) * 0.35;
         }
       }
+      for (let i = 0; i < state.windowWavers.length; i++) {
+        const ww = state.windowWavers[i];
+        ww.armPivot.rotation.z = -ww.armSide * (0.35 + Math.sin(t * 7.8 + ww.phase) * 0.42);
+        ww.group.position.y = ww.baseY + Math.sin(t * 4.2 + ww.phase) * 0.045;
+      }
 
       // ---- HUD PROGRESS BAR, SPEEDOMETER & SPEED LINES ----
       const distDone = Math.max(0, Math.min(state.routeLength, -state.bikeZ));
@@ -11350,6 +11575,11 @@
             fr.char.armR.rotation.z = 2.35 - Math.sin(t * 9.5 + fr.phase) * 0.4;
           }
         }
+        for (let i = 0; i < state.windowWavers.length; i++) {
+          const ww = state.windowWavers[i];
+          ww.armPivot.rotation.z = -ww.armSide * (0.35 + Math.sin(t * 8.6 + ww.phase) * 0.46);
+          ww.group.position.y = ww.baseY + Math.sin(t * 5.0 + ww.phase) * 0.055;
+        }
         // Animate 3D Mountain Race Podium riders & cute puppy running around the podium!
         if (state.podiumScene) {
           const ps = state.podiumScene;
@@ -11421,6 +11651,7 @@
       const h = window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getSafePixelRatio());
       renderer.setSize(w, h);
     }
     window.addEventListener('resize', handleResize);
