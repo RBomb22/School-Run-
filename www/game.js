@@ -314,7 +314,7 @@
         routeLength: 1260,
         hillAmp: 0,
         rampCount: 11,
-        treeCount: 148,
+        treeCount: 104,
         hikerCount: 0,
         crashPenalty: 1.0,
         stunDuration: 0.85,
@@ -978,7 +978,7 @@
     const glbCache = {}; // url -> Promise<gltf | null>
     function loadGlbAsset(name) {
       if (!gltfLoader || !AVAILABLE_GLB_MODELS[name]) return Promise.resolve(null);
-      const url = `./models/${name}.glb?v=10c`;
+      const url = `./models/${name}.glb?v=10l`;
       if (!glbCache[url]) {
         glbCache[url] = new Promise(resolve => {
           gltfLoader.load(
@@ -5628,6 +5628,7 @@
             hGrp.add(foundation, hBody, eaveTrim, hRoof, dormerBox, dormerRoof, dormerFrame, dormerGlass, chimney, chimCap, doorFrame, door, knob, porchRoof, porchTrim, porchDeck, porchStep);
             hGrp.position.set(side * 10.6, y - 0.18, z);
             streetGroup.add(hGrp);
+            if (state.cullableTrees) state.cullableTrees.push(hGrp);
           } else {
             const treeSeed = Math.floor(Math.random() * 1000);
             const tr = createTreeProp(treeSeed, isSnow);
@@ -6428,6 +6429,7 @@
 
             wallGrp.position.set(side * wallDist, cy, cz);
             streetGroup.add(wallGrp);
+            if (state.cullableTrees) state.cullableTrees.push(wallGrp);
           });
         }
 
@@ -6918,23 +6920,24 @@
         }
         state._createJungleCanopyTree3D = createJungleCanopyTree3D;
 
-        // DENSE MULTI-LAYERED RAINFOREST WALLS ALONG THE ENTIRE 1260m TRACK (no low bushes!)
-        for (let jz = 16; jz >= finishZ - 24; jz -= 7.5) {
+        // MULTI-LAYERED RAINFOREST WALLS ALONG THE 1260m TRACK (40% fewer side trees + distance-culled for 60 FPS!)
+        for (let jz = 16; jz >= finishZ - 24; jz -= 12.5) {
           if (jz <= -822 && jz >= -854) continue; // Keep Crocodile Lagoon open!
           const jy = getRoadHeight(jz);
           const seed = Math.abs(Math.floor(jz));
 
           [-1, 1].forEach((side, sIdx) => {
             const s = seed + sIdx * 13;
-            // Layer 1: Thick row of dark-emerald palms & broad-canopy rainforest trees right along the trail!
+            // Layer 1: Dark-emerald palms & broad-canopy rainforest trees right along the trail!
             const nearDist = halfW + 3.2 + (s % 4) * 1.4;
             const nearRise = ((nearDist - halfW) / 115) * 20.0;
             const nearTree = (s % 3 === 0) ? createPalmTree3D(s, true) : createJungleCanopyTree3D(s);
             nearTree.scale.setScalar(0.95 + (s % 3) * 0.2);
             nearTree.position.set(side * nearDist, jy + nearRise - 0.3, jz - (s % 4));
             streetGroup.add(nearTree);
+            if (state.cullableTrees) state.cullableTrees.push(nearTree);
 
-            // Layer 2: Deep dense background rainforest wall (every other row)
+            // Layer 2: Deep background rainforest wall (every other row)
             if (seed % 2 === 0) {
               const farDist = halfW + 11.5 + (s % 5) * 2.8;
               const farRise = ((farDist - halfW) / 115) * 20.0;
@@ -6942,6 +6945,7 @@
               farTree.scale.setScalar(1.35 + (s % 3) * 0.28);
               farTree.position.set(side * farDist, jy + farRise - 0.5, jz - 3);
               streetGroup.add(farTree);
+              if (state.cullableTrees) state.cullableTrees.push(farTree);
             }
           });
         }
@@ -7576,6 +7580,7 @@
               cactus.scale.setScalar(1.0 + (seed % 3) * 0.22);
               cactus.position.set(side * distOut, y + bankRise, z - (seed % 5));
               streetGroup.add(cactus);
+              if (state.cullableTrees) state.cullableTrees.push(cactus);
             }
             // Extra desert sandstone boulders along upper desert & left canyon edges (keep right riverside grassy & tree-lined!)
             if (!(side > 0 && z <= -870)) {
@@ -7585,14 +7590,19 @@
               boulder.scale.setScalar(0.95 + (seed % 3) * 0.3);
               boulder.position.set(side * bDist, y + bRise, z - 3);
               streetGroup.add(boulder);
+              if (state.cullableTrees) state.cullableTrees.push(boulder);
             }
           } else if (isJungle && state._createPalmTree3D) {
-            const distOut = halfW + 3.0 + (seed % 5) * 2.4;
-            const bankRise = ((distOut - halfW) / 110) * 17.0;
-            const palm = state._createPalmTree3D(seed, false);
-            palm.scale.setScalar(1.1 + (seed % 3) * 0.25);
-            palm.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
-            streetGroup.add(palm);
+            // Reduced side palms by 40% & distance-culled for silky-smooth Jungle Race performance!
+            if (seed % 5 >= 2) {
+              const distOut = halfW + 3.0 + (seed % 5) * 2.4;
+              const bankRise = ((distOut - halfW) / 110) * 17.0;
+              const palm = state._createPalmTree3D(seed, false);
+              palm.scale.setScalar(1.1 + (seed % 3) * 0.25);
+              palm.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
+              streetGroup.add(palm);
+              if (state.cullableTrees) state.cullableTrees.push(palm);
+            }
           } else {
             const distOut = halfW + 3.3 + (seed % 6) * 2.1;
             const bankRise = ((distOut - halfW) / 115) * 16.0;
@@ -7817,6 +7827,7 @@
           obsObj.scale.setScalar(isRock ? (0.9 + Math.random() * 0.3) : (0.92 + Math.random() * 0.24));
           obsObj.position.set(tx, ty - 0.02, tz);
           streetGroup.add(obsObj);
+          if (state.cullableTrees) state.cullableTrees.push(obsObj);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: isRock ? 'rock' : 'cactus' });
         } else if (isJungle && state._createPalmTree3D) {
           const seed = i + Math.floor(Math.random() * 25);
@@ -7825,6 +7836,7 @@
           treeObj.scale.setScalar(0.95 + Math.random() * 0.25);
           treeObj.position.set(tx, ty - 0.04, tz);
           streetGroup.add(treeObj);
+          if (state.cullableTrees) state.cullableTrees.push(treeObj);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'palm' });
         } else {
           const treeObj = createTreeProp(i + Math.floor(Math.random() * 30), false, true);
@@ -8268,6 +8280,34 @@
       state.invulnTimer = 0;
       state.slowTimer = 0;
       state.pedalBoostTimer = 0;
+
+      // Preload all 4 character GLBs in the background during the race so the finish podium renders instantly with zero pop-in!
+      if (isRace) {
+        CHARACTER_CATALOG.forEach(c => loadGlbAsset(c.id));
+      }
+    }
+
+    function makePodiumPlaceTex(label, bgHex, txtHex) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 256, 160);
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, 236, 140);
+      ctx.fillStyle = txtHex;
+      ctx.font = '900 92px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 4;
+      ctx.fillText(label, 128, 86);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
     }
 
     function buildRacePodium3D(finishY, finishZ, standings) {
@@ -8281,9 +8321,9 @@
       podiumGroup.add(baseDeck);
 
       const stepConfigs = [
-        { place: 1, x:  0.0, h: 1.55, col: 0xfacc15, trim: 0xfef08a },
-        { place: 2, x: -2.25, h: 1.08, col: 0xcbd5e1, trim: 0xf8fafc },
-        { place: 3, x:  2.25, h: 0.74, col: 0xd97706, trim: 0xfdba74 }
+        { place: 1, label: '1st', badgeBg: '#ca8a04', badgeTxt: '#ffffff', x:  0.0,  h: 1.55, col: 0xfacc15, trim: 0xfef08a },
+        { place: 2, label: '2nd', badgeBg: '#475569', badgeTxt: '#ffffff', x: -2.25, h: 1.08, col: 0xcbd5e1, trim: 0xf8fafc },
+        { place: 3, label: '3rd', badgeBg: '#9a3412', badgeTxt: '#ffffff', x:  2.25, h: 0.74, col: 0xd97706, trim: 0xfdba74 }
       ];
 
       const podiumRiders = [];
@@ -8299,14 +8339,21 @@
           makeGlossyMat(sc.trim, 0.22, 0.55)
         );
         topTrim.position.set(sc.x, 0.22 + sc.h + 0.04, 0);
-        podiumGroup.add(block, topTrim);
+        // Crisp bold 1st / 2nd / 3rd front plaque on each podium step!
+        const plaqueH = Math.min(sc.h * 0.68, 0.88);
+        const plaqueW = plaqueH * 1.55;
+        const plaque = new THREE.Mesh(
+          new THREE.PlaneGeometry(plaqueW, plaqueH),
+          new THREE.MeshBasicMaterial({ map: makePodiumPlaceTex(sc.label, sc.badgeBg, sc.badgeTxt) })
+        );
+        plaque.position.set(sc.x, 0.22 + sc.h * 0.52, 1.02);
+        podiumGroup.add(block, topTrim, plaque);
 
         const entry = standings[idx];
         if (entry) {
           let charObj;
           if (entry.isPlayer) {
             const eqBag = getEquippedBag();
-            // Helmets off on the podium so everyone's unique hairstyle & outfit stand out clearly!
             charObj = createStudentCharacter(false, false, getEquippedHair(), eqBag.color, eqBag.accent, null);
           } else {
             const sp = entry.spec;
@@ -8317,57 +8364,52 @@
           const standY = 0.22 + sc.h + 0.1;
           charObj.group.position.set(sc.x, standY, 0);
           charObj.group.rotation.y = 0; // Facing camera (+Z)
+          const charGlbId = entry.isPlayer ? getSelectedCharacter().id : ((entry.spec && entry.spec.charId) || 'boy2');
+          // Hide blocky placeholder immediately so there is NEVER a low-detail flash while the preloaded GLB attaches!
+          if (AVAILABLE_GLB_MODELS[charGlbId]) {
+            charObj.group.children.forEach(ch => { ch.visible = false; });
+          }
           podiumGroup.add(charObj.group);
           const riderEntry = { char: charObj, baseY: standY, phase: idx * 1.4, isPlayer: entry.isPlayer, glbMixer: null };
           podiumRiders.push(riderEntry);
 
-          // On the podium, show each character's REAL 3D .glb (player's chosen character & the AI rivals' real .glbs!) doing the CHEER animation!
-          if (entry.isPlayer) {
-            const pCharId = getSelectedCharacter().id;
-            loadGlbAsset(pCharId).then(gltf => {
-              if (!gltf || !gltf.scene || !charObj || !charObj.group) return;
-              const pBoy = gltf.scene;
-              if (pBoy.parent) pBoy.parent.remove(pBoy);
-              pBoy.position.set(0, 0, 0);
-              pBoy.rotation.set(0, 0, 0);
-              pBoy.scale.set(1, 1, 1);
-              pBoy.updateMatrixWorld(true);
-              const box = new THREE.Box3().setFromObject(pBoy);
-              const size = new THREE.Vector3();
-              const center = new THREE.Vector3();
-              box.getSize(size);
-              box.getCenter(center);
-              const scale = 1.72 / Math.max(0.001, size.y);
-              pBoy.scale.setScalar(scale);
-              pBoy.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
-              normalizeCharacterGlbMaterials(pBoy);
-              charObj.group.children.forEach(ch => { ch.visible = false; });
-              charObj.group.add(pBoy);
-              if (gltf.animations && gltf.animations.length > 0) {
-                const pMixer = new THREE.AnimationMixer(pBoy);
-                const rawCheer = gltf.animations.find(a => /cheer/i.test(a.name)) || gltf.animations[0];
-                const cheerClip = rawCheer.clone();
-                cheerClip.tracks.forEach(tr => {
-                  if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
-                    const vals = tr.values;
-                    const bx = vals[0], bz = vals[2];
-                    for (let vi = 0; vi < vals.length; vi += 3) { vals[vi] = bx; vals[vi + 2] = bz; }
-                  }
-                });
-                pMixer.clipAction(cheerClip).play();
-                riderEntry.glbMixer = pMixer;
-              }
-            });
-          } else {
-            attachRecoloredBoyGlb(charObj.group, {
-              modelName: (entry.spec && entry.spec.charId) || 'boy2',
-              hoodieHex: null,
-              animName: 'cheer',
-              height: 1.68,
-              phase: idx * 1.7,
-              onMixer: m => { riderEntry.glbMixer = m; }
-            });
-          }
+          // Attach each podium character's preloaded 3D .glb directly (all 3 are distinct .glbs -> instant 0ms render!)
+          loadGlbAsset(charGlbId).then(gltf => {
+            if (!gltf || !gltf.scene || !charObj || !charObj.group) return;
+            const pModel = gltf.scene;
+            if (pModel.parent) pModel.parent.remove(pModel);
+            pModel.position.set(0, 0, 0);
+            pModel.rotation.set(0, 0, 0);
+            pModel.scale.set(1, 1, 1);
+            pModel.updateMatrixWorld(true);
+            const box = new THREE.Box3().setFromObject(pModel);
+            const size = new THREE.Vector3();
+            const center = new THREE.Vector3();
+            box.getSize(size);
+            box.getCenter(center);
+            const scale = (entry.isPlayer ? 1.72 : 1.68) / Math.max(0.001, size.y);
+            pModel.scale.setScalar(scale);
+            pModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+            normalizeCharacterGlbMaterials(pModel);
+            charObj.group.children.forEach(ch => { ch.visible = false; });
+            charObj.group.add(pModel);
+            if (gltf.animations && gltf.animations.length > 0) {
+              const pMixer = new THREE.AnimationMixer(pModel);
+              const rawCheer = gltf.animations.find(a => /cheer/i.test(a.name)) || gltf.animations[0];
+              const cheerClip = rawCheer.clone();
+              cheerClip.tracks.forEach(tr => {
+                if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                  const vals = tr.values;
+                  const bx = vals[0], bz = vals[2];
+                  for (let vi = 0; vi < vals.length; vi += 3) { vals[vi] = bx; vals[vi + 2] = bz; }
+                }
+              });
+              const act = pMixer.clipAction(cheerClip);
+              act.time = (idx * 0.55) % Math.max(0.5, cheerClip.duration || 1);
+              act.play();
+              riderEntry.glbMixer = pMixer;
+            }
+          });
         }
       });
 
@@ -10179,30 +10221,42 @@
           }
         }
 
+        // Helper: check if a world (x, z) overlaps any jump ramp (handles both single-lane & wide multi-lane jumps!)
+        function isPointNearRamp(xPos, zPos, padX = 1.15, padZ = 2.6) {
+          for (let j = 0; j < state.ramps.length; j++) {
+            const r = state.ramps[j];
+            if (Math.abs(xPos - r.x) < (r.halfW || 1.6) + padX && Math.abs(zPos - r.z) < (r.halfL || 3.0) + padZ) {
+              return true;
+            }
+          }
+          return false;
+        }
+
         // Helper: check if a jungle lane ahead is blocked by a palm tree, ramp, or giant snake so animals walk AROUND them!
         function isJungleLaneBlocked(laneIdx, zPos) {
+          const lx = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, laneIdx))];
           for (let j = 0; j < state.trailTrees.length; j++) {
             if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 4.5) return true;
           }
-          for (let j = 0; j < state.ramps.length; j++) {
-            if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 5.5) return true;
-          }
+          if (isPointNearRamp(lx, zPos, 1.25, 3.2)) return true;
           for (let j = 0; j < state.jungleSnakes.length; j++) {
             if (state.jungleSnakes[j].lanes.includes(laneIdx) && Math.abs(state.jungleSnakes[j].z - zPos) < 3.5) return true;
           }
           return false;
         }
 
-        // Playful bounding jungle monkeys (bounce around any tree trunk instead of clipping through!)
+        // Playful bounding jungle monkeys (bounce around any tree trunk OR jump ramp instead of clipping through!)
         for (let i = 0; i < state.jungleMonkeys.length; i++) {
           const m = state.jungleMonkeys[i];
           const nextMX = m.x + m.dir * m.speed * dt;
-          let hitTree = false;
-          for (let j = 0; j < state.trailTrees.length; j++) {
-            const tr = state.trailTrees[j];
-            if (Math.abs(tr.z - m.z) < 2.2 && Math.abs(tr.x - nextMX) < 1.55) { hitTree = true; break; }
+          let hitObstacle = isPointNearRamp(nextMX, m.z, 1.05, 1.6);
+          if (!hitObstacle) {
+            for (let j = 0; j < state.trailTrees.length; j++) {
+              const tr = state.trailTrees[j];
+              if (Math.abs(tr.z - m.z) < 2.2 && Math.abs(tr.x - nextMX) < 1.55) { hitObstacle = true; break; }
+            }
           }
-          if (nextMX > 8.2 || nextMX < -8.2 || hitTree) {
+          if (nextMX > 8.2 || nextMX < -8.2 || hitObstacle) {
             m.dir = -m.dir;
           } else {
             m.x = nextMX;
@@ -10222,28 +10276,30 @@
           }
         }
 
-        // Prowling Black Panthers running uphill (+Z) towards the player, weaving cleanly AROUND trees & obstacles!
+        // Prowling Black Panthers running uphill (+Z) towards the player, weaving cleanly AROUND trees & jump ramps!
         for (let i = 0; i < state.junglePanthers.length; i++) {
           const p = state.junglePanthers[i];
-          if (isJungleLaneBlocked(p.laneIdx, p.z + 5.5) || isJungleLaneBlocked(p.laneIdx, p.z + 2.5)) {
+          if (isJungleLaneBlocked(p.laneIdx, p.z + 8.0) || isJungleLaneBlocked(p.laneIdx, p.z + 4.0) || isPointNearRamp(p.x, p.z + 2.5, 1.0, 2.2)) {
             const cands = [p.laneIdx - 1, p.laneIdx + 1, p.laneIdx - 2, p.laneIdx + 2]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
-              if (!isJungleLaneBlocked(cands[c], p.z + 2.5) && !isJungleLaneBlocked(cands[c], p.z + 6.5)) {
+              if (!isJungleLaneBlocked(cands[c], p.z) && !isJungleLaneBlocked(cands[c], p.z + 4.0) && !isJungleLaneBlocked(cands[c], p.z + 8.5)) {
                 p.laneIdx = cands[c];
                 break;
               }
             }
           }
-          p.z += p.speed * dt;
+          const targetPX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, p.laneIdx))];
+          const pDx = targetPX - p.x;
+          p.x += pDx * Math.min(1, dt * 6.0);
+          if (!isPointNearRamp(p.x, p.z + p.speed * dt, 0.85, 1.8)) {
+            p.z += p.speed * dt;
+          }
           if (p.z > -855 && p.z < -818) p.z = -818;
           if (p.z > -18) {
             p.z = -state.routeLength + 70;
             p.laneIdx = Math.floor(Math.random() * activeLanes.length);
           }
-          const targetPX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, p.laneIdx))];
-          const pDx = targetPX - p.x;
-          p.x += pDx * Math.min(1, dt * 4.5);
           p.group.position.set(p.x, getRoadHeight(p.z) + Math.abs(Math.sin(t * 10 + p.phase)) * 0.12, p.z);
           p.group.rotation.y = Math.max(-0.55, Math.min(0.55, pDx * 0.28));
           p.group.rotation.x = getRoadSlope(p.z);
@@ -10278,28 +10334,30 @@
           }
         }
 
-        // Lumbering Jungle Elephants walking uphill (+Z) towards the player, steering cleanly AROUND trees & obstacles!
+        // Lumbering Jungle Elephants walking uphill (+Z) towards the player, steering cleanly AROUND trees & jump ramps!
         for (let i = 0; i < state.jungleElephants.length; i++) {
           const el = state.jungleElephants[i];
-          if (isJungleLaneBlocked(el.laneIdx, el.z + 6.5) || isJungleLaneBlocked(el.laneIdx, el.z + 3.0)) {
+          if (isJungleLaneBlocked(el.laneIdx, el.z + 9.0) || isJungleLaneBlocked(el.laneIdx, el.z + 4.5) || isPointNearRamp(el.x, el.z + 2.5, 1.2, 2.4)) {
             const cands = [el.laneIdx - 1, el.laneIdx + 1, el.laneIdx - 2, el.laneIdx + 2]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
-              if (!isJungleLaneBlocked(cands[c], el.z + 3.0) && !isJungleLaneBlocked(cands[c], el.z + 7.5)) {
+              if (!isJungleLaneBlocked(cands[c], el.z) && !isJungleLaneBlocked(cands[c], el.z + 4.5) && !isJungleLaneBlocked(cands[c], el.z + 9.5)) {
                 el.laneIdx = cands[c];
                 break;
               }
             }
           }
-          el.z += el.speed * dt;
+          const targetEX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, el.laneIdx))];
+          const elDx = targetEX - el.x;
+          el.x += elDx * Math.min(1, dt * 4.8);
+          if (!isPointNearRamp(el.x, el.z + el.speed * dt, 1.0, 2.0)) {
+            el.z += el.speed * dt;
+          }
           if (el.z > -855 && el.z < -818) el.z = -818;
           if (el.z > -18) {
             el.z = -state.routeLength + 90;
             el.laneIdx = Math.floor(Math.random() * activeLanes.length);
           }
-          const targetEX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, el.laneIdx))];
-          const elDx = targetEX - el.x;
-          el.x += elDx * Math.min(1, dt * 3.2);
           el.group.position.set(el.x, getRoadHeight(el.z) + Math.abs(Math.sin(t * 4.4 + el.phase)) * 0.08, el.z);
           el.group.rotation.y = Math.max(-0.48, Math.min(0.48, elDx * 0.24));
           el.group.rotation.x = getRoadSlope(el.z);
@@ -10603,12 +10661,20 @@
 
       // ---- MOUNTAIN TRAIL TREES & UPHILL TREKKERS (Trekkers sidestep around dirt ramps & trees!) ----
       if (state.isMountain) {
-        function isTrailLaneBlocked(laneIdx, zPos) {
+        function isTrailPointNearRamp(xPos, zPos, padX = 1.15, padZ = 2.6) {
           for (let j = 0; j < state.ramps.length; j++) {
-            if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 4.4) return true;
+            const r = state.ramps[j];
+            if (Math.abs(xPos - r.x) < (r.halfW || 1.6) + padX && Math.abs(zPos - r.z) < (r.halfL || 3.0) + padZ) {
+              return true;
+            }
           }
+          return false;
+        }
+        function isTrailLaneBlocked(laneIdx, zPos) {
+          const lx = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, laneIdx))];
+          if (isTrailPointNearRamp(lx, zPos, 1.2, 3.2)) return true;
           for (let j = 0; j < state.trailTrees.length; j++) {
-            if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 2.6) return true;
+            if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 2.8) return true;
           }
           return false;
         }
@@ -10636,20 +10702,22 @@
         // ---- GRIZZLY BEAR WALKING UPHILL TOWARDS THE PLAYER ON MOUNTAIN RACE ----
         if (state.trailBear) {
           const br = state.trailBear;
-          // Sidestep around trees or ramps while lumbering uphill (+Z) towards the player
-          if (isTrailLaneBlocked(br.laneIdx, br.z + 4.5)) {
+          // Sidestep well ahead of trees or jump ramps so the bear always walks AROUND jumps!
+          if (isTrailLaneBlocked(br.laneIdx, br.z + 5.5) || isTrailLaneBlocked(br.laneIdx, br.z + 10.0) || isTrailPointNearRamp(br.x, br.z + 2.5, 1.1, 2.2)) {
             const cands = [br.laneIdx - 1, br.laneIdx + 1, br.laneIdx - 2, br.laneIdx + 2]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
-              if (!isTrailLaneBlocked(cands[c], br.z) && !isTrailLaneBlocked(cands[c], br.z + 4.5)) {
+              if (!isTrailLaneBlocked(cands[c], br.z) && !isTrailLaneBlocked(cands[c], br.z + 5.5) && !isTrailLaneBlocked(cands[c], br.z + 10.0)) {
                 br.laneIdx = cands[c];
                 break;
               }
             }
           }
           const targetBrX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, br.laneIdx))];
-          br.x += (targetBrX - br.x) * Math.min(1, dt * 3.0);
-          br.z += br.speed * dt;
+          br.x += (targetBrX - br.x) * Math.min(1, dt * 5.2);
+          if (!isTrailPointNearRamp(br.x, br.z + br.speed * dt, 0.95, 1.8)) {
+            br.z += br.speed * dt;
+          }
           if (br.z > -14) br.z = -state.routeLength + 50;
           const brY = getRoadHeight(br.z);
           br.group.position.set(br.x, brY + Math.abs(Math.sin(t * 5.2)) * 0.08, br.z);
@@ -10671,9 +10739,9 @@
         for (let i = 0; i < state.hikers.length; i++) {
           const hk = state.hikers[i];
           if (typeof hk.rotY !== 'number') hk.rotY = 0;
-          const lookMidZ = hk.z + 4.5;
-          const lookFarZ = hk.z + 8.0;
-          if (isTrailLaneBlocked(hk.laneIdx, lookMidZ) || isTrailLaneBlocked(hk.laneIdx, lookFarZ)) {
+          const lookMidZ = hk.z + 5.5;
+          const lookFarZ = hk.z + 10.5;
+          if (isTrailLaneBlocked(hk.laneIdx, lookMidZ) || isTrailLaneBlocked(hk.laneIdx, lookFarZ) || isTrailPointNearRamp(hk.x, hk.z + 2.2, 0.95, 2.0)) {
             const cands = [hk.laneIdx - 1, hk.laneIdx + 1, hk.laneIdx - 2, hk.laneIdx + 2]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
@@ -10685,7 +10753,7 @@
           }
           const targetHkX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, hk.laneIdx))];
           const dxLane = targetHkX - hk.x;
-          const maxStep = 1.35 * dt;
+          const maxStep = 3.2 * dt;
           let targetRotY = 0;
           if (Math.abs(dxLane) <= maxStep) {
             hk.x = targetHkX;
@@ -10694,7 +10762,7 @@
             targetRotY = Math.sign(dxLane) * (Math.PI / 4); // Smooth 45-degree turn while changing lanes!
           }
           hk.rotY += (targetRotY - hk.rotY) * Math.min(1, dt * 8);
-          if (!isTrailLaneBlocked(hk.laneIdx, hk.z + 1.2)) {
+          if (!isTrailPointNearRamp(hk.x, hk.z + 1.4, 0.85, 1.6) && !isTrailLaneBlocked(hk.laneIdx, hk.z + 1.2)) {
             hk.z += hk.speed * dt;
           }
           if (hk.z > -14) hk.z = -state.routeLength + 34;
@@ -11000,6 +11068,17 @@
     // =========================================================================
     let lastTs = performance.now();
 
+    // Expose lightweight performance telemetry for profiling draw calls & triangle counts across levels
+    window.__perfStats = () => ({
+      mode: state.mode,
+      level: LEVELS[state.levelIndex] ? LEVELS[state.levelIndex].name : 'menu',
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+      cullableCount: state.cullableTrees ? state.cullableTrees.length : 0
+    });
+
     function animate(now) {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
@@ -11089,6 +11168,10 @@
       updateFxParticles(dt);
 
       renderer.render(scene, camera);
+      if (Math.floor(now / 500) !== window.__lastPerfTick) {
+        window.__lastPerfTick = Math.floor(now / 500);
+        document.body.dataset.perf = JSON.stringify(window.__perfStats());
+      }
     }
 
     function handleResize() {
