@@ -939,32 +939,37 @@
     scene.background = new THREE.Color(0x38bdf8);
     scene.fog = new THREE.FogExp2(0x38bdf8, 0.0044);
 
+    // Detect iPhone / iPad (including iPadOS Safari reporting MacIntel + touch) / Android for mobile GPU optimizations
+    const IS_MOBILE_GPU = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
     // Near plane at 0.45 dramatically improves depth-buffer precision & eliminates distant mountain flicker!
-    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, 420);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, IS_MOBILE_GPU ? 240 : 420);
+    const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE_GPU, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GPU ? 1.25 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = IS_MOBILE_GPU ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.86;
     ui.container.appendChild(renderer.domElement);
 
-    // Subtle warm Sky-to-Ground Environment Map (PMREM) so .glb PBR models look rich without washing out the scene!
-    (function setupEnvMap() {
-      try {
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x60a5fa);
-        const eHemi = new THREE.HemisphereLight(0xfffbeb, 0x365314, 0.72);
-        const eSun = new THREE.DirectionalLight(0xfff3d6, 0.75);
-        eSun.position.set(15, 25, 15);
-        envScene.add(eHemi, eSun);
-        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-        pmrem.dispose();
-      } catch (e) { /* Fallback cleanly if WebGL context skips PMREM */ }
-    })();
+    // Subtle warm Sky-to-Ground Environment Map (PMREM) on desktop; skipped on mobile to protect iOS WebKit VRAM & prevent black textures!
+    if (!IS_MOBILE_GPU) {
+      (function setupEnvMap() {
+        try {
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0x60a5fa);
+          const eHemi = new THREE.HemisphereLight(0xfffbeb, 0x365314, 0.72);
+          const eSun = new THREE.DirectionalLight(0xfff3d6, 0.75);
+          eSun.position.set(15, 25, 15);
+          envScene.add(eHemi, eSun);
+          scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+          pmrem.dispose();
+        } catch (e) { /* Fallback cleanly if WebGL context skips PMREM */ }
+      })();
+    }
 
     // ---- DROP-IN .GLB 3D MODEL MANAGER (add model names here as you drop .glb files into www/models/) ----
     const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, puppy: true, backpack: true, house1: true, house2: true, house3: true, house_new: true };
@@ -986,45 +991,68 @@
       return glbCache[url];
     }
 
-    // Swaps placeholder primitive children in `hostGroup` with a normalized, shadow-casting .glb model when available
+    // Cache normalized geometry, bounds & ONE shared MeshStandardMaterial per GLB so 100+ cloned trees never blow out iOS VRAM or turn black!
+    const glbNormalizedCache = {};
+    function getNormalizedGlbMeta(modelName, gltf) {
+      if (glbNormalizedCache[modelName]) return glbNormalizedCache[modelName];
+      const root = gltf.scene;
+      const box = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const isTree = (modelName === 'tree2' || modelName === 'evergreen');
+      // Normalize materials ONCE on the cached source scene so every clone shares the exact same GPU material & texture!
+      root.traverse(obj => {
+        if (obj.isMesh) {
+          if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+            obj.geometry.deleteAttribute('tangent');
+          }
+          if (obj.material) {
+            const fixMat = mat => {
+              if (mat.map) {
+                mat.map.encoding = THREE.sRGBEncoding;
+                if (IS_MOBILE_GPU) mat.map.anisotropy = 1;
+              }
+              const opts = {
+                map: mat.map || null,
+                color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+                roughness: 0.78,
+                metalness: 0.04,
+                side: THREE.DoubleSide
+              };
+              // Skip heavy normalMap on mobile trees to cut VRAM & shader lookups in half
+              if (mat.normalMap && !(IS_MOBILE_GPU && isTree)) {
+                opts.normalMap = mat.normalMap;
+                opts.normalScale = new THREE.Vector2(1.2, 1.2);
+              }
+              return new THREE.MeshStandardMaterial(opts);
+            };
+            obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+          }
+        }
+      });
+      const meta = { box, size, center, isTree };
+      glbNormalizedCache[modelName] = meta;
+      return meta;
+    }
+
+    // Swaps placeholder primitive children in `hostGroup` with a normalized, shared-material .glb model when available
     function tryAttachGlb(hostGroup, modelName, targetHeight, rotY = 0, yOffset = 0) {
       loadGlbAsset(modelName).then(gltf => {
         if (!gltf || !gltf.scene || !hostGroup) return;
+        const meta = getNormalizedGlbMeta(modelName, gltf);
         const clone = gltf.scene.clone(true);
-        const box = new THREE.Box3().setFromObject(clone);
-        const size = new THREE.Vector3();
-        const center = new THREE.Vector3();
-        box.getSize(size);
-        box.getCenter(center);
-        const scale = targetHeight / Math.max(0.001, size.y);
+        const scale = targetHeight / Math.max(0.001, meta.size.y);
         clone.scale.setScalar(scale);
-        clone.position.set(-center.x * scale, -box.min.y * scale + yOffset, -center.z * scale);
+        clone.position.set(-meta.center.x * scale, -meta.box.min.y * scale + yOffset, -meta.center.z * scale);
         clone.rotation.y = rotY;
+        // Skip expensive real-time shadow casting on trees on mobile or Mountain levels (saves millions of shadow-pass triangles!)
+        const allowShadow = !(meta.isTree && (IS_MOBILE_GPU || state.isMountain));
         clone.traverse(obj => {
           if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
-              obj.geometry.deleteAttribute('tangent');
-            }
-            if (obj.material) {
-              const fixMat = mat => {
-                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
-                const opts = {
-                  map: mat.map || null,
-                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
-                  roughness: 0.78,
-                  metalness: 0.04,
-                  side: THREE.DoubleSide
-                };
-                if (mat.normalMap) {
-                  opts.normalMap = mat.normalMap;
-                  opts.normalScale = new THREE.Vector2(1.2, 1.2);
-                }
-                return new THREE.MeshStandardMaterial(opts);
-              };
-              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
-            }
+            obj.castShadow = allowShadow;
+            obj.receiveShadow = !IS_MOBILE_GPU || !meta.isTree;
           }
         });
         while (hostGroup.children.length > 0) hostGroup.remove(hostGroup.children[0]);
@@ -1568,13 +1596,14 @@
       });
     }
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x166534, 0.56);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x166534, IS_MOBILE_GPU ? 0.72 : 0.56);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xfff7d6, 0.96);
+    const dirLight = new THREE.DirectionalLight(0xfff7d6, IS_MOBILE_GPU ? 1.05 : 0.96);
     dirLight.position.set(16, 30, 18);
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(2048, 2048);
+    const shadowRes = IS_MOBILE_GPU ? 512 : 1024;
+    dirLight.shadow.mapSize.set(shadowRes, shadowRes);
     dirLight.shadow.camera.near = 2;
     dirLight.shadow.camera.far = 130;
     const sc = 34;
@@ -3970,6 +3999,7 @@
       // Use the same lush sculpted tree2.glb & evergreen.glb on BOTH Easy and Hard (Snow) levels!
       const usePineGlb = forcePine || (seed % 2 === 1);
       tryAttachGlb(grp, usePineGlb ? 'evergreen' : 'tree2', usePineGlb ? 5.1 : 4.6, 0);
+      if (state.cullableTrees) state.cullableTrees.push(grp);
       return grp;
     }
 
@@ -5246,6 +5276,7 @@
       state.trailBear = null;
       state.puddles = [];
       state.trailTrees = [];
+      state.cullableTrees = [];
       state.fallenLogs = [];
       state.trailBear = null;
       state.hikers = [];
@@ -6209,6 +6240,7 @@
       state.trailBear = null;
       state.puddles = [];
       state.trailTrees = [];
+      state.cullableTrees = [];
       state.fallenLogs = [];
       state.trailBear = null;
       state.canyonBirds = [];
@@ -10845,6 +10877,16 @@
           const place = aheadCount + 1;
           const placeStr = place === 1 ? '🥇 1st/4' : (place === 2 ? '🥈 2nd/4' : (place === 3 ? '🥉 3rd/4' : '🏁 4th/4'));
           ui.hudLevel.textContent = placeStr;
+        }
+      }
+
+      // Distance-cull distant trees on street & mountain tracks (huge mobile GPU speedup!)
+      if (state.cullableTrees && state.cullableTrees.length > 0) {
+        const maxAhead = IS_MOBILE_GPU ? 115 : 190;
+        for (let i = 0; i < state.cullableTrees.length; i++) {
+          const ct = state.cullableTrees[i];
+          const dz = state.bikeZ - ct.position.z;
+          ct.visible = (dz >= -14 && dz <= maxAhead);
         }
       }
 
