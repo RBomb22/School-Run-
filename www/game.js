@@ -978,7 +978,7 @@
     const glbCache = {}; // url -> Promise<gltf | null>
     function loadGlbAsset(name) {
       if (!gltfLoader || !AVAILABLE_GLB_MODELS[name]) return Promise.resolve(null);
-      const url = `./models/${name}.glb?v=10l`;
+      const url = `./models/${name}.glb?v=10m`;
       if (!glbCache[url]) {
         glbCache[url] = new Promise(resolve => {
           gltfLoader.load(
@@ -6950,31 +6950,94 @@
           });
         }
 
-        // 14 Colorful Tropical Parrots / Toucans flying through the jungle canopy!
+        // 14 Colorful Stylized Tropical Macaws & Toucans soaring through the jungle canopy!
         const parrotColors = [
-          { body: 0xef4444, wing: 0xfacc15, beak: 0xf97316 },
-          { body: 0x0284c7, wing: 0x38bdf8, beak: 0xfacc15 },
-          { body: 0x16a34a, wing: 0x4ade80, beak: 0xf97316 },
-          { body: 0x1e293b, wing: 0x0f172a, beak: 0xf97316 } // Toucan!
+          { body: 0xef4444, breast: 0xfacc15, wing: 0x2563eb, tip: 0xfacc15, beak: 0xf97316, isToucan: false }, // Scarlet Macaw
+          { body: 0x0284c7, breast: 0xfacc15, wing: 0x38bdf8, tip: 0x1d4ed8, beak: 0x1e293b, isToucan: false }, // Blue & Gold Macaw
+          { body: 0x16a34a, breast: 0x86efac, wing: 0x22c55e, tip: 0xfacc15, beak: 0xf97316, isToucan: false }, // Emerald Parrot
+          { body: 0x1e293b, breast: 0xfacc15, wing: 0x0f172a, tip: 0x334155, beak: 0xf97316, isToucan: true  }  // Toco Toucan!
         ];
+        const birdEyeWhiteMat = makeMat(0xffffff, 0.3);
+        const birdPupilMat = makeMat(0x0f172a, 0.2);
+        const birdBodyGeo = new THREE.SphereGeometry(0.24, 12, 10);
+        const birdHeadGeo = new THREE.SphereGeometry(0.18, 12, 10);
+        const birdWingInnerGeo = new THREE.SphereGeometry(0.32, 10, 8);
+        const birdWingTipGeo = new THREE.ConeGeometry(0.16, 0.68, 6);
+        const birdTailGeo = new THREE.ConeGeometry(0.08, 0.72, 5);
         for (let bi = 0; bi < 14; bi++) {
           const pc = parrotColors[bi % parrotColors.length];
+          const bodyMat = makeStylizedMat(pc.body, 0.55);
+          const breastMat = makeStylizedMat(pc.breast, 0.58);
+          const wingMat = makeStylizedMat(pc.wing, 0.58);
+          const tipMat = makeStylizedMat(pc.tip, 0.55);
+          const beakMat = makeGlossyMat(pc.beak, 0.28, 0.15);
+
           const bg = new THREE.Group();
-          const bBody = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.85, 6), makeStylizedMat(pc.body, 0.65));
-          bBody.rotation.x = Math.PI / 2;
-          const bBeak = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 5), makeStylizedMat(pc.beak, 0.45));
-          bBeak.rotation.x = Math.PI / 2;
-          bBeak.position.z = 0.56;
-          const wingL = new THREE.Group();
-          const wMeshL = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
-          wMeshL.position.x = -0.55;
-          wingL.add(wMeshL);
-          const wingR = new THREE.Group();
-          const wMeshR = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
-          wMeshR.position.x = 0.55;
-          wingR.add(wMeshR);
-          bg.add(bBody, bBeak, wingL, wingR);
-          bg.scale.setScalar(1.25 + (bi % 3) * 0.2);
+          // Sleek teardrop body + bright chest belly
+          const bBody = new THREE.Mesh(birdBodyGeo, bodyMat);
+          bBody.scale.set(0.88, 0.78, 1.75);
+          const bChest = new THREE.Mesh(birdBodyGeo, breastMat);
+          bChest.scale.set(0.76, 0.62, 1.25);
+          bChest.position.set(0, -0.06, 0.10);
+          // Distinct rounded head + cute white-ringed eyes + head crest (for macaws)
+          const bHead = new THREE.Mesh(birdHeadGeo, bodyMat);
+          bHead.position.set(0, 0.12, 0.36);
+          [-0.12, 0.12].forEach(ex => {
+            const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), birdEyeWhiteMat);
+            eyeW.position.set(ex, 0.16, 0.44);
+            const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), birdPupilMat);
+            pupil.position.set(ex * 1.12, 0.16, 0.48);
+            bg.add(eyeW, pupil);
+          });
+          if (pc.isToucan) {
+            // Iconic oversized colorful toucan bill with black tip!
+            const bill = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), beakMat);
+            bill.scale.set(0.75, 0.92, 2.65);
+            bill.position.set(0, 0.11, 0.68);
+            const billTip = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 6), birdPupilMat);
+            billTip.rotation.x = Math.PI / 2;
+            billTip.position.set(0, 0.09, 0.96);
+            bg.add(bill, billTip);
+          } else {
+            // Curved hooked parrot beak + colorful crown crest feathers
+            const upperBeak = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.24, 6), beakMat);
+            upperBeak.rotation.x = Math.PI / 2 + 0.32;
+            upperBeak.position.set(0, 0.10, 0.56);
+            const crest = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 5), tipMat);
+            crest.rotation.x = -0.55;
+            crest.position.set(0, 0.30, 0.30);
+            bg.add(upperBeak, crest);
+          }
+
+          // Fanned 3-plume tropical tail feathers streaming behind!
+          [-0.16, 0, 0.16].forEach((ang, ti) => {
+            const plume = new THREE.Mesh(birdTailGeo, ti === 1 ? tipMat : bodyMat);
+            plume.scale.set(1.0, 1.0, 0.35);
+            plume.rotation.x = -Math.PI / 2;
+            plume.rotation.z = ang;
+            plume.position.set(Math.sin(ang) * 0.16, 0.02, -0.56 - (ti === 1 ? 0.12 : 0));
+            bg.add(plume);
+          });
+
+          // Sculpted two-tone feathered wings (tapered inner airfoil + bright outer primary tip!)
+          const makeWing = side => {
+            const wg = new THREE.Group();
+            wg.position.set(side * 0.16, 0.08, 0.06);
+            const inner = new THREE.Mesh(birdWingInnerGeo, wingMat);
+            inner.scale.set(1.45, 0.18, 0.72);
+            inner.position.set(side * 0.36, 0, -0.02);
+            const outer = new THREE.Mesh(birdWingTipGeo, tipMat);
+            outer.scale.set(1.0, 1.0, 0.32);
+            outer.rotation.z = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+            outer.position.set(side * 0.88, -0.02, -0.08);
+            wg.add(inner, outer);
+            return wg;
+          };
+          const wingL = makeWing(-1);
+          const wingR = makeWing(1);
+
+          bg.add(bBody, bChest, bHead, wingL, wingR);
+          bg.scale.setScalar(1.32 + (bi % 3) * 0.18);
 
           const birdZ = -30 - bi * 42;
           const birdY = getRoadHeight(birdZ) + 5.0 + (bi % 4) * 2.0;
@@ -7565,6 +7628,7 @@
           pennant.rotation.z = sideX < 0 ? -Math.PI / 2 : Math.PI / 2;
           pennant.position.set(sideX + (sideX < 0 ? 0.2 : -0.2), y + 1.18, z);
           streetGroup.add(post, pennant);
+          if (state.cullableTrees) state.cullableTrees.push(post, pennant);
           flagIdx++;
         });
 
@@ -7619,6 +7683,7 @@
               boulder.scale.set(1.2, 0.78, 1.0);
               boulder.position.set(side * bDist, y + bRise + 0.25, z - 4);
               streetGroup.add(boulder);
+              if (state.cullableTrees) state.cullableTrees.push(boulder);
             }
           }
         });
@@ -7846,6 +7911,7 @@
           const rootRing = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.84, 0.14, 10), rootMat);
           rootRing.position.set(tx, ty + 0.06, tz);
           streetGroup.add(rootRing, treeObj);
+          if (state.cullableTrees) state.cullableTrees.push(rootRing);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'tree' });
         }
         treeZones.push({ z: tz, laneIdx });
@@ -10767,12 +10833,17 @@
           }
           if (hk.z > -14) hk.z = -state.routeLength + 34;
           hk.char.group.position.set(hk.x, getRoadHeight(hk.z), hk.z);
-          hk.char.group.rotation.y = hk.rotY;
-          const sw = Math.sin(t * 6.5 + hk.phase) * 0.5;
-          hk.char.legL.rotation.x = sw;
-          hk.char.legR.rotation.x = -sw;
-          hk.char.armL.rotation.x = -sw * 0.7;
-          hk.char.armR.rotation.x = sw * 0.7;
+          const hkDz = state.bikeZ - hk.z;
+          const hkVis = (hkDz >= -18 && hkDz <= 240);
+          hk.char.group.visible = hkVis;
+          if (hkVis) {
+            hk.char.group.rotation.y = hk.rotY;
+            const sw = Math.sin(t * 6.5 + hk.phase) * 0.5;
+            hk.char.legL.rotation.x = sw;
+            hk.char.legR.rotation.x = -sw;
+            hk.char.armL.rotation.x = -sw * 0.7;
+            hk.char.armR.rotation.x = sw * 0.7;
+          }
 
           if (airborneHeight < 1.4 && Math.abs(state.bikeX - hk.x) < 0.92 && Math.abs(state.bikeZ - hk.z) < 1.05) {
             triggerCrash('🥾 Excuse me! Dodge the trekkers!');
@@ -10984,9 +11055,9 @@
         }
       }
 
-      // Distance-cull very distant trees on street & mountain tracks (balanced draw distance + smooth mobile FPS!)
+      // Distance-cull far-away scenery (generous 240m ahead = 15s advance sight, hides objects beyond horizon fog & behind camera!)
       if (state.cullableTrees && state.cullableTrees.length > 0) {
-        const maxAhead = IS_MOBILE_GPU ? 185 : 260;
+        const maxAhead = 240;
         for (let i = 0; i < state.cullableTrees.length; i++) {
           const ct = state.cullableTrees[i];
           const dz = state.bikeZ - ct.position.z;
