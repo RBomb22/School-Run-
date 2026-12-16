@@ -943,12 +943,12 @@
     const IS_MOBILE_GPU = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
     // Near plane at 0.45 dramatically improves depth-buffer precision & eliminates distant mountain flicker!
-    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, IS_MOBILE_GPU ? 240 : 420);
-    const renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE_GPU, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GPU ? 1.25 : 2));
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.45, IS_MOBILE_GPU ? 340 : 420);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE_GPU ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = IS_MOBILE_GPU ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.86;
@@ -1602,7 +1602,7 @@
     const dirLight = new THREE.DirectionalLight(0xfff7d6, IS_MOBILE_GPU ? 1.05 : 0.96);
     dirLight.position.set(16, 30, 18);
     dirLight.castShadow = true;
-    const shadowRes = IS_MOBILE_GPU ? 512 : 1024;
+    const shadowRes = IS_MOBILE_GPU ? 1024 : 1536;
     dirLight.shadow.mapSize.set(shadowRes, shadowRes);
     dirLight.shadow.camera.near = 2;
     dirLight.shadow.camera.far = 130;
@@ -10880,13 +10880,13 @@
         }
       }
 
-      // Distance-cull distant trees on street & mountain tracks (huge mobile GPU speedup!)
+      // Distance-cull very distant trees on street & mountain tracks (balanced draw distance + smooth mobile FPS!)
       if (state.cullableTrees && state.cullableTrees.length > 0) {
-        const maxAhead = IS_MOBILE_GPU ? 115 : 190;
+        const maxAhead = IS_MOBILE_GPU ? 185 : 260;
         for (let i = 0; i < state.cullableTrees.length; i++) {
           const ct = state.cullableTrees[i];
           const dz = state.bikeZ - ct.position.z;
-          ct.visible = (dz >= -14 && dz <= maxAhead);
+          ct.visible = (dz >= -18 && dz <= maxAhead);
         }
       }
 
