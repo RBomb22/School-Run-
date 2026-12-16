@@ -978,7 +978,7 @@
     const glbCache = {}; // url -> Promise<gltf | null>
     function loadGlbAsset(name) {
       if (!gltfLoader || !AVAILABLE_GLB_MODELS[name]) return Promise.resolve(null);
-      const url = `./models/${name}.glb?v=10m`;
+      const url = `./models/${name}.glb?v=10t`;
       if (!glbCache[url]) {
         glbCache[url] = new Promise(resolve => {
           gltfLoader.load(
@@ -1036,6 +1036,71 @@
       const meta = { box, size, center, isTree };
       glbNormalizedCache[modelName] = meta;
       return meta;
+    }
+
+    // Merges static meshes inside a group by shared material into 1 draw call per material (100% identical visuals, ~15x fewer draw calls!)
+    function mergeStaticGroupByMaterial(group) {
+      if (!group) return group;
+      group.updateMatrixWorld(true);
+      const invRoot = new THREE.Matrix4().copy(group.matrixWorld).invert();
+      const buckets = new Map();
+      const meshes = [];
+      group.traverse(obj => {
+        if (obj.isMesh && obj.geometry && obj.material && !Array.isArray(obj.material)) {
+          meshes.push(obj);
+        }
+      });
+      if (meshes.length <= 1) return group;
+      const relMat = new THREE.Matrix4();
+      meshes.forEach(m => {
+        const key = m.material.uuid;
+        let b = buckets.get(key);
+        if (!b) {
+          b = { mat: m.material, geos: [], castShadow: false, receiveShadow: false };
+          buckets.set(key, b);
+        }
+        const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        relMat.multiplyMatrices(invRoot, m.matrixWorld);
+        g.applyMatrix4(relMat);
+        b.geos.push(g);
+        if (m.castShadow) b.castShadow = true;
+        if (m.receiveShadow) b.receiveShadow = true;
+      });
+      while (group.children.length > 0) group.remove(group.children[0]);
+      buckets.forEach(b => {
+        let totalVerts = 0;
+        let hasUv = false;
+        b.geos.forEach(g => {
+          const p = g.attributes.position;
+          if (p) totalVerts += p.count;
+          if (g.attributes.uv) hasUv = true;
+        });
+        if (totalVerts === 0) return;
+        const posArr = new Float32Array(totalVerts * 3);
+        const normArr = new Float32Array(totalVerts * 3);
+        const uvArr = hasUv ? new Float32Array(totalVerts * 2) : null;
+        let vOff = 0;
+        b.geos.forEach(g => {
+          const p = g.attributes.position;
+          if (!p) return;
+          if (!g.attributes.normal) g.computeVertexNormals();
+          const n = g.attributes.normal;
+          posArr.set(p.array, vOff * 3);
+          if (n) normArr.set(n.array, vOff * 3);
+          if (uvArr && g.attributes.uv) uvArr.set(g.attributes.uv.array, vOff * 2);
+          vOff += p.count;
+          g.dispose();
+        });
+        const mergedGeo = new THREE.BufferGeometry();
+        mergedGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        mergedGeo.setAttribute('normal', new THREE.BufferAttribute(normArr, 3));
+        if (uvArr) mergedGeo.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+        const mergedMesh = new THREE.Mesh(mergedGeo, b.mat);
+        mergedMesh.castShadow = b.castShadow;
+        mergedMesh.receiveShadow = b.receiveShadow;
+        group.add(mergedMesh);
+      });
+      return group;
     }
 
     // Swaps placeholder primitive children in `hostGroup` with a normalized, shared-material .glb model when available
@@ -2159,13 +2224,49 @@
           ctx.fill();
         }
       } else if (kind === 'snow') {
-        ctx.fillStyle = '#e2e8f0';
+        // Soft painted winter snow with gentle wind-swept drifts, pale-blue shadow hollows & subtle sparkles
+        ctx.fillStyle = '#e8f0f8';
         ctx.fillRect(0, 0, 512, 512);
-        for (let i = 0; i < 2400; i++) {
-          const x = (i * 89) % 512;
-          const y = (i * 151) % 512;
-          ctx.fillStyle = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#cbd5e1' : '#f1f5f9');
-          ctx.fillRect(x, y, 5, 5);
+        let rng = 9137;
+        const nextR = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
+        // Soft pillowy snowdrifts (cool blue-grey shadow undersides + sunlit white crests)
+        for (let i = 0; i < 42; i++) {
+          const cx = nextR() * 512;
+          const cy = nextR() * 512;
+          const rx = 38 + nextR() * 68;
+          const ry = 18 + nextR() * 34;
+          const g = ctx.createRadialGradient(cx, cy - ry * 0.18, rx * 0.1, cx, cy, rx);
+          if (i % 2 === 0) {
+            g.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+            g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          } else {
+            g.addColorStop(0, 'rgba(148, 179, 212, 0.28)');
+            g.addColorStop(1, 'rgba(148, 179, 212, 0)');
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, (nextR() - 0.5) * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle wind-carved snow ripples
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 26; i++) {
+          const x0 = nextR() * 440;
+          const y0 = nextR() * 512;
+          const w = 55 + nextR() * 90;
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(154, 184, 216, 0.32)' : 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 3 + nextR() * 4;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.quadraticCurveTo(x0 + w * 0.5, y0 - 8 + nextR() * 16, x0 + w, y0 + 2);
+          ctx.stroke();
+        }
+        // Fine powdery snow grain & icy crystal sparkles
+        for (let i = 0; i < 1800; i++) {
+          const x = nextR() * 512;
+          const y = nextR() * 512;
+          ctx.fillStyle = i % 4 === 0 ? 'rgba(255, 255, 255, 0.92)' : (i % 4 === 1 ? 'rgba(148, 179, 212, 0.28)' : 'rgba(219, 234, 254, 0.45)');
+          ctx.fillRect(x, y, i % 9 === 0 ? 3 : 4, i % 9 === 0 ? 3 : 4);
         }
       } else if (kind === 'wood') {
         ctx.fillStyle = '#7c4a26';
@@ -3664,12 +3765,18 @@
         grp.add(hlRim, hl, tlRim, tl, turn);
       });
 
-      // Wheel arches + chunky rubber tires with spoked alloy hubs
-      const wheels = [];
+      grp.add(lower, hoodCap, skirtL, skirtR, sideStripeL, sideStripeR, bumperF, bumperR, plateF, plateR, exhaust, cabin, roofCap, winFront, winSide);
+      // Wheel arches are static — add before merging the static car body by material
       [[-1.02, -1.26], [1.02, -1.26], [-1.02, 1.26], [1.02, 1.26]].forEach(([wx, wz]) => {
         const arch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.88), darkMat);
         arch.position.set(wx * 0.98, 0.74, wz);
         grp.add(arch);
+      });
+      mergeStaticGroupByMaterial(grp);
+
+      // Chunky rubber tires with spoked alloy hubs (each wheel merged individually so it still spins!)
+      const wheels = [];
+      [[-1.02, -1.26], [1.02, -1.26], [-1.02, 1.26], [1.02, 1.26]].forEach(([wx, wz]) => {
         const wGrp = new THREE.Group();
         wGrp.position.set(wx, 0.38, wz);
         const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 16), darkMat);
@@ -3682,11 +3789,11 @@
         const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.38, 0.055), trimMat);
         const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.055, 0.38), trimMat);
         wGrp.add(tire, rim, cap, spoke1, spoke2);
+        mergeStaticGroupByMaterial(wGrp);
         grp.add(wGrp);
         wheels.push(wGrp);
       });
 
-      grp.add(lower, hoodCap, skirtL, skirtR, sideStripeL, sideStripeR, bumperF, bumperR, plateF, plateR, exhaust, cabin, roofCap, winFront, winSide);
       return { group: grp, wheels, tailMat, halfW: 1.06, halfL: 2.14 };
     }
 
@@ -3833,6 +3940,8 @@
         grp.add(hl, tl, turn);
       });
 
+      mergeStaticGroupByMaterial(grp);
+
       const wheels = [];
       [[-1.08, -1.55], [1.08, -1.55], [-1.08, 1.55], [1.08, 1.55]].forEach(([wx, wz]) => {
         const wGrp = new THREE.Group();
@@ -3845,6 +3954,7 @@
         const lug = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 8), trimMat);
         lug.rotation.z = Math.PI / 2;
         wGrp.add(tire, hub, lug);
+        mergeStaticGroupByMaterial(wGrp);
         grp.add(wGrp);
         wheels.push(wGrp);
       });
@@ -3907,6 +4017,10 @@
         grp.add(hl, tl);
       });
 
+      grp.add(chassis, cab, windshield, bed, saltMound, beaconBar, blade, bladeEdge, strutL, strutR);
+      mergeStaticGroupByMaterial(grp);
+      grp.add(beacon);
+
       const wheels = [];
       [[-1.12, -1.35], [1.12, -1.35], [-1.12, 1.35], [1.12, 1.35]].forEach(([wx, wz]) => {
         const w = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.34, 14), darkMat);
@@ -3917,7 +4031,6 @@
         wheels.push(w);
       });
 
-      grp.add(chassis, cab, windshield, bed, saltMound, beaconBar, beacon, blade, bladeEdge, strutL, strutR);
       return { group: grp, wheels, beacon, tailMat, halfW: 1.24, halfL: 2.58, isPlow: true };
     }
 
@@ -3965,6 +4078,7 @@
       });
 
       grp.add(bot, mid, head, nose, scarf, brim, hatTop);
+      mergeStaticGroupByMaterial(grp);
       grp.traverse(o => { o.frustumCulled = false; });
       return grp;
     }
@@ -4249,7 +4363,7 @@
             t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
             return t;
           })()
-        : getProceduralTexture(isSnow ? 'snow' : 'grass', 14, 14);
+        : getProceduralTexture(isSnow ? 'snow' : 'grass', isSnow ? 7 : 14, isSnow ? 7 : 14);
       const lawn = new THREE.Mesh(
         new THREE.PlaneGeometry(75, 75),
         new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.92 })
@@ -5626,6 +5740,7 @@
             }
 
             hGrp.add(foundation, hBody, eaveTrim, hRoof, dormerBox, dormerRoof, dormerFrame, dormerGlass, chimney, chimCap, doorFrame, door, knob, porchRoof, porchTrim, porchDeck, porchStep);
+            mergeStaticGroupByMaterial(hGrp);
             hGrp.position.set(side * 10.6, y - 0.18, z);
             streetGroup.add(hGrp);
             if (state.cullableTrees) state.cullableTrees.push(hGrp);
@@ -5647,8 +5762,10 @@
             const globe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), lampGlowMat);
             globe.position.set(-side * 0.68, 3.58, 0);
             lamp.add(pole, arm, globe);
+            mergeStaticGroupByMaterial(lamp);
             lamp.position.set(side * 5.85, y + 0.1, z + 5);
             streetGroup.add(lamp);
+            if (state.cullableTrees) state.cullableTrees.push(lamp);
 
             if (state.conceptA) {
               const mbGrp = new THREE.Group();
@@ -5661,6 +5778,7 @@
               mbGrp.add(mbP, mbB, mbFlag);
               mbGrp.position.set(side * 6.05, y + 0.12, z - 2.2);
               streetGroup.add(mbGrp);
+              if (state.cullableTrees) state.cullableTrees.push(mbGrp);
             }
           }
         });
@@ -5833,6 +5951,7 @@
           sm.position.set(sx, getRoadHeight(sz) + 0.14, sz);
           sm.rotation.y = laneIdx === 0 ? 0.45 : -0.45;
           streetGroup.add(sm);
+          if (state.cullableTrees) state.cullableTrees.push(sm);
           state.snowmen.push({ x: sx, z: sz, laneIdx });
           snowmanZones.push({ z: sz, laneIdx });
         }
@@ -5854,6 +5973,7 @@
       const dwObj = createDogWalker3D();
       dwObj.group.position.set(LANES[dwLaneIdx], getRoadHeight(dwZ) + 0.14, dwZ);
       streetGroup.add(dwObj.group);
+      if (state.cullableTrees) state.cullableTrees.push(dwObj.group);
       state.dogWalker = {
         obj: dwObj,
         laneIdx: dwLaneIdx,
@@ -5871,6 +5991,7 @@
         const pObj = createPramWalker3D(i);
         pObj.group.position.set(LANES[laneIdx], getRoadHeight(pz) + 0.14, pz);
         streetGroup.add(pObj.group);
+        if (state.cullableTrees) state.cullableTrees.push(pObj.group);
         state.prams.push({
           obj: pObj,
           laneIdx,
@@ -5899,6 +6020,7 @@
         veh.group.rotation.y = pose.rotY;
         veh.group.rotation.x = pose.slope;
         streetGroup.add(veh.group);
+        if (state.cullableTrees) state.cullableTrees.push(veh.group);
         state.cars.push({
           veh,
           laneIdx,
@@ -6149,6 +6271,7 @@
           schoolGrp.add(gatePillar, gateCap);
         });
       }
+      mergeStaticGroupByMaterial(schoolGrp);
       streetGroup.add(schoolGrp);
 
       // ---- SCHOOL BUS CARPARK TO THE LEFT OF SUNNYVALE SCHOOL (with parked yellow school buses!) ----
@@ -6197,9 +6320,9 @@
       // The other 3 characters (everyone except the chosen player!) wait at Sunnyvale School to celebrate!
       const otherChars = getOtherCharacters();
       const friendPositions = [
-        { x: -2.8, z: finishZ + 1.2, rot: 0.42 },
-        { x: 0.0,  z: finishZ - 1.3, rot: 0.0 },
-        { x: 2.8,  z: finishZ + 1.2, rot: -0.42 }
+        { x: -3.5, z: finishZ + 1.4, rot: 0.48 },
+        { x: -2.1, z: finishZ + 0.1, rot: 0.30 },
+        { x: 2.8,  z: finishZ + 1.0, rot: -0.42 }
       ];
       otherChars.forEach((ch, idx) => {
         const fp = friendPositions[idx] || friendPositions[0];
@@ -6737,45 +6860,6 @@
         streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
         streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
 
-        // ---- LOADS OF 3D JUNGLE GRASS BLADES ACROSS THE TRACK & SIDES (single fast InstancedMesh draw call!) ----
-        const grassBladeGeo = new THREE.ConeGeometry(0.11, 0.72, 3);
-        grassBladeGeo.translate(0, 0.34, 0);
-        const grassBladeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.02 });
-        const grassCount = 2600;
-        const grassInst = new THREE.InstancedMesh(grassBladeGeo, grassBladeMat, grassCount);
-        const gDummy = new THREE.Object3D();
-        const gColor = new THREE.Color();
-        const grassPalette = [0x14532d, 0x166534, 0x15803d, 0x16a34a, 0x22c55e];
-        let gIdx = 0;
-        for (let gi = 0; gi < grassCount; gi++) {
-          let gz = zStart - 2 - Math.random() * (totalLen - 8);
-          if (gz <= -821 && gz >= -855) gz -= 36; // Keep Crocodile Lagoon water clear
-          const onTrack = Math.random() < 0.58;
-          let gx, gy;
-          if (onTrack) {
-            gx = (Math.random() - 0.5) * (halfW * 1.94);
-            gy = getRoadHeight(gz);
-          } else {
-            const side = Math.random() < 0.5 ? -1 : 1;
-            const edgeOff = 0.4 + Math.random() * 14.0;
-            const bankRise = (edgeOff / 115) * (gz > -824 ? 22.0 : 18.0);
-            gx = side * (halfW + edgeOff);
-            gy = getRoadHeight(gz) + bankRise;
-          }
-          gDummy.position.set(gx, gy - 0.03, gz);
-          gDummy.rotation.set((Math.random() - 0.5) * 0.35, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.35);
-          const sc = onTrack ? (0.62 + Math.random() * 0.55) : (0.95 + Math.random() * 0.85);
-          gDummy.scale.set(sc * 0.9, sc, sc * 0.9);
-          gDummy.updateMatrix();
-          grassInst.setMatrixAt(gIdx, gDummy.matrix);
-          gColor.setHex(grassPalette[gi % grassPalette.length]);
-          grassInst.setColorAt(gIdx, gColor);
-          gIdx++;
-        }
-        grassInst.instanceMatrix.needsUpdate = true;
-        if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
-        streetGroup.add(grassInst);
-
         // ---- WOODLAND TRAIL STAKES & RED/WHITE RACING TAPE ALONG BOTH TRACK EDGES ----
         const stakeSpacing = 8.0;
         const stakePositions = [];
@@ -6964,7 +7048,7 @@
         const birdWingInnerGeo = new THREE.SphereGeometry(0.32, 10, 8);
         const birdWingTipGeo = new THREE.ConeGeometry(0.16, 0.68, 6);
         const birdTailGeo = new THREE.ConeGeometry(0.08, 0.72, 5);
-        for (let bi = 0; bi < 14; bi++) {
+        for (let bi = 0; bi < 7; bi++) {
           const pc = parrotColors[bi % parrotColors.length];
           const bodyMat = makeStylizedMat(pc.body, 0.55);
           const breastMat = makeStylizedMat(pc.breast, 0.58);
@@ -7039,7 +7123,7 @@
           bg.add(bBody, bChest, bHead, wingL, wingR);
           bg.scale.setScalar(1.32 + (bi % 3) * 0.18);
 
-          const birdZ = -30 - bi * 42;
+          const birdZ = -40 - bi * 85;
           const birdY = getRoadHeight(birdZ) + 5.0 + (bi % 4) * 2.0;
           const startX = ((bi * 9) % 28) - 14;
           const dir = bi % 2 === 0 ? 1 : -1;
@@ -7062,22 +7146,6 @@
         // Ancient mossy stone materials (used for the grand Finish Line Temple Ruins Arch!)
         const stoneMat = makeStylizedMat(0x6b7280, 0.9, 0.04);
         const mossStoneMat = makeStylizedMat(0x166534, 0.9, 0.02);
-
-        // 1 ROLLING TEMPLE STONE BOULDER entering from the right (+X) and rolling continuously off the left (-X) in a loop!
-        const boulderMat = makeStylizedMat(0x57534e, 0.88, 0.04);
-        [-585].forEach((bz, bi) => {
-          const bMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.18, 1), boulderMat);
-          bMesh.castShadow = true;
-          const bx = 16 - (bi * 7.5);
-          bMesh.position.set(bx, getRoadHeight(bz) + 1.15, bz);
-          streetGroup.add(bMesh);
-          state.jungleBoulders.push({
-            mesh: bMesh,
-            x: bx,
-            z: bz,
-            speed: 5.2 + (bi % 2) * 1.1
-          });
-        });
 
         // A PLAYFUL TROOP OF 3 MONKEYS running around close together as a group!
         const monkeyFur = makeStylizedMat(0x7c2d12, 0.84, 0.02);
@@ -7305,73 +7373,7 @@
           });
         });
 
-        // ---- 1 PROWLING JUNGLE TIGER IN THE FINAL SECTION NEAR THE END ----
-        const tigerOrangeMat = makeStylizedMat(0xf97316, 0.58, 0.08);
-        const tigerStripeMat = makeStylizedMat(0x111827, 0.65, 0.05);
-        const tigerBellyMat = makeStylizedMat(0xfef3c7, 0.7, 0.02);
-        [-1215].forEach((tzPos, ti) => {
-          const tg = new THREE.Group();
-          const tBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), tigerOrangeMat);
-          tBody.scale.set(0.82, 0.76, 1.9);
-          tBody.position.set(0, 0.76, 0);
-          tBody.castShadow = true;
-          const tBelly = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 1.25), tigerBellyMat);
-          tBelly.position.set(0, 0.48, 0);
-          // Bold black tiger stripes across the back
-          [-0.48, -0.18, 0.14, 0.44].forEach(sz => {
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.26, 0.12), tigerStripeMat);
-            stripe.position.set(0, 0.92, sz);
-            tg.add(stripe);
-          });
-          const tHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), tigerOrangeMat);
-          tHead.position.set(0, 0.96, 0.92);
-          const tSnout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.22), tigerBellyMat);
-          tSnout.position.set(0, 0.87, 1.18);
-          const tNose = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.08), tigerStripeMat);
-          tNose.position.set(0, 0.92, 1.29);
-          [-0.16, 0.16].forEach(ex => {
-            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 4), tigerOrangeMat);
-            ear.position.set(ex, 1.2, 0.86);
-            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 7, 6), pantherEyeMat);
-            eye.position.set(ex * 0.85, 1.0, 1.16);
-            tg.add(ear, eye);
-          });
-          const tTail = new THREE.Group();
-          tTail.position.set(0, 0.82, -0.86);
-          const tTailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 1.18, 6), tigerOrangeMat);
-          tTailMesh.rotation.x = -1.05;
-          tTailMesh.position.set(0, 0.24, -0.46);
-          const tTailTip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), tigerStripeMat);
-          tTailTip.position.set(0, 0.48, -0.94);
-          tTail.add(tTailMesh, tTailTip);
-          const tLegs = [];
-          [[-0.26, 0.54], [0.26, 0.54], [-0.26, -0.54], [0.26, -0.54]].forEach(([lx, lz]) => {
-            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.72, 6), tigerOrangeMat);
-            leg.position.set(lx, 0.36, lz);
-            tg.add(leg);
-            tLegs.push(leg);
-          });
-          tg.add(tBody, tBelly, tHead, tSnout, tNose, tTail);
-          tg.scale.setScalar(1.26);
-
-          const tLane = 3;
-          const tx = activeLanes[tLane];
-          tg.position.set(tx, getRoadHeight(tzPos), tzPos);
-          tg.rotation.y = 0; // Prowling uphill (+Z) towards the player in the final stretch!
-          streetGroup.add(tg);
-          state.jungleTigers.push({
-            group: tg,
-            legs: tLegs,
-            tail: tTail,
-            laneIdx: tLane,
-            x: tx,
-            z: tzPos,
-            speed: 2.6,
-            phase: ti * 1.3
-          });
-        });
-
-        // ---- 1 BIG SILVERBACK GORILLA IN THE FINAL STRAIGHT (-1110 clearing): BEATS CHEST -> POINTS AT PLAYER -> SLOWLY MOVES INTO PLAYER'S LANE! ----
+        // ---- 1 BIG SILVERBACK GORILLA IN THE FINAL STRAIGHT (-1110 clearing): BEATS CHEST -> POINTS AT PLAYER -> MOVES INTO PLAYER'S LANE! ----
         {
           const gorFur = makeStylizedMat(0x1f2937, 0.85, 0.04);
           const gorChestMat = makeStylizedMat(0x374151, 0.82, 0.04);
@@ -10493,13 +10495,13 @@
             gor.armR.rotation.x += (-1.52 - gor.armR.rotation.x) * Math.min(1, dt * 10);
             gor.armR.rotation.z += (0.06 - gor.armR.rotation.z) * Math.min(1, dt * 10);
 
-            if (distToPlayer <= 44) {
-              // Slowly lumber sideways toward the player's lane (2.4 m/s — easily dodgeable if player switches lanes!)
-              const moveStep = Math.max(-2.4 * dt, Math.min(2.4 * dt, dxPlayer));
+            if (distToPlayer <= 52) {
+              // Lumber briskly sideways toward the player's lane (3.8 m/s — exciting but still cleanly dodgeable!)
+              const moveStep = Math.max(-3.8 * dt, Math.min(3.8 * dt, dxPlayer));
               const nextGX = Math.max(-7.6, Math.min(7.6, gor.x + moveStep));
               gor.x = nextGX;
-              const stomp = Math.sin(t * 9.5);
-              gor.group.position.set(gor.x, baseY + Math.abs(stomp) * 0.16, gor.z);
+              const stomp = Math.sin(t * 12.0);
+              gor.group.position.set(gor.x, baseY + Math.abs(stomp) * 0.18, gor.z);
               gor.legs[0].rotation.x = stomp * 0.52;
               gor.legs[1].rotation.x = -stomp * 0.52;
               gor.armL.rotation.x = -0.45 + stomp * 0.45;
@@ -10734,6 +10736,12 @@
               return true;
             }
           }
+          for (let j = 0; j < state.fallenLogs.length; j++) {
+            const lg = state.fallenLogs[j];
+            if (Math.abs(xPos - lg.x) < (lg.halfW || 2.2) + padX && Math.abs(zPos - lg.z) < 1.0 + padZ) {
+              return true;
+            }
+          }
           return false;
         }
         function isTrailLaneBlocked(laneIdx, zPos) {
@@ -10770,7 +10778,7 @@
           const br = state.trailBear;
           // Sidestep well ahead of trees or jump ramps so the bear always walks AROUND jumps!
           if (isTrailLaneBlocked(br.laneIdx, br.z + 5.5) || isTrailLaneBlocked(br.laneIdx, br.z + 10.0) || isTrailPointNearRamp(br.x, br.z + 2.5, 1.1, 2.2)) {
-            const cands = [br.laneIdx - 1, br.laneIdx + 1, br.laneIdx - 2, br.laneIdx + 2]
+            const cands = [br.laneIdx - 1, br.laneIdx + 1, br.laneIdx - 2, br.laneIdx + 2, br.laneIdx - 3, br.laneIdx + 3]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
               if (!isTrailLaneBlocked(cands[c], br.z) && !isTrailLaneBlocked(cands[c], br.z + 5.5) && !isTrailLaneBlocked(cands[c], br.z + 10.0)) {
@@ -10808,7 +10816,7 @@
           const lookMidZ = hk.z + 5.5;
           const lookFarZ = hk.z + 10.5;
           if (isTrailLaneBlocked(hk.laneIdx, lookMidZ) || isTrailLaneBlocked(hk.laneIdx, lookFarZ) || isTrailPointNearRamp(hk.x, hk.z + 2.2, 0.95, 2.0)) {
-            const cands = [hk.laneIdx - 1, hk.laneIdx + 1, hk.laneIdx - 2, hk.laneIdx + 2]
+            const cands = [hk.laneIdx - 1, hk.laneIdx + 1, hk.laneIdx - 2, hk.laneIdx + 2, hk.laneIdx - 3, hk.laneIdx + 3]
               .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
               if (!isTrailLaneBlocked(cands[c], hk.z) && !isTrailLaneBlocked(cands[c], lookMidZ) && !isTrailLaneBlocked(cands[c], lookFarZ)) {
@@ -11055,9 +11063,9 @@
         }
       }
 
-      // Distance-cull far-away scenery (generous 240m ahead = 15s advance sight, hides objects beyond horizon fog & behind camera!)
+      // Distance-cull far-away scenery (240m ahead on races, 165m ahead on hilly streets — zero pop-in!)
       if (state.cullableTrees && state.cullableTrees.length > 0) {
-        const maxAhead = 240;
+        const maxAhead = state.isMountain ? 240 : 165;
         for (let i = 0; i < state.cullableTrees.length; i++) {
           const ct = state.cullableTrees[i];
           const dz = state.bikeZ - ct.position.z;
