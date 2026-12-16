@@ -76,6 +76,44 @@
       background: linear-gradient(165deg, rgba(30, 41, 59, 0.84), rgba(15, 23, 42, 0.88));
     }
 
+    .overlay.podium-mode {
+      justify-content: flex-start;
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.44) 0%, rgba(15, 23, 42, 0.1) 42%, rgba(15, 23, 42, 0.0) 100%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .overlay.podium-mode .card {
+      max-width: 400px;
+      padding: 12px 15px;
+      gap: 7px;
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.88));
+    }
+
+    .overlay.podium-mode .result-emoji {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .overlay.podium-mode #result-title {
+      font-size: 21px !important;
+    }
+
+    .overlay.podium-mode .subtitle {
+      font-size: 12.5px;
+      margin: 0;
+    }
+
+    .overlay.podium-mode .result-stats {
+      padding: 8px 10px;
+    }
+
+    .overlay.podium-mode .btn {
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
     .title-badge {
       display: inline-flex;
       align-items: center;
@@ -1016,6 +1054,74 @@
       color: #fef08a;
     }
 
+
+    #splash-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 38;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(186, 230, 253, 0.55) 0 18px, transparent 22px),
+        radial-gradient(circle at 78% 18%, rgba(224, 242, 254, 0.62) 0 24px, transparent 28px),
+        radial-gradient(circle at 64% 72%, rgba(186, 230, 253, 0.52) 0 20px, transparent 24px),
+        radial-gradient(circle at 32% 78%, rgba(224, 242, 254, 0.55) 0 16px, transparent 20px),
+        radial-gradient(circle at 86% 56%, rgba(186, 230, 253, 0.5) 0 14px, transparent 18px),
+        linear-gradient(180deg, rgba(14, 165, 233, 0.52) 0%, rgba(2, 132, 199, 0.34) 55%, rgba(56, 189, 248, 0.45) 100%);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      transition: opacity 0.35s ease;
+      overflow: hidden;
+    }
+
+    #splash-overlay.active {
+      opacity: 1;
+    }
+
+    .splash-drip {
+      position: absolute;
+      top: -120px;
+      width: 24px;
+      height: 150px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(180deg, rgba(186, 230, 253, 0.15) 0%, rgba(125, 211, 252, 0.72) 72%, rgba(224, 242, 254, 0.92) 100%);
+      box-shadow: inset -4px 0 8px rgba(2, 132, 199, 0.35), 0 6px 14px rgba(14, 165, 233, 0.45);
+      transform: translateY(0);
+    }
+
+    #splash-overlay.active .splash-drip {
+      animation: splashDripDown 2.75s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+    }
+
+    .splash-drip.d1 { left: 8%;  width: 22px; height: 180px; animation-delay: 0.00s; }
+    .splash-drip.d2 { left: 23%; width: 32px; height: 240px; animation-delay: 0.08s; }
+    .splash-drip.d3 { left: 42%; width: 20px; height: 190px; animation-delay: 0.04s; }
+    .splash-drip.d4 { left: 58%; width: 34px; height: 260px; animation-delay: 0.10s; }
+    .splash-drip.d5 { left: 76%; width: 26px; height: 210px; animation-delay: 0.06s; }
+    .splash-drip.d6 { left: 90%; width: 22px; height: 175px; animation-delay: 0.12s; }
+
+    @keyframes splashDripDown {
+      0%   { transform: translateY(0) scaleY(0.7); opacity: 0.95; }
+      65%  { transform: translateY(58vh) scaleY(1.25); opacity: 0.9; }
+      100% { transform: translateY(96vh) scaleY(1.5); opacity: 0; }
+    }
+
+    .splash-text {
+      font-size: clamp(44px, 10vw, 76px);
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      text-shadow: 0 5px 0 #0369a1, 0 12px 28px rgba(2, 132, 199, 0.75);
+      transform: scale(0.75);
+      transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    #splash-overlay.active .splash-text {
+      transform: scale(1.04);
+    }
 
     /* ==================== CUSTOM MENU BACKGROUND ARTWORK & TITLE SCREEN ==================== */
     .overlay.menu-bg {

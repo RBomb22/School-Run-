@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="65%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="60%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#sky)" />
+  <circle cx="790" cy="210" r="96" fill="#fef08a" />
+  <path d="M0 660 Q280 560 560 640 T1024 620 L1024 1024 L0 1024 Z" fill="#16a34a" />
+  <path d="M360 1024 L470 620 L554 620 L664 1024 Z" fill="#334155" />
+  <line x1="512" y1="660" x2="512" y2="980" stroke="#facc15" stroke-width="18" stroke-dasharray="48 36" stroke-linecap="round" />
+  <g transform="translate(172, 410) scale(5.6)">
+    <circle cx="28" cy="56" r="17" fill="none" stroke="#0f172a" stroke-width="6.5" />
+    <circle cx="28" cy="56" r="12.5" fill="none" stroke="#e2e8f0" stroke-width="2" />
+    <circle cx="92" cy="56" r="17" fill="none" stroke="#0f172a" stroke-width="6.5" />
+    <circle cx="92" cy="56" r="12.5" fill="none" stroke="#e2e8f0" stroke-width="2" />
+    <line x1="28" y1="56" x2="54" y2="56" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+    <line x1="28" y1="56" x2="46" y2="30" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+    <line x1="54" y1="56" x2="46" y2="30" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+    <line x1="46" y1="30" x2="80" y2="30" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+    <line x1="54" y1="56" x2="80" y2="30" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+    <line x1="92" y1="56" x2="78" y2="22" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+    <line x1="70" y1="20" x2="86" y2="20" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" />
+    <rect x="37" y="24" width="17" height="6" rx="3" fill="#1e293b" />
+    <circle cx="54" cy="56" r="5" fill="#cbd5e1" />
+  </g>
+  <text x="512" y="290" text-anchor="middle" font-family="SF Pro Rounded, Fredoka, system-ui, sans-serif" font-weight="800" font-size="112" fill="url(#title)" stroke="#0f172a" stroke-width="14" paint-order="stroke">SCHOOL RUN!</text>
+</svg>

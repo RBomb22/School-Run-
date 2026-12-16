@@ -156,7 +156,7 @@
         id: 6,
         name: 'Frosty Morning',
         desc: '❄️ Snow · Snowmen, ice & snow ploughs · 320m',
-        timeLimit: 50,
+        timeLimit: 40,
         routeLength: 320,
         hillAmp: 2.2,
         carCount: 10,
@@ -176,7 +176,7 @@
         id: 7,
         name: 'Snowdrift Sprint',
         desc: '❄️ Snow hills · Busier ploughs & ice · 365m',
-        timeLimit: 50,
+        timeLimit: 40,
         routeLength: 365,
         hillAmp: 2.8,
         carCount: 12,
@@ -196,7 +196,7 @@
         id: 8,
         name: 'Snowplough Avenue',
         desc: '❄️ Heavy snow ploughs · Icy climbs · 405m',
-        timeLimit: 51,
+        timeLimit: 41,
         routeLength: 405,
         hillAmp: 3.4,
         carCount: 14,
@@ -216,7 +216,7 @@
         id: 9,
         name: 'Blizzard Rush',
         desc: '❄️ Steep snowy hills · Fast ploughs · 445m',
-        timeLimit: 51,
+        timeLimit: 41,
         routeLength: 445,
         hillAmp: 4.0,
         carCount: 16,
@@ -236,7 +236,7 @@
         id: 10,
         name: 'Arctic Final Bell',
         desc: '❄️ Ultimate snowstorm challenge · 485m',
-        timeLimit: 52,
+        timeLimit: 42,
         routeLength: 485,
         hillAmp: 4.5,
         carCount: 18,
@@ -255,7 +255,7 @@
       {
         id: 11,
         name: 'Mountain Time Trial',
-        desc: '🏔️ Epic 1260m Downhill · Beat 50s to unlock Mountain Race!',
+        desc: '🏔️ Epic 1260m Downhill · Chase your fastest alpine record!',
         timeLimit: 0, // Stopwatch time-trial!
         routeLength: 1260, // 3x longer epic alpine descent!
         hillAmp: 0,
@@ -273,7 +273,7 @@
       {
         id: 12,
         name: 'Mountain Race',
-        desc: '🏁 6-Lane Alpine Race vs 3 AI Riders · Win Gold, Silver or Bronze!',
+        desc: '🏁 6-Lane Alpine Race vs 3 AI Riders · Beat your friends to the finish!',
         timeLimit: 0,
         routeLength: 1260,
         hillAmp: 0,
@@ -285,9 +285,7 @@
         rewardStars: 12,
         isSnow: false,
         isMountain: true,
-        isMountainRace: true,
-        requiresBike: 'mountain_pro',
-        requiresTimeTrialUnder: 50
+        isMountainRace: true
       },
       {
         id: 13,
@@ -307,17 +305,37 @@
         isMountainRace: true,
         isCanyon: true,
         requiresBike: 'mountain_pro'
+      },
+      {
+        id: 14,
+        name: 'Jungle Race',
+        desc: '🌴 6-Lane Rainforest Race · Panthers, giant snakes, elephants, monkeys & croc lagoon!',
+        timeLimit: 0,
+        routeLength: 1260,
+        hillAmp: 0,
+        rampCount: 11,
+        treeCount: 148,
+        hikerCount: 0,
+        crashPenalty: 1.0,
+        stunDuration: 0.85,
+        rewardStars: 12,
+        isSnow: false,
+        isMountain: true,
+        isMountainRace: true,
+        isCanyon: false,
+        isJungle: true,
+        requiresBike: 'mountain_pro'
       }
     ];
 
     const BIKE_CATALOG = [
-      { id: 'red_cruiser', name: 'Classic Red', color: 0xef4444, accent: 0xfef08a, speedMult: 1.30, stat: 'Base Speed ⚡', cost: 0 },
+      { id: 'red_cruiser', name: 'Silver Cruiser', color: 0x94a3b8, accent: 0x475569, speedMult: 1.30, stat: 'Base Speed ⚡', cost: 0 },
       { id: 'snow_bike', name: 'Snow Bike', color: 0x38bdf8, accent: 0xf8fafc, speedMult: 1.365, stat: '+5% · Unlocks ❄️ Winter', cost: 15, isSnowBike: true },
       { id: 'mountain_pro', name: 'Mountain Bike', color: 0x16a34a, accent: 0xf97316, speedMult: 1.70, stat: '+30% · Unlocks 🏔️ Track', cost: 50, isMountain: true }
     ];
 
     const HAIR_CATALOG = [
-      { id: 'short_brown', name: 'Neat Brown', style: 'short', color: 0x5a351a, cost: 0 },
+      { id: 'short_brown', name: 'Classic Brown', style: 'short', color: 0x5a351a, cost: 0 },
       { id: 'spiky_gold', name: 'Spiky Blonde', style: 'spiky', color: 0xeab308, cost: 0 },
       { id: 'ponytail_auburn', name: 'Auburn Pony', style: 'ponytail', color: 0x9a3412, cost: 0 },
       { id: 'buns_jet', name: 'Space Buns', style: 'buns', color: 0x1e293b, cost: 0 },
@@ -326,20 +344,86 @@
     ];
 
     const BAG_CATALOG = [
-      { id: 'classic_red', name: 'Classic Red', color: 0xf43f5e, accent: 0xfef08a, cost: 0 },
-      { id: 'ocean_pack', name: 'Ocean Explorer', color: 0x0284c7, accent: 0xbae6fd, cost: 2 },
+      { id: 'classic_red', name: 'Teal Explorer', color: 0x3898b0, accent: 0x92400e, cost: 0 },
+      { id: 'ocean_pack', name: 'Crimson Pack', color: 0xf43f5e, accent: 0xfef08a, cost: 2 },
       { id: 'emerald_pack', name: 'Emerald Trek', color: 0x10b981, accent: 0xfef08a, cost: 3 },
       { id: 'galaxy_pack', name: 'Galaxy Star', color: 0x8b5cf6, accent: 0xf472b6, cost: 5 },
       { id: 'golden_pack', name: 'Champion Gold', color: 0xf59e0b, accent: 0xffffff, cost: 8 }
     ];
 
     const HELMET_CATALOG = [
-      { id: 'classic_red', name: 'Classic Red', color: 0xef4444, stripe: 0xfef08a, cost: 0 },
+      { id: 'classic_red', name: 'Silver Aero', color: 0xb8c0cc, stripe: 0x475569, cost: 0 },
       { id: 'cobalt_aero', name: 'Cobalt Aero', color: 0x2563eb, stripe: 0x7dd3fc, cost: 2 },
       { id: 'neon_lime', name: 'Neon Lime', color: 0x22c55e, stripe: 0xfef08a, cost: 3 },
       { id: 'berry_pro', name: 'Berry Pro', color: 0xec4899, stripe: 0xffffff, cost: 5 },
       { id: 'gold_racer', name: 'Golden Racer', color: 0xf59e0b, stripe: 0xffffff, cost: 8 }
     ];
+
+    const CHARACTER_CATALOG = [
+      {
+        id: 'boy',
+        name: 'Sam',
+        desc: 'Grey Hoodie · Brown Hair',
+        portrait: './models/boy-reference.jpg',
+        shirtColor: 0xd6d3d1,
+        pantsColor: 0x3b6ea5,
+        skinColor: 0xfcd5b5,
+        hair: { id: 'short_brown', style: 'short', color: 0x5a351a },
+        bikeColor: 0x38bdf8,
+        bikeAccent: 0xfef08a,
+        helmet: { color: 0xb8c0cc, stripe: 0x475569 },
+        bagColor: 0x3898b0
+      },
+      {
+        id: 'boy2',
+        name: 'Noah',
+        portrait: './models/boy2-reference.jpg',
+        shirtColor: 0x5ad2a0,
+        pantsColor: 0x26446b,
+        skinColor: 0x8d5524,
+        hair: { id: 'curly_black', style: 'curly', color: 0x1c1410 },
+        bikeColor: 0x10b981,
+        bikeAccent: 0xfacc15,
+        helmet: { color: 0x10b981, stripe: 0xfef08a },
+        bagColor: 0xef4444
+      },
+      {
+        id: 'girl1',
+        name: 'Rose',
+        portrait: './models/girl1-reference.jpg',
+        shirtColor: 0xf47a7a,
+        pantsColor: 0x3b6ea5,
+        skinColor: 0xfcd5b5,
+        hair: { id: 'blonde_pigtails', style: 'ponytail', color: 0xeab308 },
+        bikeColor: 0xf43f5e,
+        bikeAccent: 0xffffff,
+        helmet: { color: 0xf43f5e, stripe: 0xfecdd3 },
+        bagColor: 0xf43f5e
+      },
+      {
+        id: 'girl2',
+        name: 'Maya',
+        desc: 'Lavender Hoodie · Twin Puffs',
+        portrait: './models/girl2-reference.jpg',
+        shirtColor: 0xa78bfa,
+        pantsColor: 0x335882,
+        skinColor: 0x8d5524,
+        hair: { id: 'twin_puffs', style: 'buns', color: 0x1c1410 },
+        bikeColor: 0x8b5cf6,
+        bikeAccent: 0xfacc15,
+        helmet: { color: 0x8b5cf6, stripe: 0xfde047 },
+        bagColor: 0xf59e0b
+      }
+    ];
+
+    function getSelectedCharacter() {
+      return CHARACTER_CATALOG.find(c => c.id === saveData.selectedChar) || CHARACTER_CATALOG[0];
+    }
+
+    function getOtherCharacters() {
+      const selId = getSelectedCharacter().id;
+      return CHARACTER_CATALOG.filter(c => c.id !== selId);
+    }
 
     // Fresh Version 5 save slot starting with 50 stars
     const SAVE_KEY = 'school_run_3d_save_v5';
@@ -355,6 +439,7 @@
       equippedBag: 'classic_red',
       ownedHelmets: ['classic_red'],
       equippedHelmet: 'classic_red',
+      selectedChar: 'boy',
       musicOn: true
     };
 
@@ -861,14 +946,632 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 0.86;
     ui.container.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x166534, 1.02);
+    // Subtle warm Sky-to-Ground Environment Map (PMREM) so .glb PBR models look rich without washing out the scene!
+    (function setupEnvMap() {
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x60a5fa);
+        const eHemi = new THREE.HemisphereLight(0xfffbeb, 0x365314, 0.72);
+        const eSun = new THREE.DirectionalLight(0xfff3d6, 0.75);
+        eSun.position.set(15, 25, 15);
+        envScene.add(eHemi, eSun);
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      } catch (e) { /* Fallback cleanly if WebGL context skips PMREM */ }
+    })();
+
+    // ---- DROP-IN .GLB 3D MODEL MANAGER (add model names here as you drop .glb files into www/models/) ----
+    const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, puppy: true, backpack: true, house1: true, house2: true, house3: true, house_new: true };
+    const gltfLoader = (typeof THREE.GLTFLoader === 'function') ? new THREE.GLTFLoader() : null;
+    const glbCache = {}; // url -> Promise<gltf | null>
+    function loadGlbAsset(name) {
+      if (!gltfLoader || !AVAILABLE_GLB_MODELS[name]) return Promise.resolve(null);
+      const url = `./models/${name}.glb`;
+      if (!glbCache[url]) {
+        glbCache[url] = new Promise(resolve => {
+          gltfLoader.load(
+            url,
+            gltf => resolve(gltf),
+            undefined,
+            () => resolve(null)
+          );
+        });
+      }
+      return glbCache[url];
+    }
+
+    // Swaps placeholder primitive children in `hostGroup` with a normalized, shadow-casting .glb model when available
+    function tryAttachGlb(hostGroup, modelName, targetHeight, rotY = 0, yOffset = 0) {
+      loadGlbAsset(modelName).then(gltf => {
+        if (!gltf || !gltf.scene || !hostGroup) return;
+        const clone = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(clone);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = targetHeight / Math.max(0.001, size.y);
+        clone.scale.setScalar(scale);
+        clone.position.set(-center.x * scale, -box.min.y * scale + yOffset, -center.z * scale);
+        clone.rotation.y = rotY;
+        clone.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            if (obj.material) {
+              const fixMat = mat => {
+                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
+                const opts = {
+                  map: mat.map || null,
+                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+                  roughness: 0.78,
+                  metalness: 0.04,
+                  side: THREE.DoubleSide
+                };
+                if (mat.normalMap) {
+                  opts.normalMap = mat.normalMap;
+                  opts.normalScale = new THREE.Vector2(1.2, 1.2);
+                }
+                return new THREE.MeshStandardMaterial(opts);
+              };
+              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+            }
+          }
+        });
+        while (hostGroup.children.length > 0) hostGroup.remove(hostGroup.children[0]);
+        hostGroup.add(clone);
+      });
+    }
+
+    // Recolors boy.glb's light-grey hoodie on an offscreen canvas so other children (school friends & podium rivals) wear distinct colorful hoodies while keeping faces, eyes, hair & jeans untouched!
+    const recoloredChildTexCache = {};
+    function recolorChildTexture(srcTex, hoodieHex) {
+      if (!srcTex || !srcTex.image || !hoodieHex) return null;
+      const key = String(hoodieHex);
+      if (recoloredChildTexCache[key]) return recoloredChildTexCache[key];
+      try {
+        const img = srcTex.image;
+        const w = Math.min(512, img.width || 512);
+        const h = Math.min(512, img.height || 512);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        const hCol = new THREE.Color(hoodieHex);
+        const hr = Math.min(1, hCol.r * 1.08 + 0.04);
+        const hg = Math.min(1, hCol.g * 1.08 + 0.04);
+        const hb = Math.min(1, hCol.b * 1.08 + 0.04);
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          // Target strictly the neutral light-grey hoodie fabric (leaves warm skin, blue jeans, brown hair & bright sclera untouched!)
+          if (sat < 0.11 && lum > 0.46 && lum < 0.86) {
+            const shade = Math.min(1.22, 0.35 + lum * 1.10);
+            d[i]     = Math.min(255, Math.round(hr * shade * 255));
+            d[i + 1] = Math.min(255, Math.round(hg * shade * 255));
+            d[i + 2] = Math.min(255, Math.round(hb * shade * 255));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.flipY = srcTex.flipY;
+        tex.wrapS = srcTex.wrapS;
+        tex.wrapT = srcTex.wrapT;
+        tex.needsUpdate = true;
+        recoloredChildTexCache[key] = tex;
+        return tex;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Loads an independent SkinnedMesh instance of any character GLB (boy, boy2, girl1, girl2) for school friends & podium rivals!
+    function attachRecoloredBoyGlb(hostGroup, opts = {}) {
+      const { modelName = 'boy', hoodieHex = null, animName = 'cheer', height = 1.66, phase = 0, keepChild = null, onMixer = null } = opts;
+      if (!gltfLoader || !AVAILABLE_GLB_MODELS[modelName] || !hostGroup) return;
+      gltfLoader.load(`./models/${modelName}.glb`, gltf => {
+        if (!gltf || !gltf.scene || !hostGroup) return;
+        const model = gltf.scene;
+        model.position.set(0, 0, 0);
+        model.rotation.set(0, 0, 0);
+        model.scale.set(1, 1, 1);
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = height / Math.max(0.001, size.y);
+        model.scale.setScalar(scale);
+        model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+        model.traverse(o => {
+          if (o.isMesh) {
+            o.castShadow = true;
+            o.receiveShadow = true;
+            o.frustumCulled = false;
+            if (hoodieHex && o.material) {
+              const applyTint = mat => {
+                const recolored = mat.map ? recolorChildTexture(mat.map, hoodieHex) : null;
+                if (!recolored) return mat;
+                const cloned = mat.clone();
+                cloned.map = recolored;
+                cloned.needsUpdate = true;
+                return cloned;
+              };
+              o.material = Array.isArray(o.material) ? o.material.map(applyTint) : applyTint(o.material);
+            }
+          }
+        });
+        hostGroup.children.forEach(ch => {
+          if (keepChild && ch === keepChild) return;
+          ch.visible = false;
+        });
+        hostGroup.add(model);
+        if (gltf.animations && gltf.animations.length > 0) {
+          const mixer = new THREE.AnimationMixer(model);
+          const rawClip = gltf.animations.find(a => a.name.toLowerCase().includes(animName)) || gltf.animations[0];
+          const clip = rawClip.clone();
+          clip.tracks.forEach(tr => {
+            if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+              const vals = tr.values;
+              const bx = vals[0], bz = vals[2];
+              for (let vi = 0; vi < vals.length; vi += 3) { vals[vi] = bx; vals[vi + 2] = bz; }
+            }
+          });
+          const action = mixer.clipAction(clip);
+          action.time = (phase * 0.45) % Math.max(0.5, clip.duration || 1);
+          action.play();
+          if (onMixer) onMixer(mixer);
+        }
+      });
+    }
+
+    // Recolors backpack.glb's diffuse texture on an offscreen canvas to match our crisp Concept A / Shop palette!
+    const recoloredBagTexCache = {};
+    function recolorBackpackTexture(srcTex, primaryHex, accentHex = 0x92400e) {
+      if (!srcTex || !srcTex.image) return null;
+      const cacheKey = `${primaryHex}_${accentHex}`;
+      if (recoloredBagTexCache[cacheKey]) return recoloredBagTexCache[cacheKey];
+      try {
+        const img = srcTex.image;
+        const w = Math.min(512, img.width || 512);
+        const h = Math.min(512, img.height || 512);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        const pCol = new THREE.Color(primaryHex);
+        const aCol = new THREE.Color(accentHex);
+        // Slightly brighten primary for vibrant Concept A look
+        const pr = Math.min(1, pCol.r * 1.12 + 0.04);
+        const pg = Math.min(1, pCol.g * 1.12 + 0.04);
+        const pb = Math.min(1, pCol.b * 1.12 + 0.04);
+        const ar = Math.min(1, aCol.r * 1.08 + 0.04);
+        const ag = Math.min(1, aCol.g * 1.08 + 0.04);
+        const ab = Math.min(1, aCol.b * 1.08 + 0.04);
+
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+          // Keep neutral zippers, silver buckles, white highlights & deep seam shadows crisp
+          if (sat < 0.12) continue;
+
+          // Warm tan/leather/buckle accents shift toward accentHex; main fabric shifts cleanly to Concept A primaryHex
+          const isWarmAccent = (r > g * 1.18 && g > b * 1.25 && lum > 0.22 && lum < 0.78);
+          const tr = isWarmAccent ? ar : pr;
+          const tg = isWarmAccent ? ag : pg;
+          const tb = isWarmAccent ? ab : pb;
+
+          const shade = Math.min(1.24, 0.30 + lum * 1.18);
+          const blend = Math.min(1, (sat - 0.10) * 3.2);
+          const nr = Math.min(255, Math.round(tr * shade * 255));
+          const ng = Math.min(255, Math.round(tg * shade * 255));
+          const nb = Math.min(255, Math.round(tb * shade * 255));
+
+          d[i]     = Math.round(r * (1 - blend) + nr * blend);
+          d[i + 1] = Math.round(g * (1 - blend) + ng * blend);
+          d[i + 2] = Math.round(b * (1 - blend) + nb * blend);
+        }
+        ctx.putImageData(imgData, 0, 0);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.flipY = srcTex.flipY;
+        tex.wrapS = srcTex.wrapS;
+        tex.wrapT = srcTex.wrapT;
+        tex.needsUpdate = true;
+        recoloredBagTexCache[cacheKey] = tex;
+        return tex;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Attaches a cleanly normalized, Concept-A-recolored backpack.glb to hostGroup
+    function attachTintedBackpackGlb(hostGroup, targetHeight, primaryHex, accentHex = 0x92400e, opts = {}) {
+      const { replaceChildren = true, rotY = 0, pos = null, yOffset = 0, openTop = false, onReady = null } = opts;
+      loadGlbAsset('backpack').then(gltf => {
+        if (!gltf || !gltf.scene || !hostGroup) return;
+        const clone = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(clone);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = targetHeight / Math.max(0.001, size.y);
+        clone.scale.setScalar(scale);
+        clone.position.set(
+          -center.x * scale + (pos ? pos.x : 0),
+          -box.min.y * scale + yOffset + (pos ? pos.y : 0),
+          -center.z * scale + (pos ? pos.z : 0)
+        );
+        clone.rotation.y = rotY;
+        const clipLocalY = box.min.y + size.y * 0.66;
+        clone.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            if (obj.material) {
+              const fixMat = mat => {
+                const recolored = mat.map ? recolorBackpackTexture(mat.map, primaryHex, accentHex) : null;
+                if (mat.map && !recolored) mat.map.encoding = THREE.sRGBEncoding;
+                const matOpts = {
+                  map: recolored || mat.map || null,
+                  color: recolored ? 0xffffff : primaryHex,
+                  roughness: 0.72,
+                  metalness: 0.05,
+                  side: THREE.DoubleSide
+                };
+                if (mat.normalMap) {
+                  matOpts.normalMap = mat.normalMap;
+                  matOpts.normalScale = new THREE.Vector2(1.15, 1.15);
+                }
+                const stdMat = new THREE.MeshStandardMaterial(matOpts);
+                if (openTop) {
+                  // Slice open the zipped top dome of backpack.glb so the puppy sits genuinely INSIDE the open bag!
+                  stdMat.onBeforeCompile = shader => {
+                    shader.uniforms.uBagClipY = { value: clipLocalY };
+                    shader.vertexShader = 'varying vec3 vBagLocalPos;\n' + shader.vertexShader;
+                    shader.vertexShader = shader.vertexShader.replace(
+                      '#include <begin_vertex>',
+                      '#include <begin_vertex>\nvBagLocalPos = position;'
+                    );
+                    shader.fragmentShader = 'uniform float uBagClipY;\nvarying vec3 vBagLocalPos;\n' + shader.fragmentShader;
+                    shader.fragmentShader = shader.fragmentShader.replace(
+                      '#include <clipping_planes_fragment>',
+                      '#include <clipping_planes_fragment>\nif (vBagLocalPos.y > uBagClipY) discard;'
+                    );
+                  };
+                }
+                return stdMat;
+              };
+              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+            }
+          }
+        });
+        if (replaceChildren) {
+          while (hostGroup.children.length > 0) hostGroup.remove(hostGroup.children[0]);
+        }
+        hostGroup.add(clone);
+        if (onReady) onReady(clone);
+      });
+    }
+
+    // Styles untextured sculpted house GLBs with Concept A sloped shingle roofs, pastel clapboard walls, trim & stone base!
+    function attachStylizedHouseGlb(hostGroup, modelName, targetHeight, rotY, wallHex, roofHex, isSnow = false) {
+      loadGlbAsset(modelName).then(gltf => {
+        if (!gltf || !gltf.scene || !hostGroup) return;
+        const clone = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(clone);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = targetHeight / Math.max(0.001, size.y);
+        clone.scale.setScalar(scale);
+        // Only slice bottom mound on older house1-3; house_new already has a completely flat bottom at y = 0!
+        const groundCutFrac = (modelName === 'house_new') ? 0.0 : 0.12;
+        clone.position.set(-center.x * scale, -(box.min.y + size.y * groundCutFrac) * scale, -center.z * scale);
+        clone.rotation.y = rotY;
+
+        const minY = box.min.y;
+        const spanY = Math.max(0.001, size.y);
+        const wallCol = new THREE.Color(wallHex).convertSRGBToLinear();
+        const roofCol = new THREE.Color(isSnow ? 0xeef6ff : roofHex).convertSRGBToLinear();
+
+        clone.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            const hasTex = obj.material && !Array.isArray(obj.material) && obj.material.map;
+            if (hasTex) {
+              obj.material.map.encoding = THREE.sRGBEncoding;
+              obj.material = new THREE.MeshStandardMaterial({
+                map: obj.material.map,
+                normalMap: obj.material.normalMap || null,
+                roughness: 0.78,
+                metalness: 0.04,
+                side: THREE.DoubleSide
+              });
+            } else {
+              const houseMat = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                roughness: 0.80,
+                metalness: 0.03,
+                side: THREE.DoubleSide
+              });
+              houseMat.onBeforeCompile = shader => {
+                shader.uniforms.uMinY = { value: minY };
+                shader.uniforms.uSpanY = { value: spanY };
+                shader.uniforms.uCutFrac = { value: groundCutFrac };
+                shader.uniforms.uWallCol = { value: wallCol };
+                shader.uniforms.uRoofCol = { value: roofCol };
+                shader.vertexShader = 'varying vec3 vHPos;\nvarying vec3 vHNorm;\n' + shader.vertexShader;
+                shader.vertexShader = shader.vertexShader.replace(
+                  '#include <begin_vertex>',
+                  '#include <begin_vertex>\nvHPos = position;\nvHNorm = normalize(normal);'
+                );
+                shader.fragmentShader =
+                  'uniform float uMinY;\nuniform float uSpanY;\nuniform float uCutFrac;\nuniform vec3 uWallCol;\nuniform vec3 uRoofCol;\nvarying vec3 vHPos;\nvarying vec3 vHNorm;\n' +
+                  shader.fragmentShader;
+                shader.fragmentShader = shader.fragmentShader.replace(
+                  '#include <clipping_planes_fragment>',
+                  `#include <clipping_planes_fragment>
+                  float hClip = (vHPos.y - uMinY) / uSpanY;
+                  if (hClip < uCutFrac) discard;`
+                );
+                shader.fragmentShader = shader.fragmentShader.replace(
+                  '#include <color_fragment>',
+                  `#include <color_fragment>
+                  float hNorm = clamp((vHPos.y - uMinY) / uSpanY, 0.0, 1.0);
+                  float upness = vHNorm.y;
+                  // Clean, simple, solid roof shading (main roof + porch overhang) with zero patchy noise
+                  float mainRoof = smoothstep(0.50, 0.54, hNorm) * smoothstep(0.18, 0.34, upness);
+                  float porchRoof = smoothstep(0.28, 0.33, hNorm) * (1.0 - smoothstep(0.45, 0.49, hNorm)) * smoothstep(0.48, 0.64, upness);
+                  float roofMask = clamp(mainRoof + porchRoof, 0.0, 1.0);
+                  vec3 col = mix(uWallCol, uRoofCol, roofMask);
+                  diffuseColor.rgb *= col;`
+                );
+              };
+              obj.material = houseMat;
+            }
+          }
+        });
+        while (hostGroup.children.length > 0) hostGroup.remove(hostGroup.children[0]);
+        hostGroup.add(clone);
+      });
+    }
+
+    // Upgrades the bike rider's backpack & peeking puppy to an OPEN-TOP backpack.glb with puppy.glb tucked cleanly INSIDE!
+    function upgradeBikeBackpackAndPuppy(rider, backpackPup, eqBag, isSnow = false, isJungle = false) {
+      if (!rider || !rider.backpack) return;
+      const bagH = 0.66;
+      const bagBaseY = 0.56;
+      const bagZ = -0.27;
+      const openFrac = 0.66;
+      const openRimY = bagBaseY + bagH * openFrac; // Clean open mouth right above the front pouch (~0.995)
+
+      // 1. Replace procedural backpack meshes with open-top tinted backpack.glb (closed top lid removed!) + dark hollow pocket
+      const bagWrap = new THREE.Group();
+      bagWrap.position.set(0, bagBaseY, bagZ);
+      rider.backpack.add(bagWrap);
+
+      const bagModelHost = new THREE.Group();
+      bagWrap.add(bagModelHost);
+      attachTintedBackpackGlb(bagModelHost, bagH, eqBag.color, eqBag.accent, {
+        replaceChildren: true,
+        rotY: Math.PI,
+        openTop: true,
+        onReady: () => {
+          rider.backpack.children.forEach(ch => {
+            if (ch === backpackPup.group || ch === bagWrap) return;
+            ch.visible = false;
+          });
+        }
+      });
+
+      // Dark hollow interior cavity so looking into the open bag shows unmistakable depth around the puppy
+      const cavityY = bagH * openFrac;
+      const darkInsideMat = makeMat(0x0b1220, 0.96, 0.02);
+      const cavity = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.148, 0.16, 20), darkInsideMat);
+      cavity.scale.set(1.22, 1.0, 0.78);
+      cavity.position.set(0, cavityY - 0.068, -0.005);
+      bagWrap.add(cavity);
+
+      // Clean open fabric rim + silver zipper lip around the unzipped opening (no closed lid!)
+      const rimMat = makeMat(eqBag.color, 0.68, 0.05);
+      const rimTorus = new THREE.Mesh(new THREE.TorusGeometry(0.174, 0.020, 10, 24), rimMat);
+      rimTorus.scale.set(1.22, 0.80, 1.0);
+      rimTorus.rotation.x = Math.PI / 2;
+      rimTorus.position.set(0, cavityY + 0.004, -0.005);
+      bagWrap.add(rimTorus);
+
+      const zipRim = new THREE.Mesh(new THREE.TorusGeometry(0.179, 0.007, 8, 24), makeGlossyMat(0xe2e8f0, 0.22, 0.8));
+      zipRim.scale.set(1.22, 0.80, 1.0);
+      zipRim.rotation.x = Math.PI / 2;
+      zipRim.position.set(0, cavityY + 0.014, -0.005);
+      bagWrap.add(zipRim);
+
+      // 2. Seat real sculpted puppy.glb DEEP INSIDE the open backpack (only head, collar & resting rim paws visible!)
+      if (!backpackPup || !backpackPup.group) return;
+      backpackPup.basePos = new THREE.Vector3(0, openRimY + 0.01, bagZ - 0.01);
+      backpackPup.group.position.copy(backpackPup.basePos);
+
+      loadGlbAsset('puppy').then(gltf => {
+        if (!gltf || !gltf.scene || !backpackPup || !backpackPup.group) return;
+        const pModel = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(pModel);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = 0.74 / Math.max(0.001, size.y);
+        pModel.scale.setScalar(scale);
+        // Seat bigger puppy head cleanly inside the open bag so his chest & red collar sit right at the zipper rim (matching v8 proportions!)
+        pModel.position.set(-center.x * scale, -box.min.y * scale - 0.37, -center.z * scale - 0.065);
+
+        const inBagUniform = { value: 1.0 };
+        const floatTimeUniform = { value: 0.0 };
+        const floatActiveUniform = { value: 0.0 };
+        backpackPup.glbInBagUniform = inBagUniform;
+        backpackPup.glbTimeUniform = floatTimeUniform;
+        backpackPup.glbFloatUniform = floatActiveUniform;
+        pModel.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            if (obj.material) {
+              const fixMat = mat => {
+                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
+                const opts = {
+                  map: mat.map || null,
+                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+                  roughness: 0.78,
+                  metalness: 0.04,
+                  side: THREE.DoubleSide
+                };
+                if (mat.normalMap) {
+                  opts.normalMap = mat.normalMap;
+                  opts.normalScale = new THREE.Vector2(1.15, 1.15);
+                }
+                const stdMat = new THREE.MeshStandardMaterial(opts);
+                // Cleanly clip the puppy's lower torso/legs inside the bag so nothing ever pokes through the sides!
+                // During the Grand Canyon zero-G float (uInBag = 0, uFloat = 1), his full body pops out and waves all 4 legs + wags his tail!
+                stdMat.onBeforeCompile = shader => {
+                  shader.uniforms.uInBag = inBagUniform;
+                  shader.uniforms.uTime = floatTimeUniform;
+                  shader.uniforms.uFloat = floatActiveUniform;
+                  shader.vertexShader = 'uniform float uTime;\nuniform float uFloat;\nvarying vec3 vPupLocalPos;\n' + shader.vertexShader;
+                  shader.vertexShader = shader.vertexShader.replace(
+                    '#include <begin_vertex>',
+                    `#include <begin_vertex>
+                    vPupLocalPos = position;
+                    if (uFloat > 0.01) {
+                      float pawMask = smoothstep(0.36, 0.02, position.y);
+                      float diagPhase = (position.x * position.z >= 0.0) ? 0.0 : 3.14159;
+                      transformed.x += sin(uTime * 24.0 + diagPhase) * 0.16 * pawMask * uFloat;
+                      transformed.y += cos(uTime * 24.0 + diagPhase) * 0.09 * pawMask * uFloat;
+                      transformed.z += sin(uTime * 18.0 + diagPhase) * 0.06 * pawMask * uFloat;
+                      float tailX = smoothstep(-0.18, -0.34, position.x);
+                      float tailY = smoothstep(0.28, 0.42, position.y);
+                      float tailZ = smoothstep(0.14, 0.05, abs(position.z));
+                      transformed.z += sin(uTime * 28.0) * 0.16 * (tailX * tailY * tailZ) * uFloat;
+                    }`
+                  );
+                  shader.fragmentShader = 'uniform float uInBag;\nvarying vec3 vPupLocalPos;\n' + shader.fragmentShader;
+                  shader.fragmentShader = shader.fragmentShader.replace(
+                    '#include <clipping_planes_fragment>',
+                    '#include <clipping_planes_fragment>\nif (uInBag > 0.5 && (vPupLocalPos.y < 0.44 || vPupLocalPos.x < -0.14)) discard;'
+                  );
+                };
+                return stdMat;
+              };
+              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+            }
+          }
+        });
+
+        // Hide procedural puppy parts, and add two cute cream paws gripping the front open edge of the backpack!
+        backpackPup.head.visible = false;
+        backpackPup.staticPaws.visible = false;
+        backpackPup.fullBody.visible = false;
+
+        const pupHolder = new THREE.Group();
+        pupHolder.add(pModel);
+
+        const rimPaws = new THREE.Group();
+        const creamPawMat = makeStylizedMat(0xf5e6d3, 0.82, 0.02);
+        [-0.115, 0.115].forEach(px => {
+          const paw = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), creamPawMat);
+          paw.scale.set(0.95, 0.68, 1.25);
+          paw.position.set(px, 0.014, 0.135);
+          rimPaws.add(paw);
+        });
+        pupHolder.add(rimPaws);
+        backpackPup.glbRimPaws = rimPaws;
+
+        // Cute pink wagging tongue sticking out under puppy.glb's snout (just like v8!)
+        const tonguePivot = new THREE.Group();
+        tonguePivot.position.set(0, 0.115, 0.215);
+        const tongueMat = makeStylizedMat(0xf472b6, 0.38, 0.05);
+        const tongueMesh = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.095, 0.024), tongueMat);
+        tongueMesh.position.set(0, -0.042, 0.012);
+        const tongueTip = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), tongueMat);
+        tongueTip.scale.set(1.0, 0.85, 0.45);
+        tongueTip.position.set(0, -0.088, 0.012);
+        tonguePivot.add(tongueMesh, tongueTip);
+        tonguePivot.rotation.x = 0.26;
+        pupHolder.add(tonguePivot);
+        backpackPup.glbTongue = tonguePivot;
+
+        if (isSnow) {
+          const whiteWool = makeStylizedMat(0xffffff, 0.92, 0.02);
+          const redWool = makeStylizedMat(0xdc2626, 0.88, 0.02);
+          const hatGrp = new THREE.Group();
+          const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.04, 8, 16), whiteWool);
+          cuff.rotation.x = Math.PI / 2;
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.145, 0.28, 10), redWool);
+          cone.position.set(0, 0.14, -0.025);
+          cone.rotation.x = -0.22;
+          const pom = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), whiteWool);
+          pom.position.set(0, 0.28, -0.06);
+          hatGrp.add(cuff, cone, pom);
+          hatGrp.position.set(0, 0.31, 0.08);
+          pupHolder.add(hatGrp);
+        } else if (isJungle) {
+          const tanHat = makeStylizedMat(0xd6b07c, 0.85, 0.02);
+          const oliveBand = makeStylizedMat(0x4d7c0f, 0.8, 0.02);
+          const safariGrp = new THREE.Group();
+          const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.026, 14), tanHat);
+          const crown = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), tanHat);
+          const band = new THREE.Mesh(new THREE.CylinderGeometry(0.138, 0.142, 0.036, 12), oliveBand);
+          band.position.y = 0.02;
+          safariGrp.add(brim, crown, band);
+          safariGrp.position.set(0, 0.32, 0.08);
+          safariGrp.rotation.x = -0.08;
+          pupHolder.add(safariGrp);
+        }
+        backpackPup.group.add(pupHolder);
+        backpackPup.glbHolder = pupHolder;
+      });
+    }
+
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x166534, 0.56);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xfff7d6, 1.24);
+    const dirLight = new THREE.DirectionalLight(0xfff7d6, 0.96);
     dirLight.position.set(16, 30, 18);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.set(2048, 2048);
@@ -890,16 +1593,17 @@
     rimLight.position.set(-22, 18, -24);
     scene.add(rimLight);
 
-    // Sky dome + sun + clouds
+    // Upgraded high-resolution atmospheric Sky Dome + warm sun scattering + soft clouds
     const skyGroup = new THREE.Group();
-    const skyGeo = new THREE.SphereGeometry(280, 24, 16);
+    const skyGeo = new THREE.SphereGeometry(320, 48, 32);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
         topColor: { value: new THREE.Color(0x0284c7) },
         midColor: { value: new THREE.Color(0x38bdf8) },
-        bottomColor: { value: new THREE.Color(0xbae6fd) }
+        bottomColor: { value: new THREE.Color(0xbae6fd) },
+        sunDir: { value: new THREE.Vector3(55, 88, -145).normalize() }
       },
       vertexShader: `
         varying vec3 vWorldPos;
@@ -913,11 +1617,16 @@
         uniform vec3 topColor;
         uniform vec3 midColor;
         uniform vec3 bottomColor;
+        uniform vec3 sunDir;
         varying vec3 vWorldPos;
         void main() {
-          float h = normalize(vWorldPos).y;
-          vec3 col = mix(bottomColor, midColor, smoothstep(-0.08, 0.22, h));
-          col = mix(col, topColor, smoothstep(0.22, 0.85, h));
+          vec3 dir = normalize(vWorldPos);
+          float h = dir.y;
+          vec3 col = mix(bottomColor, midColor, smoothstep(-0.05, 0.24, h));
+          col = mix(col, topColor, smoothstep(0.20, 0.82, h));
+          float sunAmt = max(0.0, dot(dir, sunDir));
+          col += vec3(1.0, 0.94, 0.72) * pow(sunAmt, 14.0) * 0.28;
+          col += vec3(1.0, 0.98, 0.9) * pow(sunAmt, 96.0) * 0.35;
           gl_FragColor = vec4(col, 1.0);
         }
       `
@@ -1012,6 +1721,11 @@
     }
 
     function applyWeatherTheme(mode) {
+      // Keep a clean helper to restore solid sky background when leaving 2.5D pre-rendered house mode
+      if (!(scene.background instanceof THREE.Color)) {
+        scene.background = new THREE.Color(0x38bdf8);
+      }
+      skyGroup.visible = true;
       if (mode === 'snow') {
         scene.background.setHex(0x94a3b8);
         scene.fog.color.setHex(0xcbd5e1);
@@ -1024,6 +1738,18 @@
         hemiLight.color.setHex(0xe2e8f0);
         hemiLight.groundColor.setHex(0x64748b);
         dirLight.intensity = 0.95;
+      } else if (mode === 'jungle') {
+        scene.background.setHex(0x14532d);
+        scene.fog.color.setHex(0x166534);
+        scene.fog.density = 0.0034;
+        skyMat.uniforms.topColor.value.setHex(0x0369a1);
+        skyMat.uniforms.midColor.value.setHex(0x0f766e);
+        skyMat.uniforms.bottomColor.value.setHex(0x15803d);
+        sunMesh.visible = true;
+        cloudMat.color.setHex(0xd1fae5);
+        hemiLight.color.setHex(0x86efac);
+        hemiLight.groundColor.setHex(0x052e16);
+        dirLight.intensity = 1.12;
       } else if (mode === 'canyon') {
         scene.background.setHex(0x60a5fa);
         scene.fog.color.setHex(0xcbd5e1);
@@ -1226,6 +1952,78 @@
           ctx.fillStyle = i % 2 === 0 ? 'rgba(50, 22, 12, 0.14)' : 'rgba(255, 238, 214, 0.14)';
           ctx.fillRect(rx, ry, 4, 3);
         }
+      } else if (kind === 'jungle_bridge') {
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 32) {
+          ctx.fillStyle = (y / 32) % 2 === 0 ? '#92400e' : '#854d0e';
+          ctx.fillRect(8, y + 3, 496, 26);
+          ctx.fillStyle = '#451a03';
+          ctx.fillRect(0, y, 512, 3);
+        }
+        // Rope side edges
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(0, 0, 14, 512);
+        ctx.fillRect(498, 0, 14, 512);
+      } else if (kind === 'woven_rug') {
+        // Concept A warm cream & sky-blue patterned woven living room rug with diamond center & woven border!
+        ctx.fillStyle = '#e7dec8';
+        ctx.fillRect(0, 0, 512, 512);
+        // Outer woven border
+        ctx.strokeStyle = '#6096ba';
+        ctx.lineWidth = 26;
+        ctx.strokeRect(36, 36, 440, 440);
+        ctx.strokeStyle = '#d4a373';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(64, 64, 384, 384);
+        // Subtle diamond trellis pattern inside
+        ctx.strokeStyle = 'rgba(96, 150, 186, 0.35)';
+        ctx.lineWidth = 4;
+        for (let i = -512; i < 1024; i += 48) {
+          ctx.beginPath(); ctx.moveTo(i, 76); ctx.lineTo(i + 360, 436); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(i, 436); ctx.lineTo(i + 360, 76); ctx.stroke();
+        }
+        // Soft woven fabric grain
+        for (let i = 0; i < 1400; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.14)' : 'rgba(90,70,50,0.06)';
+          ctx.fillRect((i * 73) % 512, (i * 139) % 512, 6, 2);
+        }
+      } else if (kind === 'jungle_floor') {
+        ctx.fillStyle = '#064e3b';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 4200; i++) {
+          const x = (i * 83) % 512;
+          const y = (i * 149) % 512;
+          ctx.fillStyle = i % 5 === 0 ? '#052e16' : (i % 5 === 1 ? '#14532d' : (i % 5 === 2 ? '#166534' : (i % 5 === 3 ? '#15803d' : '#22c55e')));
+          ctx.fillRect(x, y, 3, 11 + (i % 6));
+        }
+      } else if (kind === 'racing_tape') {
+        // Classic bright red & white diagonal MTB downhill course tape!
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#ef4444';
+        for (let sx = -512; sx < 1024; sx += 128) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx + 64, 0);
+          ctx.lineTo(sx - 64, 512);
+          ctx.lineTo(sx - 128, 512);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (kind === 'jungle_lagoon') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0.0, '#0f766e');
+        grad.addColorStop(0.5, '#14b8a6');
+        grad.addColorStop(1.0, '#0f766e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 80; i++) {
+          const x = (i * 67) % 512;
+          const y = 40 + ((i * 53) % 432);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(94, 234, 212, 0.35)' : 'rgba(204, 251, 241, 0.25)';
+          ctx.fillRect(x, y, 42 + (i % 4) * 18, 4);
+        }
       } else if (kind === 'flowing_river') {
         // Rich blue Colorado-style canyon river with horizontal left-to-right current streaks & rapids!
         const grad = ctx.createLinearGradient(0, 0, 0, 512);
@@ -1261,17 +2059,43 @@
           ctx.fillRect(x, y, 5, 7);
         }
       } else if (kind === 'dirt_trail') {
-        ctx.fillStyle = '#92400e';
+        // Rich painted dirt rally trail with soft earth tone gradients, packed wheel ruts & organic round pebbles (no grid dots!)
+        const bgGrad = ctx.createLinearGradient(0, 0, 512, 0);
+        bgGrad.addColorStop(0, '#7c5333');
+        bgGrad.addColorStop(0.08, '#a67449');
+        bgGrad.addColorStop(0.5, '#b88352');
+        bgGrad.addColorStop(0.92, '#a67449');
+        bgGrad.addColorStop(1, '#7c5333');
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 512, 512);
-        ctx.fillStyle = '#b45309';
-        ctx.fillRect(28, 0, 456, 512);
-        ctx.fillStyle = 'rgba(120, 53, 15, 0.35)';
-        [72, 196, 316, 440].forEach(tx => ctx.fillRect(tx - 16, 0, 32, 512));
-        for (let i = 0; i < 2600; i++) {
-          const x = (i * 97) % 512;
-          const y = (i * 181) % 512;
-          ctx.fillStyle = i % 3 === 0 ? '#78350f' : (i % 3 === 1 ? '#d97706' : '#a8a29e');
-          ctx.fillRect(x, y, 4, 4);
+        // Soft longitudinal wheel ruts & packed earth streaks
+        [84, 196, 316, 428].forEach(tx => {
+          const rutG = ctx.createLinearGradient(tx - 28, 0, tx + 28, 0);
+          rutG.addColorStop(0, 'rgba(92, 56, 28, 0)');
+          rutG.addColorStop(0.5, 'rgba(92, 56, 28, 0.24)');
+          rutG.addColorStop(1, 'rgba(92, 56, 28, 0)');
+          ctx.fillStyle = rutG;
+          ctx.fillRect(tx - 28, 0, 56, 512);
+        });
+        // Soft organic dusty patches
+        let rng = 4213;
+        const nextR = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
+        for (let i = 0; i < 420; i++) {
+          const x = nextR() * 512, y = nextR() * 512;
+          const rx = 10 + nextR() * 26, ry = 18 + nextR() * 44;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(218, 178, 126, 0.14)' : 'rgba(105, 65, 34, 0.12)';
+          ctx.beginPath();
+          ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle scattered round gravel pebbles
+        for (let i = 0; i < 900; i++) {
+          const x = nextR() * 512, y = nextR() * 512;
+          const r = 1.1 + nextR() * 2.4;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(90, 58, 32, 0.45)' : (i % 3 === 1 ? 'rgba(214, 192, 162, 0.38)' : 'rgba(148, 138, 126, 0.35)');
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
         }
       } else if (kind === 'snow') {
         ctx.fillStyle = '#e2e8f0';
@@ -1515,11 +2339,21 @@
       isMountain: false,
       isMountainRace: false,
       isCanyon: false,
+      isJungle: false,
+      conceptA: false,
       cliffLaunched: false,
       riverLaunched: false,
       riverJumpLane: 2,
       pupFloatT: 0,
       canyonBirds: [],
+      jungleBoulders: [],
+      jungleMonkeys: [],
+      junglePanthers: [],
+      jungleSnakes: [],
+      jungleElephants: [],
+      jungleTigers: [],
+      jungleGorilla: null,
+      jungleCrocs: [],
       riverRipples: [],
       riverCurve: null,
       fishermanBobber: null,
@@ -1532,7 +2366,7 @@
       paused: false,
       fireworksActive: false,
       fireworkSpawnTimer: 0,
-      tasks: { uniform: false, teeth: false, bag: false, breakfast: false },
+      tasks: { teeth: false, bag: false, breakfast: false },
       houseColliders: [],
       taskMeshes: {},
       exitRing: null,
@@ -1589,6 +2423,16 @@
     };
 
     function getRoadHeight(z) {
+      if (state.isJungle) {
+        const d = Math.max(0, Math.min(state.routeLength, -z));
+        // Smooth lush jungle hillside descent (0m -> 740m): 58m down to 0m, then flat jungle river valley!
+        if (d < 740) {
+          const u = d / 740;
+          const smooth = 1 - (3 * u * u - 2 * u * u * u);
+          return smooth * 58.0 + Math.sin(u * Math.PI) * Math.sin(d * 0.032) * 1.2;
+        }
+        return 0.0;
+      }
       if (state.isCanyon) {
         const L = state.routeLength;
         const d = Math.max(0, Math.min(L, -z));
@@ -1634,6 +2478,18 @@
       const h1 = getRoadHeight(z + eps);
       const h2 = getRoadHeight(z - eps);
       return Math.atan2(h2 - h1, eps * 2);
+    }
+
+    function getJungleBridgeInfo(x, z) {
+      if (!state.isJungle || Math.abs(x) > 3.35 || z > -822.5 || z < -853.5) {
+        return { onBridge: false, height: 0, slope: 0 };
+      }
+      if (z >= -838) {
+        const u = Math.max(0, Math.min(1, (-822.5 - z) / 15.5));
+        return { onBridge: true, height: u * 2.2, slope: 0.24 };
+      }
+      const u = Math.max(0, Math.min(1, (z - (-853.5)) / 15.5));
+      return { onBridge: true, height: u * 2.2, slope: -0.24 };
     }
 
     function getCarPathInfo(laneIdx) {
@@ -1797,7 +2653,7 @@
       new THREE.Vector2(0.145, 0.285),
       new THREE.Vector2(0.01, 0.29)
     ];
-    const HIGH_POLY_TORSO_GEO = new THREE.LatheGeometry(TORSO_LATHE_PTS, 10);
+    const HIGH_POLY_TORSO_GEO = new THREE.LatheGeometry(TORSO_LATHE_PTS, 20);
 
     // Smooth realistic egg-shaped head geometry (fuller cranium at top, gentle tapered chin at bottom)
     function createEggHeadGeo() {
@@ -1898,43 +2754,52 @@
       return grp;
     }
 
-    function createStudentCharacter(withHelmet = false, isUniform = false, hairCfg = null, bagColor = 0xe11d48, bagAccent = 0xfef08a, helmetCfg = null) {
+    function createStudentCharacter(withHelmet = false, isUniform = false, hairCfg = null, bagColor = 0xe11d48, bagAccent = 0xfef08a, helmetCfg = null, skinColor = 0xfcd5b5) {
       const group = new THREE.Group();
-      const skinMat = makeMat(0xfcd5b5, 0.65, 0.02);
-      const shirtMat = makeStylizedMat(isUniform ? 0x3b82f6 : 0x38bdf8, 0.72, 0.04);
-      const hoodAccentMat = makeStylizedMat(0x2563eb, 0.74, 0.04);
-      const pantsMat = makeStylizedMat(isUniform ? 0x1e3a5f : 0x475569, 0.8, 0.02);
-      const cuffMat = makeStylizedMat(0x334155, 0.78, 0.02);
-      const shoeMat = makeStylizedMat(0x1e293b, 0.55, 0.08);
-      const soleMat = makeStylizedMat(0xf8fafc, 0.65, 0.02);
+      const skinMat = makeMat(skinColor || 0xfcd5b5, 0.62, 0.02);
+      // Matches the front artwork boy: warm light-grey hoodie, denim blue jeans, brown/white sneakers!
+      const shirtMat = makeMat(isUniform ? 0xd6d3d1 : 0x38bdf8, 0.68, 0.04);
+      const hoodAccentMat = makeMat(isUniform ? 0xa8a29e : 0x2563eb, 0.7, 0.04);
+      const pantsMat = makeMat(isUniform ? 0x3b6ea5 : 0x475569, 0.78, 0.02);
+      const cuffMat = makeMat(isUniform ? 0x2b5380 : 0x334155, 0.76, 0.02);
+      const shoeMat = makeMat(0x92400e, 0.5, 0.08);
+      const soleMat = makeMat(0xf8fafc, 0.62, 0.02);
 
-      // Option 1: Stylized Zip-Up Hoodie Torso with yellow center zip stripe, hood, white drawstrings & pocket!
+      // Smooth sculpted athletic kid Hoodie Torso (sleek proportions so arms hang cleanly outside with zero clipping or shoulder gaps!)
       const torso = new THREE.Mesh(HIGH_POLY_TORSO_GEO, shirtMat);
       torso.position.y = 0.86;
-      torso.scale.set(1.04, 1.0, 0.9);
+      torso.scale.set(0.95, 1.0, 0.86);
       torso.castShadow = true;
       group.add(torso);
 
+      // Folded fabric hoodie hood resting naturally behind the collar
+      const rearHood = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), hoodAccentMat);
+      rearHood.scale.set(1.12, 0.54, 0.88);
+      rearHood.position.set(0, 1.135, -0.14);
+      group.add(rearHood);
+
       // Hoodie ribbed bottom hem
-      const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.232, 0.232, 0.075, 10), hoodAccentMat);
-      hem.scale.set(1.04, 1, 0.91);
+      const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.236, 0.236, 0.075, 18), hoodAccentMat);
+      hem.scale.set(0.95, 1, 0.86);
       hem.position.y = 0.60;
       group.add(hem);
 
-      // Signature Option 1 vertical yellow hoodie zipper stripe + kangaroo pocket + 2 white drawstrings!
-      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.52, 0.03), makeStylizedMat(0xfacc15, 0.48));
-      tie.position.set(0, 0.87, 0.205);
-      const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.045), hoodAccentMat);
-      pocket.position.set(0, 0.73, 0.195);
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.055, 7, 10), hoodAccentMat);
+      // Subtle center hoodie zipper + kangaroo pocket + collar + white drawstrings with metal aglets!
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.52, 0.026), makeGlossyMat(0x78716c, 0.35, 0.35));
+      tie.position.set(0, 0.87, 0.21);
+      const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.048), hoodAccentMat);
+      pocket.position.set(0, 0.73, 0.20);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.152, 0.052, 10, 18), hoodAccentMat);
       collar.rotation.x = Math.PI / 2 + 0.18;
-      collar.position.set(0, 1.14, -0.03);
+      collar.position.set(0, 1.14, -0.02);
       group.add(tie, pocket, collar);
 
       [-0.055, 0.055].forEach(dx => {
-        const stringMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.18, 6), soleMat);
-        stringMesh.position.set(dx, 1.03, 0.218);
-        group.add(stringMesh);
+        const stringMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.18, 8), soleMat);
+        stringMesh.position.set(dx, 1.03, 0.222);
+        const aglet = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.026, 8), makeGlossyMat(0xe2e8f0, 0.2, 0.7));
+        aglet.position.set(dx, 0.935, 0.222);
+        group.add(stringMesh, aglet);
       });
 
       const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.088, 0.13, 12), skinMat);
@@ -1956,7 +2821,7 @@
       });
 
       const eyeW = makeMat(0xffffff, 0.16);
-      const irisM = makeGlossyMat(0x0284c7, 0.16, 0.12);
+      const irisM = makeGlossyMat(0x5a351a, 0.16, 0.12);
       const pupilM = makeMat(0x0f172a, 0.1);
       const browM = makeStylizedMat(hairCfg ? hairCfg.color : 0x5a351a, 0.6);
       const cheekM = makeMat(0xfb7185, 0.78);
@@ -2008,38 +2873,68 @@
 
       if (withHelmet) {
         const helm = helmetCfg || getEquippedHelmet();
-        const helmet = new THREE.Mesh(
-          new THREE.SphereGeometry(0.272, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.54),
-          makeStylizedMat(helm.color, 0.24, 0.18)
-        );
-        helmet.position.set(0, 0.058, -0.01);
-        helmet.rotation.x = -0.1;
-        const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.285, 0.034, 14, 1, false, -0.55, 1.1), makeStylizedMat(0x1e293b, 0.45));
-        visor.position.set(0, 0.108, 0.03);
-        visor.rotation.x = 0.16;
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.16, 0.45), makeStylizedMat(helm.stripe, 0.35));
-        stripe.position.set(0, 0.248, -0.01);
-        headGrp.add(helmet, visor, stripe);
+        // Smooth Glossy Multi-Vented Bike Helmet with lower rim band, visor, racing stripe & chin straps!
+        const helmGrp = new THREE.Group();
+        helmGrp.position.set(0, 0.058, -0.01);
+        helmGrp.rotation.x = -0.1;
+
+        const helmMat = makeGlossyMat(helm.color, 0.22, 0.25);
+        const trimMat = makeMat(0x1e293b, 0.5, 0.15);
+        const ventMat = makeMat(0x0f172a, 0.75);
+
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.278, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), helmMat);
+        dome.scale.set(0.98, 0.95, 1.08);
+        const rimBand = new THREE.Mesh(new THREE.TorusGeometry(0.268, 0.024, 10, 22), trimMat);
+        rimBand.rotation.x = Math.PI / 2;
+        rimBand.scale.set(0.98, 1.08, 1.0);
+        rimBand.position.y = 0.01;
+        const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.288, 0.034, 18, 1, false, -0.55, 1.1), trimMat);
+        visor.position.set(0, 0.052, 0.045);
+        visor.rotation.x = 0.18;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.15, 0.46), makeGlossyMat(helm.stripe, 0.22, 0.3));
+        stripe.position.set(0, 0.192, -0.005);
+
+        // Recessed aerodynamic ventilation slots along both sides of the stripe
+        [-0.125, 0.125].forEach(vx => {
+          const ventF = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.026, 0.14), ventMat);
+          ventF.position.set(vx, 0.205, 0.12);
+          ventF.rotation.x = 0.42;
+          const ventB = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.026, 0.13), ventMat);
+          ventB.position.set(vx, 0.20, -0.13);
+          ventB.rotation.x = -0.38;
+          helmGrp.add(ventF, ventB);
+        });
+        // Neat side chin straps hugging down the cheeks
+        [-0.195, 0.195].forEach(sx => {
+          const strap = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.21, 0.028), trimMat);
+          strap.position.set(sx, -0.095, 0.045);
+          strap.rotation.z = sx > 0 ? -0.22 : 0.22;
+          helmGrp.add(strap);
+        });
+        helmGrp.add(dome, rimBand, visor, stripe);
+        headGrp.add(helmGrp);
       }
       group.add(headGrp);
 
-      // Option 1: Stylized faceted hoodie sleeves + articulated forearms & hands
+      // Seamless hoodie sleeves in a natural relaxed A-pose: tucked cleanly at the shoulder edge, hanging clearly outside the torso!
       function makeArm(side) {
         const piv = new THREE.Group();
-        piv.position.set(side * 0.26, 1.07, 0);
-        const shoulder = new THREE.Mesh(new THREE.IcosahedronGeometry(0.084, 1), shirtMat);
+        piv.position.set(side * 0.242, 1.045, 0);
+        piv.rotation.z = side * 0.14;
+        const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.072, 16, 12), shirtMat);
+        shoulder.scale.set(0.96, 1.1, 0.96);
         shoulder.castShadow = true;
-        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.062, 0.28, 8), shirtMat);
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.060, 0.28, 16), shirtMat);
         upper.position.y = -0.14;
         upper.castShadow = true;
 
         const forearmPiv = new THREE.Group();
         forearmPiv.position.set(0, -0.27, 0);
-        const elbow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 1), shirtMat);
-        const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.052, 0.22, 8), shirtMat);
+        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.059, 14, 10), shirtMat);
+        const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.059, 0.050, 0.22, 16), shirtMat);
         lower.position.y = -0.11;
         lower.castShadow = true;
-        const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.056, 0.05, 8), hoodAccentMat);
+        const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.054, 0.052, 14), hoodAccentMat);
         wristCuff.position.y = -0.225;
 
         const handGrp = new THREE.Group();
@@ -2060,41 +2955,64 @@
       const armR = makeArm(1);
       group.add(armL, armR);
 
-      // Option 1: Cuffed dark-navy jeans & crisp modern low-poly sneakers!
+      // Smooth cuffed jeans & sculpted rounded-toe sneakers!
       function makeLeg(side) {
         const piv = new THREE.Group();
         piv.position.set(side * 0.112, 0.58, 0);
-        const hip = new THREE.Mesh(new THREE.IcosahedronGeometry(0.082, 1), pantsMat);
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.07, 0.42, 8), pantsMat);
+        const hip = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 12), pantsMat);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.07, 0.42, 14), pantsMat);
         leg.position.y = -0.21;
         leg.castShadow = true;
-        const jeanCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.065, 8), cuffMat);
+        const jeanCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.078, 0.065, 14), cuffMat);
         jeanCuff.position.y = -0.425;
 
-        // Crisp stylized sneaker with white sole & white lace accents
-        const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.09, 0.255), shoeMat);
-        shoeUpper.position.set(0, -0.485, 0.045);
-        const laceBar = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.025, 0.09), soleMat);
-        laceBar.position.set(0, -0.438, 0.075);
-        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.158, 0.036, 0.27), soleMat);
+        // Sculpted sneaker with rounded toe-cap, white rubber sole & lace tongue
+        const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.142, 0.088, 0.21), shoeMat);
+        shoeUpper.position.set(0, -0.485, 0.025);
+        const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 10), soleMat);
+        toeCap.scale.set(1.0, 0.62, 1.05);
+        toeCap.position.set(0, -0.495, 0.125);
+        const laceBar = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.024, 0.095), soleMat);
+        laceBar.position.set(0, -0.438, 0.065);
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.156, 0.036, 0.265), soleMat);
         sole.position.set(0, -0.535, 0.045);
-        piv.add(hip, leg, jeanCuff, shoeUpper, laceBar, sole);
+        piv.add(hip, leg, jeanCuff, shoeUpper, toeCap, laceBar, sole);
         return piv;
       }
       const legL = makeLeg(-1);
       const legR = makeLeg(1);
       group.add(legL, legR);
 
-      // Option 1: Faceted backpack with bold straps wrapping cleanly over the hoodie shoulders
+      // Detailed rounded school backpack with leather base, zipper pocket, water bottle, notebooks & shoulder straps!
       const backpack = new THREE.Group();
-      const bagMat = makeStylizedMat(bagColor, 0.65, 0.05);
-      const bagAccMat = makeStylizedMat(bagAccent, 0.62, 0.05);
-      const bagMain = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.40, 0.19), bagMat);
+      const bagMat = makeMat(bagColor, 0.62, 0.05);
+      const bagAccMat = makeMat(bagAccent, 0.58, 0.06);
+      const bagMain = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.40, 0.20), bagMat);
       bagMain.position.set(0, 0.89, -0.245);
       bagMain.castShadow = true;
-      const bagTop = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.19, 8), bagMat);
+      const bagTop = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.175, 0.20, 14), bagMat);
       bagTop.rotation.x = Math.PI / 2;
       bagTop.position.set(0, 1.07, -0.245);
+      const bagBase = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.095, 0.21), makeMat(0x78350f, 0.75, 0.04));
+      bagBase.position.set(0, 0.725, -0.245);
+      const carryLoop = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.013, 8, 12, Math.PI), bagAccMat);
+      carryLoop.position.set(0, 1.23, -0.245);
+      const frontPouch = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.18, 0.075), bagAccMat);
+      frontPouch.position.set(0, 0.82, -0.36);
+      const zipTrack = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.018, 0.018), makeGlossyMat(0xe2e8f0, 0.2, 0.75));
+      zipTrack.position.set(0, 0.895, -0.40);
+      const sideBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.17, 10), makeGlossyMat(0x38bdf8, 0.18, 0.3));
+      sideBottle.position.set(0.20, 0.89, -0.245);
+      const bottleCap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.036, 10), makeGlossyMat(0xfacc15, 0.25, 0.3));
+      bottleCap.position.set(0.20, 0.99, -0.245);
+      // Red & green school notebooks poking out the top of the backpack (matching the front artwork!)
+      const redBook = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.048), makeMat(0xe11d48, 0.6));
+      redBook.position.set(-0.075, 1.19, -0.22);
+      redBook.rotation.z = 0.18;
+      const greenBook = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.16, 0.045), makeMat(0x22c55e, 0.6));
+      greenBook.position.set(0.065, 1.18, -0.24);
+      greenBook.rotation.z = -0.14;
+      backpack.add(bagBase, carryLoop, frontPouch, zipTrack, sideBottle, bottleCap, redBook, greenBook);
       const bagPocket = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.17, 0.07), bagAccMat);
       bagPocket.position.set(0, 0.80, -0.355);
       [-0.15, 0.15].forEach(sx => {
@@ -2112,7 +3030,9 @@
         collar,
         tie,
         shirtMat,
+        hoodAccentMat,
         pantsMat,
+        cuffMat,
         backpack,
         armL,
         armR,
@@ -2129,8 +3049,8 @@
       const riderZ = 0.18;
       rider.group.position.set(0, riderY, riderZ);
       rider.group.rotation.y = Math.PI;
-      rider.torso.rotation.x = 0.26;
-      rider.headGrp.position.z = 0.05;
+      rider.torso.rotation.x = 0.10;
+      rider.headGrp.position.z = 0.03;
 
       // Exact handlebar grip targets in bike rig space
       const gripY = isMTB ? 1.04 : 0.96;
@@ -2146,8 +3066,9 @@
         { arm: rider.armL, side: -1 },
         { arm: rider.armR, side: 1 }
       ].forEach(({ arm, side }) => {
-        // Shift shoulder slightly forward with torso lean
-        arm.position.set(side * 0.245, 1.06, 0.07);
+        // Keep shoulder aligned smoothly with the torso edge when biking (reset relaxed A-pose z-tilt for handlebar IK)
+        arm.position.set(side * 0.232, 1.045, 0.025);
+        arm.rotation.z = 0;
         const dx = side * gripHalfW - arm.position.x;
         const dy = reachTargetY - arm.position.y;
         const dz = reachTargetZ - arm.position.z;
@@ -2215,10 +3136,10 @@
 
     function createCutePuppy3D() {
       const grp = new THREE.Group();
-      // Option 1: Modern Low-Poly Stylized Golden Puppy (crisp facets + red collar + gold tag!)
-      const furMain = makeStylizedMat(0xdcb072, 0.78, 0.02);
-      const furLight = makeStylizedMat(0xfef3c7, 0.8, 0.02);
-      const earMat = makeStylizedMat(0xb67b3c, 0.8, 0.02);
+      // Tan-and-white beagle/terrier puppy matching the front artwork (warm tan fur, cream-white belly/snout, dark-brown floppy ears, red collar!)
+      const furMain = makeStylizedMat(0xc88a4b, 0.78, 0.02);
+      const furLight = makeStylizedMat(0xfffbeb, 0.8, 0.02);
+      const earMat = makeStylizedMat(0x9a5b25, 0.8, 0.02);
       const noseMat = makeMat(0x0f172a, 0.25, 0.15);
 
       const body = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), furMain);
@@ -2283,12 +3204,12 @@
       return { group: grp, head, tailPivot, legs };
     }
 
-    // Cute golden puppy peeking out of the player's backpack (with full animated body & paws when floating out, plus Christmas wooly hat on snow levels!)
-    function createBackpackPuppy3D(isSnow = false) {
+    // Cute golden puppy peeking out of the player's backpack (with full animated body & paws when floating out, Christmas hat on snow, Safari hat on jungle!)
+    function createBackpackPuppy3D(isSnow = false, isJungle = false) {
       const grp = new THREE.Group();
-      const furMain = makeStylizedMat(0xdcb072, 0.78, 0.02);
-      const furLight = makeStylizedMat(0xfef3c7, 0.8, 0.02);
-      const earMat = makeStylizedMat(0xb67b3c, 0.8, 0.02);
+      const furMain = makeStylizedMat(0xc88a4b, 0.78, 0.02);
+      const furLight = makeStylizedMat(0xfffbeb, 0.8, 0.02);
+      const earMat = makeStylizedMat(0x9a5b25, 0.8, 0.02);
       const noseMat = makeMat(0x0f172a, 0.25, 0.15);
 
       const head = new THREE.Group();
@@ -2319,6 +3240,20 @@
         pom.position.set(0, 0.385, -0.06);
         hatGrp.add(cuff, cone, pom);
         head.add(hatGrp);
+      } else if (isJungle) {
+        // Tiny safari explorer hat on the Jungle level!
+        const safariGrp = new THREE.Group();
+        const tanHat = makeStylizedMat(0xd6b07c, 0.85, 0.02);
+        const oliveBand = makeStylizedMat(0x4d7c0f, 0.8, 0.02);
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.026, 14), tanHat);
+        brim.position.y = 0.135;
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), tanHat);
+        crown.position.y = 0.135;
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.138, 0.142, 0.036, 12), oliveBand);
+        band.position.y = 0.155;
+        safariGrp.add(brim, crown, band);
+        safariGrp.rotation.x = -0.08;
+        head.add(safariGrp);
       }
 
       const ears = [];
@@ -2397,15 +3332,28 @@
         const wg = new THREE.Group();
         wg.position.set(0, isMTB ? 0.39 : 0.36, zPos);
         const tireR = isMTB ? 0.36 : 0.34;
-        const tireTube = isMTB ? 0.088 : 0.055;
-        const tire = new THREE.Mesh(new THREE.TorusGeometry(tireR, tireTube, 10, 20), tireMat);
+        const tireTube = isMTB ? 0.088 : 0.058;
+        const tire = new THREE.Mesh(new THREE.TorusGeometry(tireR, tireTube, 12, 24), tireMat);
         tire.rotation.y = Math.PI / 2;
         tire.castShadow = true;
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(tireR - 0.06, 0.025, 8, 16), isMTB ? accentMat : rimMat);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(tireR - 0.056, 0.025, 8, 22), isMTB ? accentMat : rimMat);
         rim.rotation.y = Math.PI / 2;
-        const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.02, tireR * 1.65, 0.02), rimMat);
-        const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, tireR * 1.65), rimMat);
-        wg.add(tire, rim, spoke1, spoke2);
+        // Machined hub, axle bolt, 12 fine metallic spokes & orange clip-on spoke reflector!
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.11, 12), rimMat);
+        hub.rotation.z = Math.PI / 2;
+        const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.15, 8), tireMat);
+        axle.rotation.z = Math.PI / 2;
+        wg.add(tire, rim, hub, axle);
+
+        const spokeGeo = new THREE.CylinderGeometry(0.006, 0.006, tireR * 1.66, 6);
+        for (let sk = 0; sk < 6; sk++) {
+          const spk = new THREE.Mesh(spokeGeo, rimMat);
+          spk.rotation.x = (sk / 6) * Math.PI;
+          wg.add(spk);
+        }
+        const reflector = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.075, 0.034), makeGlossyMat(0xf97316, 0.2, 0.35));
+        reflector.position.set(0, tireR * 0.52, 0);
+        wg.add(reflector);
 
         if (isMTB) {
           const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.02, 12), rimMat);
@@ -2468,90 +3416,217 @@
         mudguard.rotation.x = -0.36;
         grp.add(topTube, downTube, seatPost, rearSwing, shock, bar, seat, mudguard);
       } else {
-        const topTube = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.05, 8), frameMat);
+        const topTube = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.05, 10), frameMat);
         topTube.rotation.x = Math.PI / 2;
         topTube.position.set(0, 0.76, -0.02);
-        const downTube = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.88, 8), frameMat);
+        const downTube = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.88, 10), frameMat);
         downTube.rotation.x = 0.72;
         downTube.position.set(0, 0.56, -0.2);
-        const seatPost = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.65, 8), frameMat);
+        const seatPost = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.65, 10), frameMat);
         seatPost.rotation.x = -0.22;
         seatPost.position.set(0, 0.64, 0.34);
-        const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.66, 8), accentMat);
+        const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.66, 10), accentMat);
         fork.rotation.x = -0.22;
         fork.position.set(0, 0.64, -0.54);
 
-        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.64, 8), rimMat);
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.64, 10), rimMat);
         bar.rotation.z = Math.PI / 2;
         bar.position.set(0, 0.96, -0.46);
-        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.28), makeMat(0x1e293b, 0.7));
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.07, 0.28), makeMat(0x1e293b, 0.65));
         seat.position.set(0, 0.94, 0.42);
-        const basket = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.22), makeMat(0xb45309, 0.82));
+        const basket = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.22), makeMat(0xb45309, 0.8));
         basket.position.set(0, 0.84, -0.62);
 
-        grp.add(topTube, downTube, seatPost, fork, bar, seat, basket);
+        // Detailed drivetrain, dual rear stays, rubber grips, brake levers, shiny silver bell, headlamp, rear reflector & fenders!
+        [-0.065, 0.065].forEach(sx => {
+          const chainStay = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.56, 8), frameMat);
+          chainStay.rotation.x = Math.PI / 2;
+          chainStay.position.set(sx, 0.36, 0.36);
+          const seatStay = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.54, 8), frameMat);
+          seatStay.rotation.x = 0.72;
+          seatStay.position.set(sx, 0.58, 0.48);
+          const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.14, 10), tireMat);
+          grip.rotation.z = Math.PI / 2;
+          grip.position.set(sx * 4.5, 0.96, -0.46);
+          const brakeLev = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.018, 0.04), rimMat);
+          brakeLev.position.set(sx * 3.4, 0.92, -0.51);
+          grp.add(chainStay, seatStay, grip, brakeLev);
+        });
+        const chainRing = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 14), rimMat);
+        chainRing.rotation.z = Math.PI / 2;
+        chainRing.position.set(0.07, 0.37, 0.10);
+        const chainBar = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.042, 0.54), tireMat);
+        chainBar.position.set(0.075, 0.36, 0.36);
+        [-0.12, 0.12].forEach((px, pi) => {
+          const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, 0.10), tireMat);
+          pedal.position.set(px, 0.36 + (pi === 0 ? -0.10 : 0.10), 0.10);
+          grp.add(pedal);
+        });
+        const bell = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), rimMat);
+        bell.position.set(0.14, 1.00, -0.46);
+        const headlamp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.034, 0.08, 10), makeGlossyMat(0xfef08a, 0.15, 0.45));
+        headlamp.rotation.x = Math.PI / 2;
+        headlamp.position.set(0, 0.88, -0.52);
+        const tailRef = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, 0.03), makeGlossyMat(0xef4444, 0.2, 0.45));
+        tailRef.position.set(0, 0.88, 0.56);
+        const rearFender = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.024, 8, 16, Math.PI * 0.62), frameMat);
+        rearFender.rotation.y = Math.PI / 2;
+        rearFender.rotation.x = Math.PI * 0.35;
+        rearFender.position.set(0, 0.36, 0.62);
+
+        grp.add(topTube, downTube, seatPost, fork, bar, seat, basket, chainRing, chainBar, bell, headlamp, tailRef, rearFender);
       }
       return { group: grp, frontWheel, backWheel };
     }
 
     function createCar3D(seed = 0, isParked = false) {
       const palette = [0xef4444, 0x2563eb, 0x10b981, 0xf59e0b, 0x8b5cf6, 0x06b6d4, 0xec4899];
-      const col = isParked ? 0x1d4ed8 : palette[seed % palette.length];
+      const col = isParked ? 0x2563eb : palette[seed % palette.length];
+      const isSUV = !isParked && (seed % 3 === 1);
       const grp = new THREE.Group();
       grp.rotation.order = 'YXZ';
-      const bodyMat = makeGlossyMat(col, 0.2, 0.38);
-      const glassMat = makeGlossyMat(0xbae6fd, 0.08, 0.6);
-      const darkMat = makeMat(0x1e293b, 0.75, 0.15);
-      const chromeMat = makeGlossyMat(0xe2e8f0, 0.18, 0.8);
+      const bodyMat = makeGlossyMat(col, 0.20, 0.34);
+      const glassMat = makeGlossyMat(0xbae6fd, 0.08, 0.62);
+      const darkMat = makeMat(0x1e293b, 0.78, 0.14);
+      const trimMat = makeMat(0x334155, 0.62, 0.22);
+      const chromeMat = makeGlossyMat(0xe2e8f0, 0.16, 0.84);
+      const plateMat = makeMat(0xfef9c3, 0.45, 0.05);
+      const amberMat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
 
-      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.66, 4.18), bodyMat);
+      // Sculpted lower body + sleek tapered hood & rear deck + side rocker trim
+      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.62, 4.16), bodyMat);
       lower.position.y = 0.64;
       lower.castShadow = true;
-      const bumperF = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.22, 0.24), darkMat);
-      bumperF.position.set(0, 0.42, -2.06);
+      lower.receiveShadow = true;
+      const hoodCap = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.10, 1.35), bodyMat);
+      hoodCap.position.set(0, 0.96, -1.32);
+      hoodCap.rotation.x = 0.06;
+      const skirtL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 2.2), trimMat);
+      skirtL.position.set(-1.04, 0.38, 0);
+      const skirtR = skirtL.clone(); skirtR.position.x = 1.04;
+      const sideStripeL = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.06, 3.65), chromeMat);
+      sideStripeL.position.set(-1.04, 0.66, 0);
+      const sideStripeR = sideStripeL.clone(); sideStripeR.position.x = 1.04;
+
+      // Sculpted front & rear bumpers + chrome bumper lips + license plates + exhaust pipe
+      const bumperF = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.24, 0.26), darkMat);
+      bumperF.position.set(0, 0.41, -2.06);
       const bumperR = bumperF.clone();
       bumperR.position.z = 2.06;
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.24, 0.08), chromeMat);
-      grille.position.set(0, 0.64, -2.1);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.62, 2.15), bodyMat);
-      cabin.position.set(0, 1.24, 0.1);
+      const plateF = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.14, 0.04), makeMat(0xffffff, 0.4));
+      plateF.position.set(0, 0.42, -2.20);
+      const plateR = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.15, 0.04), plateMat);
+      plateR.position.set(0, 0.56, 2.12);
+      const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.28, 8), chromeMat);
+      exhaust.rotation.x = Math.PI / 2;
+      exhaust.position.set(0.58, 0.30, 2.16);
+
+      // Slatted chrome front radiator grille
+      const grilleBack = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.24, 0.06), darkMat);
+      grilleBack.position.set(0, 0.65, -2.09);
+      grp.add(grilleBack);
+      [-0.06, 0, 0.06].forEach(gy => {
+        const slat = new THREE.Mesh(new THREE.BoxGeometry(0.90, 0.028, 0.08), chromeMat);
+        slat.position.set(0, 0.65 + gy, -2.11);
+        grp.add(slat);
+      });
+
+      // Detailed cabin with roof cap, sloped front/rear glass, B-pillar divider, roof rails & antenna!
+      const cabLen = isSUV ? 2.65 : 2.12;
+      const cabZ = isSUV ? 0.36 : 0.14;
+      const cabH = isSUV ? 0.68 : 0.58;
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.76, cabH, cabLen), bodyMat);
+      cabin.position.set(0, 0.94 + cabH * 0.5, cabZ);
       cabin.castShadow = true;
-      const winFront = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.46, 2.2), glassMat);
-      winFront.position.set(0, 1.24, 0.1);
-      const winSide = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.44, 1.75), glassMat);
-      winSide.position.set(0, 1.24, 0.1);
-      [-1.02, 1.02].forEach(mx => {
-        const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.14), bodyMat);
-        mirror.position.set(mx, 1.06, -0.68);
-        grp.add(mirror);
+      const roofCap = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.08, cabLen - 0.14), bodyMat);
+      roofCap.position.set(0, 0.94 + cabH + 0.03, cabZ);
+      const winFront = new THREE.Mesh(new THREE.BoxGeometry(1.58, cabH * 0.74, cabLen + 0.05), glassMat);
+      winFront.position.set(0, 0.94 + cabH * 0.50, cabZ);
+      const winSide = new THREE.Mesh(new THREE.BoxGeometry(1.80, cabH * 0.70, cabLen - 0.36), glassMat);
+      winSide.position.set(0, 0.94 + cabH * 0.50, cabZ);
+      // Crisp B-pillar divider splitting front & rear side windows + rear trunk spoiler on sedans
+      const bPillar = new THREE.Mesh(new THREE.BoxGeometry(1.83, cabH * 0.76, 0.12), bodyMat);
+      bPillar.position.set(0, 0.94 + cabH * 0.50, cabZ + 0.04);
+      const antenna = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), darkMat);
+      antenna.position.set(0, 0.94 + cabH + 0.12, cabZ + cabLen * 0.30);
+      antenna.rotation.x = -0.35;
+      grp.add(bPillar, antenna);
+
+      if (isSUV) {
+        // Chrome roof rails + crossbars on SUVs
+        [-0.68, 0.68].forEach(rx => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 2.05), chromeMat);
+          rail.position.set(rx, 0.94 + cabH + 0.11, cabZ);
+          grp.add(rail);
+        });
+        [-0.55, 0.55].forEach(rz => {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.04, 0.07), darkMat);
+          bar.position.set(0, 0.94 + cabH + 0.12, cabZ + rz);
+          grp.add(bar);
+        });
+      } else {
+        // Sleek lip spoiler on rear trunk
+        const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.07, 0.22), bodyMat);
+        spoiler.position.set(0, 1.01, 1.88);
+        grp.add(spoiler);
+      }
+
+      // Side mirrors on stalks + chrome door handles
+      [-1, 1].forEach(sx => {
+        const stalk = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.06), darkMat);
+        stalk.position.set(sx * 0.98, 1.02, -0.68);
+        const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.13, 0.14), bodyMat);
+        mirror.position.set(sx * 1.08, 1.06, -0.68);
+        const handle1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.20), chromeMat);
+        handle1.position.set(sx * 1.04, 0.84, -0.18);
+        const handle2 = handle1.clone(); handle2.position.z = 0.62;
+        grp.add(stalk, mirror, handle1, handle2);
       });
 
+      // Framed headlights + two-tone rear brake/amber turn signals + center brake light
       const headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const tailMat = new THREE.MeshBasicMaterial({ color: 0x991b1b });
-      [-0.68, 0.68].forEach(lx => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 0.08), headMat);
-        hl.position.set(lx, 0.68, -2.1);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.18, 0.08), tailMat);
-        tl.position.set(lx, 0.68, 2.1);
-        grp.add(hl, tl);
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+      const thirdBrake = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.06), tailMat);
+      thirdBrake.position.set(0, 0.94 + cabH - 0.06, cabZ + cabLen * 0.5 + 0.02);
+      grp.add(thirdBrake);
+      [-0.70, 0.70].forEach(lx => {
+        const hlRim = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.22, 0.06), chromeMat);
+        hlRim.position.set(lx, 0.69, -2.09);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), headMat);
+        hl.position.set(lx, 0.69, -2.11);
+        const tlRim = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 0.06), darkMat);
+        tlRim.position.set(lx, 0.72, 2.09);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.08), tailMat);
+        tl.position.set(lx - Math.sign(lx) * 0.04, 0.72, 2.11);
+        const turn = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.16, 0.08), amberMat);
+        turn.position.set(lx + Math.sign(lx) * 0.16, 0.72, 2.11);
+        grp.add(hlRim, hl, tlRim, tl, turn);
       });
 
+      // Wheel arches + chunky rubber tires with spoked alloy hubs
       const wheels = [];
-      [[-1.03, -1.25], [1.03, -1.25], [-1.03, 1.25], [1.03, 1.25]].forEach(([wx, wz]) => {
+      [[-1.02, -1.26], [1.02, -1.26], [-1.02, 1.26], [1.02, 1.26]].forEach(([wx, wz]) => {
+        const arch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.88), darkMat);
+        arch.position.set(wx * 0.98, 0.74, wz);
+        grp.add(arch);
         const wGrp = new THREE.Group();
         wGrp.position.set(wx, 0.38, wz);
-        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 14), darkMat);
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.26, 16), darkMat);
         tire.rotation.z = Math.PI / 2;
         tire.castShadow = true;
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.28, 10), chromeMat);
-        hub.rotation.z = Math.PI / 2;
-        wGrp.add(tire, hub);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.275, 12), chromeMat);
+        rim.rotation.z = Math.PI / 2;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.29, 8), trimMat);
+        cap.rotation.z = Math.PI / 2;
+        const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.38, 0.055), trimMat);
+        const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.055, 0.38), trimMat);
+        wGrp.add(tire, rim, cap, spoke1, spoke2);
         grp.add(wGrp);
         wheels.push(wGrp);
       });
 
-      grp.add(lower, bumperF, bumperR, grille, cabin, winFront, winSide);
-      return { group: grp, wheels, tailMat, halfW: 1.04, halfL: 2.12 };
+      grp.add(lower, hoodCap, skirtL, skirtR, sideStripeL, sideStripeR, bumperF, bumperR, plateF, plateR, exhaust, cabin, roofCap, winFront, winSide);
+      return { group: grp, wheels, tailMat, halfW: 1.06, halfL: 2.14 };
     }
 
     function createTruck3D(seed = 0) {
@@ -2559,68 +3634,156 @@
       const grp = new THREE.Group();
       grp.rotation.order = 'YXZ';
       const darkMat = makeMat(0x1e293b, 0.78, 0.15);
-      const chromeMat = makeGlossyMat(0xe2e8f0, 0.2, 0.75);
-      const glassMat = makeGlossyMat(0xbae6fd, 0.1, 0.55);
+      const trimMat = makeMat(0x334155, 0.65, 0.2);
+      const chromeMat = makeGlossyMat(0xe2e8f0, 0.18, 0.82);
+      const glassMat = makeGlossyMat(0xbae6fd, 0.08, 0.6);
       const headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const tailMat = new THREE.MeshBasicMaterial({ color: 0x991b1b });
+      const tailMat = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
+      const amberMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+      const plateMat = makeMat(0xfef9c3, 0.45, 0.05);
 
       if (isBus) {
-        const busMat = makeGlossyMat(0xf59e0b, 0.28, 0.22);
-        const body = new THREE.Mesh(new THREE.BoxGeometry(2.18, 1.75, 5.1), busMat);
-        body.position.set(0, 1.38, 0.15);
+        const busMat = makeGlossyMat(0xf59e0b, 0.26, 0.24);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.18, 1.78, 5.12), busMat);
+        body.position.set(0, 1.40, 0.15);
         body.castShadow = true;
-        const hood = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.92, 1.05), busMat);
-        hood.position.set(0, 0.94, -2.55);
+        const hood = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.94, 1.06), busMat);
+        hood.position.set(0, 0.96, -2.56);
         hood.castShadow = true;
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.16, 5.12), darkMat);
-        stripe.position.set(0, 1.15, 0.15);
-        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.62, 0.12), glassMat);
-        windshield.position.set(0, 1.72, -2.38);
-        const sideWins = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.56, 4.25), glassMat);
-        sideWins.position.set(0, 1.72, 0.22);
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(2.08, 0.14, 4.9), makeMat(0xfef3c7, 0.6));
-        roof.position.set(0, 2.31, 0.15);
-        grp.add(body, hood, stripe, windshield, sideWins, roof);
+        // Classic twin black rub-rails along both sides + front/rear chrome bumpers
+        [0.98, 1.24].forEach(ry => {
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.23, 0.10, 5.14), darkMat);
+          stripe.position.set(0, ry, 0.15);
+          grp.add(stripe);
+        });
+        const bumperF = new THREE.Mesh(new THREE.BoxGeometry(2.16, 0.26, 0.22), darkMat);
+        bumperF.position.set(0, 0.50, -3.10);
+        const bumperR = new THREE.Mesh(new THREE.BoxGeometry(2.24, 0.26, 0.22), darkMat);
+        bumperR.position.set(0, 0.50, 2.74);
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.64, 0.12), glassMat);
+        windshield.position.set(0, 1.76, -2.40);
+        const sideWins = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.56, 4.32), glassMat);
+        sideWins.position.set(0, 1.76, 0.20);
+        // Individual dark window pillars along the bus sides!
+        for (let wz = -1.6; wz <= 2.1; wz += 0.74) {
+          const pillar = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.60, 0.10), busMat);
+          pillar.position.set(0, 1.76, wz);
+          grp.add(pillar);
+        }
+        // Rear emergency door with glass window, chrome handle & warning flashers!
+        const rearDoor = new THREE.Mesh(new THREE.BoxGeometry(0.84, 1.44, 0.06), busMat);
+        rearDoor.position.set(0, 1.38, 2.72);
+        const rearDoorOutline = new THREE.Mesh(new THREE.BoxGeometry(0.90, 1.50, 0.04), darkMat);
+        rearDoorOutline.position.set(0, 1.38, 2.71);
+        const rearWin = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.52, 0.08), glassMat);
+        rearWin.position.set(0, 1.78, 2.73);
+        const rearHandle = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.08), chromeMat);
+        rearHandle.position.set(0.24, 1.24, 2.75);
+        // Roof cap, roof hatch & glowing top marker/warning lights
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.14, 4.92), makeMat(0xfef3c7, 0.55));
+        roof.position.set(0, 2.34, 0.15);
+        const hatch = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.08, 0.72), chromeMat);
+        hatch.position.set(0, 2.44, 0.4);
+        [-0.78, 0.78].forEach(lx => {
+          const topFlashR = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), tailMat);
+          topFlashR.position.set(lx, 2.22, 2.73);
+          const topFlashF = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), amberMat);
+          topFlashF.position.set(lx, 2.22, -2.42);
+          grp.add(topFlashR, topFlashF);
+        });
+        [-1.16, 1.16].forEach(mx => {
+          const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.34, 0.12), darkMat);
+          mirror.position.set(mx, 1.64, -2.35);
+          grp.add(mirror);
+        });
+        grp.add(body, hood, bumperF, bumperR, windshield, sideWins, rearDoorOutline, rearDoor, rearWin, rearHandle, roof, hatch);
       } else {
         const cabCols = [0x0284c7, 0x16a34a, 0xdc2626, 0x7c3aed];
-        const cabMat = makeGlossyMat(cabCols[seed % cabCols.length], 0.26, 0.3);
-        const boxMat = makeMat(0xf8fafc, 0.65, 0.08);
-        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.45, 5.1), darkMat);
+        const cabMat = makeGlossyMat(cabCols[seed % cabCols.length], 0.24, 0.30);
+        const boxMat = makeMat(0xf8fafc, 0.62, 0.06);
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.08, 0.44, 5.12), darkMat);
         chassis.position.set(0, 0.58, 0.1);
-        const cab = new THREE.Mesh(new THREE.BoxGeometry(2.06, 1.4, 1.65), cabMat);
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(2.04, 1.42, 1.66), cabMat);
         cab.position.set(0, 1.48, -1.72);
         cab.castShadow = true;
-        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.62, 1.7), glassMat);
-        windshield.position.set(0, 1.66, -1.72);
-        const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.85, 3.45), boxMat);
-        cargo.position.set(0, 1.72, 0.92);
+        // Aerodynamic roof wind deflector on top of the truck cab!
+        const deflector = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.44, 0.85), cabMat);
+        deflector.position.set(0, 2.34, -1.36);
+        deflector.rotation.x = 0.36;
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.62, 1.70), glassMat);
+        windshield.position.set(0, 1.68, -1.72);
+        const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.22, 1.92, 3.48), boxMat);
+        cargo.position.set(0, 1.76, 0.92);
         cargo.castShadow = true;
-        const accentStripe = new THREE.Mesh(new THREE.BoxGeometry(2.24, 0.26, 3.47), cabMat);
+        const cargoRoof = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.10, 3.52), chromeMat);
+        cargoRoof.position.set(0, 2.74, 0.92);
+        const accentStripe = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.26, 3.50), cabMat);
         accentStripe.position.set(0, 1.42, 0.92);
-        grp.add(chassis, cab, windshield, cargo, accentStripe);
+        // Rear roll-up shutter door with silver slats, latch handle & rear step bumper!
+        const shutter = new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.66, 0.06), makeMat(0xe2e8f0, 0.55, 0.2));
+        shutter.position.set(0, 1.74, 2.66);
+        for (let sy = 1.05; sy <= 2.45; sy += 0.28) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(1.90, 0.03, 0.08), trimMat);
+          rib.position.set(0, sy, 2.68);
+          grp.add(rib);
+        }
+        const latch = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.07, 0.10), darkMat);
+        latch.position.set(0, 1.02, 2.70);
+        const stepBumper = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.16, 0.28), chromeMat);
+        stepBumper.position.set(0, 0.52, 2.74);
+        // Side mirrors & under-chassis chrome fuel tank
+        [-1.12, 1.12].forEach(mx => {
+          const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.36, 0.12), darkMat);
+          mirror.position.set(mx, 1.64, -2.05);
+          grp.add(mirror);
+        });
+        const fuelTank = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.85, 10), chromeMat);
+        fuelTank.rotation.x = Math.PI / 2;
+        fuelTank.position.set(-0.98, 0.56, -0.35);
+        // Top clearance marker lights on cargo box
+        [-0.86, 0, 0.86].forEach(lx => {
+          const mk = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.08), tailMat);
+          mk.position.set(lx, 2.64, 2.68);
+          grp.add(mk);
+        });
+        grp.add(chassis, cab, deflector, windshield, cargo, cargoRoof, accentStripe, shutter, latch, stepBumper, fuelTank);
       }
 
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.34, 0.1), chromeMat);
-      grille.position.set(0, 0.85, isBus ? -3.08 : -2.56);
+      // Front grille slats + license plate + framed headlights & rear brake/turn lights
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.36, 0.08), darkMat);
+      grille.position.set(0, 0.86, isBus ? -3.09 : -2.56);
       grp.add(grille);
+      [-0.08, 0, 0.08].forEach(gy => {
+        const gBar = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.035, 0.10), chromeMat);
+        gBar.position.set(0, 0.86 + gy, isBus ? -3.11 : -2.58);
+        grp.add(gBar);
+      });
+      const plateR = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.05), plateMat);
+      plateR.position.set(0, 0.72, 2.74);
+      grp.add(plateR);
+
       [-0.74, 0.74].forEach(lx => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.08), headMat);
-        hl.position.set(lx, 0.86, isBus ? -3.08 : -2.56);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.08), tailMat);
-        tl.position.set(lx, 0.88, 2.72);
-        grp.add(hl, tl);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.20, 0.08), headMat);
+        hl.position.set(lx, 0.86, isBus ? -3.10 : -2.57);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.20, 0.08), tailMat);
+        tl.position.set(lx, 0.78, 2.73);
+        const turn = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.20, 0.08), amberMat);
+        turn.position.set(lx + Math.sign(lx) * 0.24, 0.78, 2.73);
+        grp.add(hl, tl, turn);
       });
 
       const wheels = [];
       [[-1.08, -1.55], [1.08, -1.55], [-1.08, 1.55], [1.08, 1.55]].forEach(([wx, wz]) => {
         const wGrp = new THREE.Group();
         wGrp.position.set(wx, 0.44, wz);
-        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.3, 14), darkMat);
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.30, 16), darkMat);
         tire.rotation.z = Math.PI / 2;
         tire.castShadow = true;
-        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.32, 10), chromeMat);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.32, 12), chromeMat);
         hub.rotation.z = Math.PI / 2;
-        wGrp.add(tire, hub);
+        const lug = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 8), trimMat);
+        lug.rotation.z = Math.PI / 2;
+        wGrp.add(tire, hub, lug);
         grp.add(wGrp);
         wheels.push(wGrp);
       });
@@ -2747,22 +3910,44 @@
 
     function createTreeProp(seed = 0, isSnow = false, forcePine = false) {
       const grp = new THREE.Group();
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 1.9, 10), makeMat(0x78350f, 0.88));
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 1.9, 12), makeMat(0x8b5a2b, 0.86));
       trunk.position.y = 0.95;
       trunk.castShadow = true;
       grp.add(trunk);
 
-      const leafCols = isSnow ? [0x0f766e, 0x115e59, 0x166534] : [0x15803d, 0x16a34a, 0x166534];
-      const lMat = makeMat(leafCols[seed % leafCols.length], 0.82);
-      if (!isSnow && !forcePine && seed % 2 === 0) {
-        const c1 = new THREE.Mesh(new THREE.SphereGeometry(1.15, 12, 10), lMat);
-        c1.position.y = 2.45;
-        c1.castShadow = true;
-        const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.82, 10, 8), lMat);
-        c2.position.set(0.55, 2.1, 0.3);
-        const c3 = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 8), lMat);
-        c3.position.set(-0.5, 2.2, -0.25);
-        grp.add(c1, c2, c3);
+      const leafCols = isSnow ? [0x0f766e, 0x115e59, 0x166534] : [0x22c55e, 0x16a34a, 0x4ade80, 0x15803d];
+      const lMat = makeMat(leafCols[seed % leafCols.length], 0.78);
+      if (!isSnow && !forcePine && (state.conceptA || seed % 2 === 0)) {
+        if (state.conceptA) {
+          // Lush multi-clustered Concept A stylized rounded canopy + flared root base!
+          const rootBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.5, 0.38, 10), makeMat(0x784421, 0.88));
+          rootBase.position.y = 0.19;
+          grp.add(rootBase);
+          const lMatHi = makeMat(leafCols[(seed + 2) % leafCols.length], 0.76);
+          const puffs = [
+            { x: 0, y: 2.55, z: 0, r: 1.02, m: lMat },
+            { x: 0.68, y: 2.2, z: 0.35, r: 0.76, m: lMatHi },
+            { x: -0.68, y: 2.22, z: 0.3, r: 0.74, m: lMat },
+            { x: 0.48, y: 2.18, z: -0.52, r: 0.72, m: lMat },
+            { x: -0.5, y: 2.25, z: -0.45, r: 0.72, m: lMatHi },
+            { x: 0.05, y: 3.18, z: 0.05, r: 0.76, m: lMatHi }
+          ];
+          puffs.forEach(p => {
+            const m = new THREE.Mesh(new THREE.SphereGeometry(p.r, 14, 12), p.m);
+            m.position.set(p.x, p.y, p.z);
+            m.castShadow = true;
+            grp.add(m);
+          });
+        } else {
+          const c1 = new THREE.Mesh(new THREE.SphereGeometry(1.15, 12, 10), lMat);
+          c1.position.y = 2.45;
+          c1.castShadow = true;
+          const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.82, 10, 8), lMat);
+          c2.position.set(0.55, 2.1, 0.3);
+          const c3 = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 8), lMat);
+          c3.position.set(-0.5, 2.2, -0.25);
+          grp.add(c1, c2, c3);
+        }
       } else {
         const cone1 = new THREE.Mesh(new THREE.ConeGeometry(1.2, 1.9, 8), lMat);
         cone1.position.y = 2.3;
@@ -2782,6 +3967,9 @@
           grp.add(cone1, cone2);
         }
       }
+      // Use the same lush sculpted tree2.glb & evergreen.glb on BOTH Easy and Hard (Snow) levels!
+      const usePineGlb = forcePine || (seed % 2 === 1);
+      tryAttachGlb(grp, usePineGlb ? 'evergreen' : 'tree2', usePineGlb ? 5.1 : 4.6, 0);
       return grp;
     }
 
@@ -2991,11 +4179,18 @@
       clearGroup(houseGroup);
       state.houseColliders = [];
       state.taskMeshes = {};
-      state.tasks = { uniform: false, teeth: false, bag: false, breakfast: false };
+      state.tasks = { teeth: false, bag: false, breakfast: false };
 
+      const lawnTex = (!isSnow && state.conceptA)
+        ? (() => {
+            const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+            t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
+            return t;
+          })()
+        : getProceduralTexture(isSnow ? 'snow' : 'grass', 14, 14);
       const lawn = new THREE.Mesh(
         new THREE.PlaneGeometry(75, 75),
-        new THREE.MeshStandardMaterial({ map: getProceduralTexture(isSnow ? 'snow' : 'grass', 14, 14), roughness: 0.92 })
+        new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.92 })
       );
       lawn.rotation.x = -Math.PI / 2;
       lawn.position.y = -0.08;
@@ -3191,6 +4386,7 @@
       const dhArch = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.08), makeMat(0x1e293b, 0.9));
       dhArch.position.set(0, 0.28, 0.63);
       dhGroup.add(dhBox, dhRoof, dhArch);
+      if (state.conceptA) tryAttachGlb(dhGroup, 'doghouse', 1.35, 0);
       houseGroup.add(dhGroup);
 
       [[-10.2, -6.5, 0], [-10.8, 7.6, 1], [10.4, -5.8, 2], [7.8, -8.5, 3], [-0.4, -9.8, 4]].forEach(([tx, tz, s]) => {
@@ -3222,12 +4418,14 @@
       addFloor( 3.5, -3.0, 5.0, 6.0, bathMat, 0.01);
       addFloor( 3.5,  3.0, 5.0, 6.0, kitchMat, 0.01);
       addFloor( 0.0,  0.0, 2.0, 11.7, makeMat(0x94a3b8, 0.85), 0.022);
-      addFloor( 0.0,  0.4, 1.45, 10.2, makeMat(0xe11d48, 0.85), 0.048);
-      addFloor(-3.9, 3.2, 3.6, 3.4, makeMat(0x60a5fa, 0.9), 0.04);
+      addFloor( 0.0,  0.4, 1.45, 10.2, makeMat(state.conceptA ? 0xe85d75 : 0xe11d48, 0.88), 0.048);
+      addFloor(-3.9, 3.2, 3.6, 3.4, state.conceptA ? new THREE.MeshStandardMaterial({ map: getProceduralTexture('woven_rug', 1, 1), roughness: 0.92 }) : makeMat(0x60a5fa, 0.9), 0.04);
 
       // ---- HOUSE WALLS + FLUSH CONNECTED FRONT DOOR FRAME & HINGED DOOR ----
-      const wallMat = makeMat(0xdbeafe, 0.82, 0.02);
+      const wallMat = makeMat(state.conceptA ? 0xf8f5ee : 0xdbeafe, 0.82, 0.02);
       const wallTopMat = makeMat(0xf8fafc, 0.6);
+      const baseboardMat = makeMat(0xc89f72, 0.75, 0.04);
+      const aoShadowMat = new THREE.MeshBasicMaterial({ color: 0x1e1b18, transparent: true, opacity: 0.14, depthWrite: false });
       function addWall(cx, cz, w, d, h = 2.15) {
         const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
         wall.position.set(cx, h / 2, cz);
@@ -3236,6 +4434,15 @@
         const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.08, d + 0.02), wallTopMat);
         cap.position.set(cx, h + 0.04, cz);
         houseGroup.add(wall, cap);
+        if (state.conceptA) {
+          // Warm wooden skirting/baseboard + soft floor-wall contact shadow for grounded dollhouse depth!
+          const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, 0.16, d + 0.05), baseboardMat);
+          base.position.set(cx, 0.08, cz);
+          const ao = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.42, d + 0.42), aoShadowMat);
+          ao.rotation.x = -Math.PI / 2;
+          ao.position.set(cx, 0.018, cz);
+          houseGroup.add(base, ao);
+        }
         addColliderBox(cx, cz, w, d);
       }
 
@@ -3257,41 +4464,57 @@
       const doorWoodMat = makeMat(0x9a3412, 0.62, 0.06);
       const brassMat = makeGlossyMat(0xfacc15, 0.2, 0.8);
 
-      // Non-overlapping jambs, header, threshold, and door panels (zero z-fighting!)
-      [-1.31, 1.31].forEach(jx => {
-        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.02, 0.36), frameMat);
-        jamb.position.set(jx, 1.01, 6.0);
+      // Compact, clean warm-oak front doorway frame (fits the house scale with zero visual clutter!)
+      [-1.12, 1.12].forEach(jx => {
+        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.86, 0.34), frameMat);
+        jamb.position.set(jx, 0.93, 6.0);
         jamb.castShadow = true;
         houseGroup.add(jamb);
       });
-      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.22, 0.42), frameMat);
-      doorHeader.position.set(0, 2.13, 6.0);
+      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.44, 0.18, 0.38), frameMat);
+      doorHeader.position.set(0, 1.94, 6.0);
       doorHeader.castShadow = true;
-      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.46, 0.05, 0.34), makeMat(0x94a3b8, 0.7));
+      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.05, 0.34), makeMat(0x94a3b8, 0.7));
       threshold.position.set(0, 0.055, 6.0);
       houseGroup.add(doorHeader, threshold);
 
+      // Nice panelled warm-oak front door (starts SHUT flush in the doorway, smoothly swings open outward once all 3 items are collected!)
       const doorPivot = new THREE.Group();
-      doorPivot.position.set(1.22, 0.02, 5.84);
-      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.0, 1.52), doorWoodMat);
-      doorLeaf.position.set(0, 1.0, -0.76);
+      doorPivot.position.set(1.04, 0.02, 5.98);
+      const doorW = 2.08;
+      const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(doorW, 1.84, 0.12), doorWoodMat);
+      doorLeaf.position.set(-doorW * 0.5, 0.92, 0);
       doorLeaf.castShadow = true;
-      const doorPanel1 = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.68, 1.08), makeMat(0x7c2d12, 0.7));
-      doorPanel1.position.set(0, 1.45, -0.76);
-      const doorPanel2 = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.68, 1.08), makeMat(0x7c2d12, 0.7));
-      doorPanel2.position.set(0, 0.55, -0.76);
-      const knobL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), brassMat);
-      knobL.position.set(-0.09, 0.98, -1.32);
-      const knobR = knobL.clone();
-      knobR.position.x = 0.09;
-      [0.45, 1.55].forEach(hy => {
+      // Recessed decorative lower panels + brass bottom kickplate
+      [-0.48, 0.48].forEach(px => {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.62, 0.15), makeMat(0x7c2d12, 0.7));
+        panel.position.set(-doorW * 0.5 + px, 0.52, 0);
+        doorPivot.add(panel);
+      });
+      const kickPlate = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.12, 0.14, 0.14), brassMat);
+      kickPlate.position.set(-doorW * 0.5, 0.10, 0);
+      // Bright upper glass window pane with warm wood muntin crossbars
+      const winGlass = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.54, 0.14), makeGlossyMat(0xbae6fd, 0.12, 0.45));
+      winGlass.position.set(-doorW * 0.5, 1.38, 0);
+      const winV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 0.16), frameMat);
+      winV.position.set(-doorW * 0.5, 1.38, 0);
+      const winH = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.06, 0.16), frameMat);
+      winH.position.set(-doorW * 0.5, 1.38, 0);
+      // Brass doorknobs on both sides + hinges
+      const knobFront = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), brassMat);
+      knobFront.position.set(-doorW + 0.22, 0.92, 0.09);
+      const knobBack = knobFront.clone();
+      knobBack.position.z = -0.09;
+      [0.42, 1.44].forEach(hy => {
         const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.14, 8), brassMat);
-        hinge.position.set(0.03, hy, -0.02);
+        hinge.position.set(-0.02, hy, 0.04);
         doorPivot.add(hinge);
       });
-      doorPivot.add(doorLeaf, doorPanel1, doorPanel2, knobL, knobR);
-      doorPivot.rotation.y = 0.14;
+      doorPivot.add(doorLeaf, kickPlate, winGlass, winV, winH, knobFront, knobBack);
+      doorPivot.rotation.y = 0; // Starts 100% SHUT!
       houseGroup.add(doorPivot);
+      state.frontDoorPivot = doorPivot;
+      state.frontDoorOpenedSound = false;
 
       // ---- TOP-LEFT: BEDROOM ----
       const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.42, 2.54), makeMat(0x5c361e, 0.72, 0.05));
@@ -3407,8 +4630,8 @@
 
       const tvCabinet = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.56, 0.48), makeMat(0x451a03, 0.65, 0.08));
       tvCabinet.position.set(-3.8, 0.28, 0.45); tvCabinet.castShadow = true;
-      const tvShelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.18, 0.42), makeMat(0x1e293b, 0.6, 0.1));
-      tvShelf.position.set(-3.8, 0.32, 0.48);
+      const tvShelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.18, 0.05), makeMat(0x1e293b, 0.6, 0.1));
+      tvShelf.position.set(-3.8, 0.32, 0.698);
       const tvStandNeck = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.1), makeMat(0x0f172a, 0.4, 0.4));
       tvStandNeck.position.set(-3.8, 0.68, 0.44);
       const tvStandBase = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 0.28), makeMat(0x0f172a, 0.4, 0.4));
@@ -3435,6 +4658,177 @@
       houseGroup.add(fridge, fHandle, counter);
       addColliderBox(5.32, 0.72, 0.94, 0.84);
       addColliderBox(3.9, 5.42, 3.22, 0.74);
+
+      // ---- CONCEPT A HOUSE UPGRADES (Level 1): OPENED DOORS, WALL ART, FULL KITCHEN, BATHROOM TILES, PERGOLA & LUSH GARDEN! ----
+      if (state.conceptA) {
+        const oakMat = makeMat(0xb07d4f, 0.68, 0.05);
+        const oakDark = makeMat(0x8b5a2b, 0.72, 0.05);
+        const creamCab = makeMat(0xfefcf8, 0.55, 0.05);
+        const steelMat = makeGlossyMat(0xcbd5e1, 0.22, 0.78);
+        const plantGreen = makeMat(0x16a34a, 0.75, 0.02);
+        const potTerracotta = makeMat(0xc2410c, 0.78, 0.04);
+
+        // Helper: Potted leafy houseplant
+        function addHousePlant(px, pz, sc = 1.0) {
+          const pg = new THREE.Group();
+          const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.34, 12), potTerracotta);
+          pot.position.y = 0.17; pot.castShadow = true;
+          const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 12), makeMat(0x451a03, 0.9));
+          soil.position.y = 0.33;
+          pg.add(pot, soil);
+          for (let lf = 0; lf < 6; lf++) {
+            const ang = (lf / 6) * Math.PI * 2;
+            const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), plantGreen);
+            leaf.scale.set(0.65, 1.35, 0.3);
+            leaf.position.set(Math.cos(ang) * 0.16, 0.52 + (lf % 2) * 0.12, Math.sin(ang) * 0.16);
+            leaf.rotation.set(Math.sin(ang) * 0.45, -ang, -Math.cos(ang) * 0.45);
+            pg.add(leaf);
+          }
+          pg.scale.setScalar(sc);
+          pg.position.set(px, 0.01, pz);
+          houseGroup.add(pg);
+        }
+
+        // Helper: Framed wall painting
+        function addWallPainting(px, py, pz, rotY, w, h, skyHex, hillHex, accentHex) {
+          const fg = new THREE.Group();
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.06), oakDark);
+          const canvas = new THREE.Mesh(new THREE.PlaneGeometry(w, h), makeMat(skyHex, 0.7));
+          canvas.position.z = 0.036;
+          const hill = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, h * 0.44), makeMat(hillHex, 0.75));
+          hill.position.set(0, -h * 0.24, 0.042);
+          const sun = new THREE.Mesh(new THREE.CircleGeometry(Math.min(w, h) * 0.16, 12), makeMat(accentHex, 0.5));
+          sun.position.set(w * 0.22, h * 0.18, 0.044);
+          fg.add(frame, canvas, hill, sun);
+          fg.position.set(px, py, pz);
+          fg.rotation.y = rotY;
+          houseGroup.add(fg);
+        }
+
+        // Interior doorways kept clean & open (no inside doors)
+
+        // 2. BEDROOM UPGRADES: Framed painting, wooden wall clock, filled bookshelf, bedside rug & potted plant!
+        addWallPainting(-4.5, 1.58, -5.82, 0, 1.15, 0.68, 0x93c5fd, 0x4ade80, 0xfef08a);
+        // Round wooden wall clock
+        const clkGrp = new THREE.Group();
+        clkGrp.position.set(-2.95, 1.58, -5.82);
+        const clkRim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 18), oakDark);
+        clkRim.rotation.x = Math.PI / 2;
+        const clkFace = new THREE.Mesh(new THREE.CircleGeometry(0.23, 18), makeMat(0xffffff, 0.5));
+        clkFace.position.z = 0.036;
+        const clkH1 = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.14, 0.02), makeMat(0x1e293b, 0.5));
+        clkH1.position.set(0, 0.06, 0.046);
+        const clkH2 = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.025, 0.02), makeMat(0x1e293b, 0.5));
+        clkH2.position.set(0.05, 0, 0.046);
+        clkGrp.add(clkRim, clkFace, clkH1, clkH2);
+        houseGroup.add(clkGrp);
+        // Wooden open bookshelf with colourful books visible on every shelf!
+        const shelfGrp = new THREE.Group();
+        shelfGrp.position.set(-1.68, 0, -5.52);
+        const sBack = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.65, 0.08), oakDark);
+        sBack.position.set(0, 0.825, -0.16); sBack.castShadow = true;
+        [-0.44, 0.44].forEach(sx => {
+          const sSide = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.65, 0.38), oakDark);
+          sSide.position.set(sx, 0.825, 0);
+          shelfGrp.add(sSide);
+        });
+        [0.04, 0.44, 0.86, 1.28, 1.64].forEach(sy => {
+          const plank = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.05, 0.38), oakMat);
+          plank.position.set(0, sy, 0);
+          shelfGrp.add(plank);
+        });
+        shelfGrp.add(sBack);
+        const bookCols = [0xef4444, 0x3b82f6, 0xf59e0b, 0x22c55e, 0xa855f7, 0xec4899];
+        [0.22, 0.64, 1.06, 1.44].forEach((sy, sRow) => {
+          for (let bk = 0; bk < 5; bk++) {
+            const bh = 0.26 + ((bk + sRow) % 2) * 0.05;
+            const book = new THREE.Mesh(new THREE.BoxGeometry(0.12, bh, 0.24), makeMat(bookCols[(bk + sRow * 2) % bookCols.length], 0.65));
+            book.position.set(-0.3 + bk * 0.15, sy, 0.02);
+            shelfGrp.add(book);
+          }
+        });
+        houseGroup.add(shelfGrp);
+        addFloor(-2.95, -4.2, 0.95, 1.45, makeMat(0xfef3c7, 0.92), 0.032); // Cozy bedside rug
+        addHousePlant(-5.45, -0.58, 1.05);
+
+        // 3. BATHROOM UPGRADES: Tiled walls, wooden vanity cabinet, pink towel, bathmat, shower screen & plant!
+        const bWallN = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 2.08), bathMat);
+        bWallN.position.set(3.52, 1.06, -5.83);
+        const bWallE = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.08), bathMat);
+        bWallE.rotation.y = -Math.PI / 2;
+        bWallE.position.set(5.83, 1.06, -3.0);
+        houseGroup.add(bWallN, bWallE);
+        const vanityWood = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.72, 0.74), oakMat);
+        vanityWood.position.set(3.4, 0.36, -5.42);
+        const towelBar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.62, 8), steelMat);
+        towelBar.rotation.z = Math.PI / 2;
+        towelBar.position.set(4.85, 1.38, -5.78);
+        const pinkTowel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.56, 0.06), makeMat(0xf472b6, 0.85));
+        pinkTowel.position.set(4.85, 1.12, -5.74);
+        const showerGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.35, 0.92), new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.42, roughness: 0.1 }));
+        showerGlass.position.set(4.64, 1.28, -2.05);
+        const showerHead = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.4, 8), steelMat);
+        showerHead.position.set(5.76, 1.35, -1.65);
+        addFloor(3.4, -4.35, 1.15, 0.68, makeMat(0xfef3c7, 0.92), 0.032); // Fluffy bathmat
+        houseGroup.add(vanityWood, towelBar, pinkTowel, showerGlass, showerHead);
+        addHousePlant(1.65, -5.35, 0.95);
+
+        // 4. LIVING ROOM UPGRADES: Framed paintings on walls, sofa pillows, houseplants & cozy books!
+        addWallPainting(-5.82, 1.42, 2.1, Math.PI / 2, 0.82, 0.62, 0xfde68a, 0xf97316, 0xef4444);
+        addWallPainting(-5.82, 1.42, 3.45, Math.PI / 2, 0.82, 0.62, 0xbae6fd, 0x22c55e, 0xfacc15);
+        addWallPainting(-2.25, 1.45, 0.16, 0, 0.64, 0.72, 0xfecdd3, 0x38bdf8, 0xfef08a);
+        const pillow2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.14), makeMat(0xf472b6, 0.8));
+        pillow2.position.set(-3.12, 0.69, 5.34); pillow2.rotation.z = -0.16;
+        houseGroup.add(pillow2);
+        addHousePlant(-5.35, 0.68, 1.1);
+        addHousePlant(-5.42, 4.95, 0.95);
+
+        // 5. FULL CONCEPT A KITCHEN: North stove + kettle + range hood + upper cupboards, East sink + coffee maker + fridge magnets!
+        // North wall counter & stove (z = 0.55, x = 2.0..4.55)
+        const kNorthCab = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.82, 0.68), creamCab);
+        kNorthCab.position.set(3.25, 0.41, 0.52); kNorthCab.castShadow = true;
+        const kNorthTop = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.08, 0.74), oakMat);
+        kNorthTop.position.set(3.25, 0.86, 0.52);
+        const stoveTop = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.04, 0.62), makeMat(0x1e293b, 0.4));
+        stoveTop.position.set(3.25, 0.91, 0.52);
+        const ovenDoor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.54, 0.06), makeGlossyMat(0x334155, 0.25, 0.5));
+        ovenDoor.position.set(3.25, 0.44, 0.86);
+        const yellowKettle = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), makeGlossyMat(0xfacc15, 0.2, 0.3));
+        yellowKettle.scale.set(1.0, 0.85, 1.0);
+        yellowKettle.position.set(3.38, 1.05, 0.52);
+        const rangeHood = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.48, 4), steelMat);
+        rangeHood.rotation.y = Math.PI / 4;
+        rangeHood.position.set(3.25, 1.72, 0.44);
+        const hoodChimney = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.55, 0.28), steelMat);
+        hoodChimney.position.set(3.25, 2.02, 0.36);
+        [2.28, 4.22].forEach(ux => {
+          const upperCab = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.62, 0.42), oakMat);
+          upperCab.position.set(ux, 1.72, 0.38);
+          houseGroup.add(upperCab);
+        });
+        houseGroup.add(kNorthCab, kNorthTop, stoveTop, ovenDoor, yellowKettle, rangeHood, hoodChimney);
+
+        // East wall sink counter & coffee maker (x = 5.46, z = 2.0..4.5)
+        const kEastCab = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.82, 2.5), creamCab);
+        kEastCab.position.set(5.46, 0.41, 3.25); kEastCab.castShadow = true;
+        const kEastTop = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.08, 2.56), oakMat);
+        kEastTop.position.set(5.46, 0.86, 3.25);
+        const kSink = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.68), steelMat);
+        kSink.position.set(5.46, 0.90, 3.25);
+        const kFaucet = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.28, 8), steelMat);
+        kFaucet.position.set(5.68, 1.02, 3.25);
+        const coffeeMaker = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.24), makeMat(0x1e293b, 0.4));
+        coffeeMaker.position.set(5.46, 1.06, 2.32);
+        houseGroup.add(kEastCab, kEastTop, kSink, kFaucet, coffeeMaker);
+
+        // Colourful fridge magnets on the front of the fridge!
+        const magCols = [0xef4444, 0xfacc15, 0x3b82f6, 0x22c55e, 0xec4899, 0xf97316];
+        for (let mg = 0; mg < 6; mg++) {
+          const mag = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.03), makeMat(magCols[mg], 0.45));
+          mag.position.set(5.05 + (mg % 3) * 0.22, 1.28 + Math.floor(mg / 3) * 0.26, 1.14);
+          houseGroup.add(mag);
+        }
+      }
 
       const tableGrp = new THREE.Group();
       tableGrp.position.set(3.5, 0, 2.95);
@@ -3522,7 +4916,7 @@
       houseGroup.add(tableGrp);
       addColliderBox(3.5, 2.95, 1.65, 1.15);
 
-      // ---- 4 MORNING PICKUP TASKS ----
+      // ---- 3 MORNING PICKUP TASKS (Teeth, Bag, Breakfast — boy is already dressed!) ----
       function addTask(key, x, z, ringColor, buildPropFn) {
         const g = new THREE.Group();
         g.position.set(x, 0, z);
@@ -3545,18 +4939,6 @@
         state.taskMeshes[key] = { group: g, prop, ring, beam, x, z };
       }
 
-      addTask('uniform', -2.6, -3.4, 0x3b82f6, () => {
-        const g = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.5, 0.16), makeMat(0x2563eb, 0.7));
-        const slL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.2, 0.14), makeMat(0x2563eb, 0.7));
-        slL.position.set(-0.3, 0.12, 0); slL.rotation.z = 0.4;
-        const slR = slL.clone(); slR.position.x = 0.3; slR.rotation.z = -0.4;
-        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.18), makeMat(0xfacc15, 0.6));
-        tie.position.y = 0.02;
-        g.add(body, slL, slR, tie);
-        return g;
-      });
-
       addTask('teeth', 3.4, -4.15, 0x06b6d4, () => {
         const g = new THREE.Group();
         const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.68, 10), makeGlossyMat(0x06b6d4, 0.25));
@@ -3577,6 +4959,7 @@
         const p = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.08), makeMat(eqBag.accent, 0.65));
         p.position.set(0, -0.09, 0.14);
         g.add(b, p);
+        attachTintedBackpackGlb(g, 0.58, eqBag.color, eqBag.accent, { replaceChildren: true, yOffset: -0.28 });
         return g;
       });
 
@@ -3600,22 +4983,196 @@
       houseGroup.add(exitRing);
       state.exitRing = exitRing;
 
-      state.player = createStudentCharacter(false, false, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
+      state.player = createStudentCharacter(false, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
+      if (state.player.backpack) state.player.backpack.visible = false;
       state.playerX = -3.15;
       state.playerZ = -2.25;
       state.playerRot = 0;
       state.player.group.position.set(state.playerX, 0, state.playerZ);
       houseGroup.add(state.player.group);
 
+      // Load the player's selected 3D rigged character GLB (boy, boy2, girl1, or girl2!)
+      const selChar = getSelectedCharacter();
+      loadGlbAsset(selChar.id).then(gltf => {
+        if (!gltf || !gltf.scene || !state.player || !state.player.group) return;
+        // Wrap gltf.scene inside a clean local pivot so SkinnedMesh stays 100% centered at (0,0,0) with zero orbit!
+        const model = gltf.scene;
+        if (model.parent) model.parent.remove(model);
+        model.position.set(0, 0, 0);
+        model.rotation.set(0, 0, 0);
+        model.scale.set(1, 1, 1);
+        model.updateMatrixWorld(true);
+
+        // Compute bounds strictly in local model space (never including player.group world position!)
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = 1.72 / Math.max(0.001, size.y);
+        model.scale.setScalar(scale);
+        model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+        model.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            obj.frustumCulled = false;
+          }
+        });
+        // Hide procedural body parts so the real 3D boy shines!
+        state.player.group.children.forEach(ch => { ch.visible = false; });
+        state.player.group.add(model);
+        state.player.glbModel = model;
+        // Pre-attach the real 3D backpack.glb snugly onto boy.glb's back (revealed once Bag is picked up!)
+        const glbBagHolder = new THREE.Group();
+        glbBagHolder.position.set(0, 0.68, -0.22);
+        glbBagHolder.visible = !!state.tasks.bag;
+        attachTintedBackpackGlb(glbBagHolder, 0.54, eqBag.color, eqBag.accent, { replaceChildren: true, rotY: Math.PI });
+        state.player.group.add(glbBagHolder);
+        state.player.glbBackpack = glbBagHolder;
+        // Cache Mixamo skeleton bones & their bind-pose rotations so we can animate him smoothly even when GLB has 0 baked clips!
+        const bones = {};
+        model.traverse(obj => {
+          if (obj.isBone && obj.name) {
+            const shortName = obj.name.replace(/^mixamorig:?/i, '');
+            bones[shortName] = {
+              bone: obj,
+              rx: obj.rotation.x,
+              ry: obj.rotation.y,
+              rz: obj.rotation.z
+            };
+          }
+        });
+        state.player.glbBones = bones;
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          const mixer = new THREE.AnimationMixer(model);
+          const actions = {};
+          gltf.animations.forEach(rawClip => {
+            const clip = rawClip.clone();
+            // Strip horizontal (X/Z) root-motion translation from Hips so every clip stays 100% centered!
+            clip.tracks.forEach(tr => {
+              if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                const vals = tr.values;
+                const baseX = vals[0];
+                const baseZ = vals[2];
+                for (let vi = 0; vi < vals.length; vi += 3) {
+                  vals[vi] = baseX;
+                  vals[vi + 2] = baseZ;
+                }
+              }
+            });
+            actions[rawClip.name.toLowerCase()] = mixer.clipAction(clip);
+          });
+          const startName = actions.look_around ? 'look_around' : (actions.idle ? 'idle' : Object.keys(actions)[0]);
+          if (actions[startName]) actions[startName].play();
+          state.player.glbMixer = mixer;
+          state.player.glbActions = actions;
+          state.player.glbCurAnim = startName;
+          state.player.glbIdleTimer = 0;
+          state.player.setGlbAnim = (nextName, fade = 0.22) => {
+            if (!actions[nextName] || state.player.glbCurAnim === nextName) return;
+            const prev = actions[state.player.glbCurAnim];
+            const next = actions[nextName];
+            next.reset().fadeIn(fade).play();
+            if (prev) prev.fadeOut(fade);
+            state.player.glbCurAnim = nextName;
+          };
+        }
+      });
+
       state.puppy = createCutePuppy3D();
+      // Drop-in support for real sculpted www/models/puppy.glb (bouncy hop + joyful waddle!)
+      loadGlbAsset('puppy').then(gltf => {
+        if (!gltf || !gltf.scene || !state.puppy || !state.puppy.group) return;
+        const pModel = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(pModel);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = 0.86 / Math.max(0.001, size.y);
+        pModel.scale.setScalar(scale);
+        pModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+        pModel.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            if (obj.material) {
+              const pupUniforms = { uTime: { value: 0 }, uMove: { value: 0 }, uWagSpeed: { value: 14.0 } };
+              state.puppy.glbUniforms = state.puppy.glbUniforms || [];
+              state.puppy.glbUniforms.push(pupUniforms);
+              const fixMat = mat => {
+                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
+                const opts = {
+                  map: mat.map || null,
+                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
+                  roughness: 0.78,
+                  metalness: 0.04,
+                  side: THREE.DoubleSide
+                };
+                if (mat.normalMap) {
+                  opts.normalMap = mat.normalMap;
+                  opts.normalScale = new THREE.Vector2(1.15, 1.15);
+                }
+                const newMat = new THREE.MeshStandardMaterial(opts);
+                // Smooth GPU vertex animation: lively tail wagging + diagonal 4-paw trot stride!
+                newMat.onBeforeCompile = shader => {
+                  shader.uniforms.uTime = pupUniforms.uTime;
+                  shader.uniforms.uMove = pupUniforms.uMove;
+                  shader.uniforms.uWagSpeed = pupUniforms.uWagSpeed;
+                  shader.vertexShader = 'uniform float uTime;\nuniform float uMove;\nuniform float uWagSpeed;\n' + shader.vertexShader;
+                  shader.vertexShader = shader.vertexShader.replace(
+                    '#include <begin_vertex>',
+                    `#include <begin_vertex>
+                    float pawMask = smoothstep(0.32, 0.02, position.y);
+                    float diagPhase = (position.x * position.z >= 0.0) ? 0.0 : 3.14159;
+                    float strideSin = sin(uTime * 16.0 + diagPhase);
+                    float strideLift = max(0.0, cos(uTime * 16.0 + diagPhase));
+                    transformed.x += strideSin * 0.11 * pawMask * uMove;
+                    transformed.y += strideLift * 0.055 * pawMask * uMove;
+                    float tailX = smoothstep(-0.18, -0.34, position.x);
+                    float tailY = smoothstep(0.28, 0.42, position.y);
+                    float tailZ = smoothstep(0.14, 0.05, abs(position.z));
+                    float tailMask = tailX * tailY * tailZ;
+                    transformed.z += sin(uTime * uWagSpeed) * 0.12 * tailMask;`
+                  );
+                };
+                return newMat;
+              };
+              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+            }
+          }
+        });
+        state.puppy.group.children.forEach(ch => {
+          if (state.puppyState && ch === state.puppyState.mouthProp) return;
+          ch.visible = false;
+        });
+        state.puppy.group.add(pModel);
+        state.puppy.glbModel = pModel;
+        state.puppy.glbBaseY = pModel.position.y;
+        // Re-attach the stolen school bag / shoe right in front of puppy.glb's mouth on Levels 3+!
+        if (state.puppyState && state.puppyState.mouthProp) {
+          const mp = state.puppyState.mouthProp;
+          mp.position.set(0, 0.48, 0.40);
+          mp.visible = true;
+          state.puppy.group.add(mp);
+        }
+      });
       const stealMode = levelId >= 3;
-      state.puppyStolenKind = stealMode ? (levelId % 2 === 1 ? 'bag' : 'shoe') : null;
+      state.puppyStolenKind = stealMode ? 'bag' : null;
       let mouthProp = null;
       if (stealMode) {
         mouthProp = createStolenItemProp3D(state.puppyStolenKind, eqBag);
-        mouthProp.position.set(0, -0.08, 0.34);
+        mouthProp.position.set(0, 0.44, 0.36);
         mouthProp.rotation.y = state.puppyStolenKind === 'shoe' ? Math.PI / 2 : 0;
-        state.puppy.head.add(mouthProp);
+        if (state.puppyStolenKind === 'bag') {
+          attachTintedBackpackGlb(mouthProp, 0.42, eqBag.color, eqBag.accent, { replaceChildren: true, yOffset: -0.20, rotY: Math.PI });
+        }
+        state.puppy.group.add(mouthProp);
         if (state.taskMeshes.bag) {
           state.taskMeshes.bag.prop.visible = false;
           state.taskMeshes.bag.x = 0.0;
@@ -3624,7 +5181,7 @@
         }
       }
       state.puppyState = {
-        onBed: !stealMode,
+        onBed: false,
         hopping: false,
         hopT: 0,
         stealing: stealMode,
@@ -3632,10 +5189,10 @@
         path: stealMode ? [9, 10, 11, 8] : [],
         replanTimer: 0,
         mouthProp,
-        x: stealMode ? -2.1 : -4.45,
-        y: stealMode ? 0 : 0.72,
-        z: stealMode ? 1.55 : -4.2,
-        rot: 0.45
+        x: stealMode ? -2.1 : -2.95,
+        y: 0,
+        z: stealMode ? 1.55 : -3.85,
+        rot: 0.25
       };
       state.puppy.group.position.set(state.puppyState.x, state.puppyState.y, state.puppyState.z);
       state.puppy.group.rotation.y = state.puppyState.rot;
@@ -3706,20 +5263,23 @@
       const zEnd = -(cfg.routeLength + 36);
       const totalLen = zStart - zEnd;
 
-      function buildCurvedStrip(innerR, outerR, y, segs, texRepeatLen, mat) {
+      function buildCurvedStrip(innerR, outerR, y, segs, texRepeatLen, mat, dirSign = -1) {
         const positions = [];
         const uvs = [];
         const indices = [];
         const arcLen = (Math.PI / 2) * ((innerR + outerR) * 0.5);
         const vMax = arcLen / texRepeatLen;
+        const cx = dirSign < 0 ? -TURN_RADIUS : TURN_RADIUS;
         for (let i = 0; i <= segs; i++) {
           const frac = i / segs;
           const th = frac * (Math.PI / 2);
           const cosT = Math.cos(th);
           const sinT = Math.sin(th);
-          positions.push(turnCx + innerR * cosT, y, turnCz - innerR * sinT);
+          const xIn  = dirSign < 0 ? (cx + innerR * cosT) : (cx - innerR * cosT);
+          const xOut = dirSign < 0 ? (cx + outerR * cosT) : (cx - outerR * cosT);
+          positions.push(xIn, y, turnCz - innerR * sinT);
           uvs.push(0, frac * vMax);
-          positions.push(turnCx + outerR * cosT, y, turnCz - outerR * sinT);
+          positions.push(xOut, y, turnCz - outerR * sinT);
           uvs.push(1, frac * vMax);
         }
         for (let i = 0; i < segs; i++) {
@@ -3727,7 +5287,8 @@
           const b = a + 1;
           const c = a + 2;
           const d = a + 3;
-          indices.push(a, b, c, b, d, c);
+          if (dirSign < 0) indices.push(a, b, c, b, d, c);
+          else indices.push(a, c, b, b, c, d);
         }
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
@@ -3740,8 +5301,19 @@
       }
 
       // Ground lowered to -0.22 with consistent segment density so it never pokes through hills
+      const streetGroundTex = !isSnow
+        ? (() => {
+            const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+            t.wrapS = THREE.RepeatWrapping;
+            t.wrapT = THREE.RepeatWrapping;
+            t.repeat.set(20, Math.ceil(totalLen / 8));
+            t.anisotropy = 8;
+            t.encoding = THREE.sRGBEncoding;
+            return t;
+          })()
+        : getProceduralTexture('snow', 18, Math.ceil(totalLen / 14));
       const groundMat = new THREE.MeshStandardMaterial({
-        map: getProceduralTexture(isSnow ? 'snow' : 'grass', 18, Math.ceil(totalLen / 14)),
+        map: streetGroundTex,
         roughness: 0.92
       });
       streetGroup.add(buildHillRibbon(160, zStart, zEnd, -0.22, groundMat, 0, Math.ceil(totalLen / 2.2)));
@@ -3763,7 +5335,8 @@
         polygonOffset: true,
         polygonOffsetFactor: -1
       });
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 3.3, TURN_RADIUS + 3.3, 0.01, 32, 12, curveRoadMat));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 3.3, TURN_RADIUS + 3.3, 0.01, 32, 12, curveRoadMat, -1));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 3.3, TURN_RADIUS + 3.3, 0.012, 32, 12, curveRoadMat, 1));
 
       const exitRoadLen = 52;
       const exitRoadMat = new THREE.MeshStandardMaterial({
@@ -3775,7 +5348,14 @@
       exitRoad.rotation.z = Math.PI / 2;
       exitRoad.position.set(turnCx - exitRoadLen / 2, 0.016, turnCz - TURN_RADIUS);
       exitRoad.receiveShadow = true;
-      streetGroup.add(exitRoad);
+      const exitRoadR = exitRoad.clone();
+      exitRoadR.position.set(TURN_RADIUS + exitRoadLen / 2, 0.016, turnCz - TURN_RADIUS);
+      // Seamless center asphalt bridge joining left & right curves across the front of Sunnyvale School!
+      const junctionCap = new THREE.Mesh(new THREE.PlaneGeometry(TURN_RADIUS * 2 + 1.0, 6.6), exitRoadMat);
+      junctionCap.rotation.x = -Math.PI / 2;
+      junctionCap.position.set(0, 0.015, turnCz - TURN_RADIUS);
+      junctionCap.receiveShadow = true;
+      streetGroup.add(exitRoad, exitRoadR, junctionCap);
 
       const dashTex = getProceduralTexture('center_dash', 1, Math.ceil((straightRoadLen - 4) / 5.5));
       const dashMat = new THREE.MeshBasicMaterial({ map: dashTex, transparent: true, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -2 });
@@ -3788,7 +5368,8 @@
         polygonOffsetFactor: -3,
         polygonOffsetUnits: -2
       });
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 0.16, TURN_RADIUS + 0.16, 0.055, 28, 5.5, curveDashMat));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 0.16, TURN_RADIUS + 0.16, 0.055, 28, 5.5, curveDashMat, -1));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 0.16, TURN_RADIUS + 0.16, 0.056, 28, 5.5, curveDashMat, 1));
 
       const exitDashMat = new THREE.MeshBasicMaterial({
         map: getProceduralTexture('center_dash', 1, Math.ceil(exitRoadLen / 5.5)),
@@ -3801,7 +5382,9 @@
       exitDash.rotation.x = -Math.PI / 2;
       exitDash.rotation.z = Math.PI / 2;
       exitDash.position.set(turnCx - exitRoadLen / 2, 0.06, turnCz - TURN_RADIUS);
-      streetGroup.add(exitDash);
+      const exitDashR = exitDash.clone();
+      exitDashR.position.set(TURN_RADIUS + exitRoadLen / 2, 0.06, turnCz - TURN_RADIUS);
+      streetGroup.add(exitDash, exitDashR);
 
       const paveMat = new THREE.MeshStandardMaterial({
         map: getProceduralTexture('pavement', 1, Math.ceil(straightRoadLen / 10)),
@@ -3815,8 +5398,9 @@
       });
       streetGroup.add(buildHillRibbon(2.4, zStart, turnStartZ, 0.14, paveMat, -4.5, roadSegs));
       streetGroup.add(buildHillRibbon(2.4, zStart, turnStartZ, 0.14, paveMat, 4.5, roadSegs));
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 5.7, TURN_RADIUS - 3.3, 0.14, 24, 10, curvePaveMat));
-      streetGroup.add(buildCurvedStrip(TURN_RADIUS + 3.3, TURN_RADIUS + 5.7, 0.14, 28, 10, curvePaveMat));
+      // Inner curved sidewalks wrap cleanly around both left & right T-junction corners without crossing asphalt!
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 5.7, TURN_RADIUS - 3.3, 0.14, 24, 10, curvePaveMat, -1));
+      streetGroup.add(buildCurvedStrip(TURN_RADIUS - 5.7, TURN_RADIUS - 3.3, 0.14, 24, 10, curvePaveMat, 1));
 
       const exitPaveMat = new THREE.MeshStandardMaterial({
         map: getProceduralTexture('pavement', 1, Math.ceil(exitRoadLen / 10)),
@@ -3827,41 +5411,175 @@
       innerExitPave.rotation.z = Math.PI / 2;
       innerExitPave.position.set(turnCx - exitRoadLen / 2, 0.14, turnCz - TURN_RADIUS + 4.5);
       innerExitPave.receiveShadow = true;
-      const outerExitPave = innerExitPave.clone();
-      outerExitPave.position.z = turnCz - TURN_RADIUS - 4.5;
-      streetGroup.add(innerExitPave, outerExitPave);
+      const innerExitPaveR = innerExitPave.clone();
+      innerExitPaveR.position.set(TURN_RADIUS + exitRoadLen / 2, 0.14, turnCz - TURN_RADIUS + 4.5);
+      // Continuous far-side sidewalk running cleanly across the entire school front from left road to right road!
+      const fullTopPaveLen = exitRoadLen * 2 + TURN_RADIUS * 2;
+      const fullTopPave = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.4, fullTopPaveLen),
+        new THREE.MeshStandardMaterial({ map: getProceduralTexture('pavement', 1, Math.ceil(fullTopPaveLen / 10)), roughness: 0.82 })
+      );
+      fullTopPave.rotation.x = -Math.PI / 2;
+      fullTopPave.rotation.z = Math.PI / 2;
+      fullTopPave.position.set(0, 0.14, turnCz - TURN_RADIUS - 4.5);
+      fullTopPave.receiveShadow = true;
+      streetGroup.add(innerExitPave, innerExitPaveR, fullTopPave);
 
-      const houseColors = [0xfef3c7, 0xfecdd3, 0xdbeafe, 0xdcfce7, 0xffedd5];
-      const roofColors = [0x991b1b, 0x334155, 0x92400e, 0x1e3a8a];
+      const houseColors = state.conceptA
+        ? [0xe06d53, 0x4e89ae, 0xf5ecd7, 0x81b29a, 0xf2cc8f]
+        : [0xfef3c7, 0xfecdd3, 0xdbeafe, 0xdcfce7, 0xffedd5];
+      const roofColors = state.conceptA
+        ? [0xb94a3e, 0x3b4d63, 0x7c5338, 0x2d4a6e]
+        : [0x991b1b, 0x334155, 0x92400e, 0x1e3a8a];
       const lampPostMat = makeMat(0x1e293b, 0.5, 0.4);
       const lampGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const whiteTrimMat = makeMat(0xf8fafc, 0.65, 0.04);
+      const hedgeGreenMat = makeMat(0x16a34a, 0.82, 0.02);
+      const flowerBoxCols = [0xf43f5e, 0xfacc15, 0xf97316, 0xa855f7, 0xec4899];
+
       for (let z = -12; z > turnStartZ + 8; z -= 14) {
         const y = getRoadHeight(z);
         [-1, 1].forEach((side, sIdx) => {
           const seed = Math.abs(Math.floor(z)) + sIdx * 7;
           if (seed % 3 !== 0) {
             const hGrp = new THREE.Group();
-            const hBody = new THREE.Mesh(new THREE.BoxGeometry(6.2, 4.4, 7.2), makeMat(houseColors[seed % houseColors.length], 0.8, 0.02));
-            hBody.position.y = 2.2; hBody.castShadow = true;
-            const hRoof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 2.5, 4), makeMat(isSnow ? 0xe2e8f0 : roofColors[seed % roofColors.length], 0.75, 0.04));
-            hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 5.65;
-            const win = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.2, 1.5), makeGlossyMat(0xbae6fd, 0.15, 0.5));
-            win.position.set(-side * 3.16, 2.7, -1.3);
-            const win2 = win.clone();
-            win2.position.z = 1.4;
-            const door = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.9, 1.0), makeMat(roofColors[(seed + 1) % roofColors.length], 0.7));
-            door.position.set(-side * 3.16, 0.95, 0.05);
-            hGrp.add(hBody, hRoof, win, win2, door);
-            hGrp.position.set(side * 10.2, y - 0.2, z);
+            const wallCol = houseColors[seed % houseColors.length];
+            const roofCol = isSnow ? 0xe2e8f0 : roofColors[seed % roofColors.length];
+            const shutterCol = roofColors[(seed + 1) % roofColors.length];
+            const wallMat = makeMat(wallCol, 0.76, 0.02);
+            const roofMat = makeMat(roofCol, 0.70, 0.04);
+            const shutterMat = makeMat(shutterCol, 0.66, 0.04);
+            const glassMat = makeGlossyMat(0x93c5fd, 0.12, 0.55);
+            const stoneMat = makeMat(0x94a3b8, 0.86, 0.04);
+
+            // Grounded stone foundation + main two-story house body + crisp white corner trim
+            const foundation = new THREE.Mesh(new THREE.BoxGeometry(6.42, 0.42, 7.42), stoneMat);
+            foundation.position.y = 0.21;
+            const hBody = new THREE.Mesh(new THREE.BoxGeometry(6.2, 4.35, 7.2), wallMat);
+            hBody.position.y = 2.52; hBody.castShadow = true; hBody.receiveShadow = true;
+            // White fascia / eave cornice trim under the roofline
+            const eaveTrim = new THREE.Mesh(new THREE.BoxGeometry(6.62, 0.22, 7.62), whiteTrimMat);
+            eaveTrim.position.y = 4.68;
+            // Crisp white corner boards
+            [[-3.08, -3.58], [3.08, -3.58], [-3.08, 3.58], [3.08, 3.58]].forEach(([cx, cz]) => {
+              const corner = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.35, 0.18), whiteTrimMat);
+              corner.position.set(cx, 2.52, cz);
+              hGrp.add(corner);
+            });
+
+            // Clean pitched hip roof + cozy front dormer window facing the street
+            const hRoof = new THREE.Mesh(new THREE.ConeGeometry(5.75, 2.55, 4), roofMat);
+            hRoof.rotation.y = Math.PI / 4; hRoof.position.y = 5.95; hRoof.castShadow = true;
+            const dormerBox = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.05, 1.5), wallMat);
+            dormerBox.position.set(-side * 1.95, 5.25, 0.05);
+            const dormerRoof = new THREE.Mesh(new THREE.ConeGeometry(1.22, 0.65, 4), roofMat);
+            dormerRoof.rotation.y = Math.PI / 4;
+            dormerRoof.position.set(-side * 1.95, 6.08, 0.05);
+            const dormerFrame = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.72, 0.88), whiteTrimMat);
+            dormerFrame.position.set(-side * 2.66, 5.25, 0.05);
+            const dormerGlass = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.56, 0.72), glassMat);
+            dormerGlass.position.set(-side * 2.68, 5.25, 0.05);
+
+            // Brick chimney with crisp stone cap
+            const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.88, 2.2, 0.88), makeMat(0xb45309, 0.85));
+            chimney.position.set(side * 1.4, 5.85, -1.85);
+            const chimCap = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.18, 1.04), whiteTrimMat);
+            chimCap.position.set(side * 1.4, 7.0, -1.85);
+
+            // Framed wooden front door with white doorframe, brass handle & covered porch
+            const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.08, 1.22), whiteTrimMat);
+            doorFrame.position.set(-side * 3.12, 1.42, 0.05);
+            const door = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.92, 1.02), shutterMat);
+            door.position.set(-side * 3.16, 1.36, 0.05);
+            const knob = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), makeGlossyMat(0xfacc15, 0.2, 0.8));
+            knob.position.set(-side * 3.28, 1.32, 0.36);
+
+            const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.16, 3.55), roofMat);
+            porchRoof.position.set(-side * 3.84, 2.62, 0.05);
+            porchRoof.rotation.z = side * 0.14;
+            const porchTrim = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.08, 3.6), whiteTrimMat);
+            porchTrim.position.set(-side * 3.84, 2.52, 0.05);
+            porchTrim.rotation.z = side * 0.14;
+            const porchDeck = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.32, 3.45), stoneMat);
+            porchDeck.position.set(-side * 3.82, 0.16, 0.05);
+            const porchStep = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 1.55), stoneMat);
+            porchStep.position.set(-side * 4.82, 0.08, 0.05);
+            [-1.52, 1.62].forEach(pz => {
+              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 2.25, 8), whiteTrimMat);
+              col.position.set(-side * 4.46, 1.42, pz);
+              hGrp.add(col);
+            });
+
+            // Helper to build crisp framed windows with shutters, cross muntins & blooming flower boxes
+            const addWindow = (wx, wy, wz, alongZ, withBox) => {
+              const wg = new THREE.Group();
+              const frame = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.18 : 1.48, 1.28, alongZ ? 1.48 : 0.18), whiteTrimMat);
+              const pane = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.22 : 1.28, 1.08, alongZ ? 1.28 : 0.22), glassMat);
+              const vBar = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.26 : 0.08, 1.12, alongZ ? 0.08 : 0.26), whiteTrimMat);
+              const hBar = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.26 : 1.32, 0.08, alongZ ? 1.32 : 0.26), whiteTrimMat);
+              wg.add(frame, pane, vBar, hBar);
+              // Colored wooden shutters flanking each window
+              [-0.92, 0.92].forEach(so => {
+                const sh = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.16 : 0.32, 1.22, alongZ ? 0.32 : 0.16), shutterMat);
+                if (alongZ) sh.position.z = so; else sh.position.x = so;
+                wg.add(sh);
+              });
+              if (withBox) {
+                const fBox = new THREE.Mesh(new THREE.BoxGeometry(alongZ ? 0.34 : 1.52, 0.22, alongZ ? 1.52 : 0.34), makeMat(0x92400e, 0.82));
+                fBox.position.set(alongZ ? -side * 0.1 : 0, -0.70, alongZ ? 0 : 0.1);
+                wg.add(fBox);
+                for (let fl = 0; fl < 4; fl++) {
+                  const flm = new THREE.Mesh(new THREE.SphereGeometry(0.11, 7, 6), makeMat(flowerBoxCols[(seed + fl) % flowerBoxCols.length], 0.55));
+                  const off = -0.48 + fl * 0.32;
+                  flm.position.set(alongZ ? -side * 0.14 : off, -0.52, alongZ ? off : 0.14);
+                  wg.add(flm);
+                }
+              }
+              wg.position.set(wx, wy, wz);
+              hGrp.add(wg);
+            };
+            // Front street-facing windows (2 downstairs, 2 upstairs)
+            [-2.05, 2.15].forEach(wz => {
+              addWindow(-side * 3.12, 1.72, wz, true, true);
+              addWindow(-side * 3.12, 3.55, wz, true, false);
+            });
+            // Side wall windows facing the approaching bike camera (+Z) so houses look detailed as you ride up!
+            [-1.35, 1.35].forEach(wx => {
+              addWindow(wx, 1.72, 3.62, false, true);
+              addWindow(wx, 3.55, 3.62, false, false);
+            });
+
+            // White picket fence or trimmed green hedge + stone front walkway!
+            if (seed % 2 === 0) {
+              const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.09, 7.0), whiteTrimMat);
+              rail.position.set(-side * 4.95, 0.54, 0);
+              hGrp.add(rail);
+              for (let fz = -3.2; fz <= 3.25; fz += 0.54) {
+                if (Math.abs(fz) < 0.85) continue;
+                const pk = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.80, 0.14), whiteTrimMat);
+                pk.position.set(-side * 4.95, 0.40, fz);
+                hGrp.add(pk);
+              }
+            } else {
+              [-2.15, 2.25].forEach(hz => {
+                const hedge = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.72, 2.45), hedgeGreenMat);
+                hedge.position.set(-side * 4.95, 0.36, hz);
+                hGrp.add(hedge);
+              });
+            }
+
+            hGrp.add(foundation, hBody, eaveTrim, hRoof, dormerBox, dormerRoof, dormerFrame, dormerGlass, chimney, chimCap, doorFrame, door, knob, porchRoof, porchTrim, porchDeck, porchStep);
+            hGrp.position.set(side * 10.6, y - 0.18, z);
             streetGroup.add(hGrp);
           } else {
-            const tr = createTreeProp(seed, isSnow);
-            tr.position.set(side * 8.4, y - 0.18, z);
-            tr.scale.setScalar(1.25);
+            const treeSeed = Math.floor(Math.random() * 1000);
+            const tr = createTreeProp(treeSeed, isSnow);
+            tr.position.set(side * (8.1 + Math.random() * 1.1), y - 0.18, z + (Math.random() - 0.5) * 1.4);
+            tr.scale.setScalar(1.08 + Math.random() * 0.34);
             streetGroup.add(tr);
           }
 
-          // Cozy street lamps lining the sidewalk edges
+          // Cozy street lamps (+ mailboxes in Concept A!) lining the sidewalk edges
           if (Math.abs(Math.floor(z)) % 28 === 12) {
             const lamp = new THREE.Group();
             const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.8, 8), lampPostMat);
@@ -3873,18 +5591,38 @@
             lamp.add(pole, arm, globe);
             lamp.position.set(side * 5.85, y + 0.1, z + 5);
             streetGroup.add(lamp);
+
+            if (state.conceptA) {
+              const mbGrp = new THREE.Group();
+              const mbP = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.95, 0.1), makeMat(0x78350f, 0.8));
+              mbP.position.y = 0.47;
+              const mbB = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.46), makeMat(side > 0 ? 0xf8fafc : 0x3b82f6, 0.5));
+              mbB.position.y = 1.0;
+              const mbFlag = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.16, 0.08), makeMat(0xef4444, 0.5));
+              mbFlag.position.set(side * 0.16, 1.06, 0.05);
+              mbGrp.add(mbP, mbB, mbFlag);
+              mbGrp.position.set(side * 6.05, y + 0.12, z - 2.2);
+              streetGroup.add(mbGrp);
+            }
           }
         });
       }
 
-      [-18, -28, -38].forEach((tx, idx) => {
+      // Keep trees completely outside the left bus carpark (x in [-26, -11]) and frame both left & right school exit roads!
+      [-31, -40, -49].forEach((tx, idx) => {
         const tr1 = createTreeProp(idx + 2, isSnow);
         tr1.position.set(tx, -0.18, turnCz - TURN_RADIUS - 8.2);
         tr1.scale.setScalar(1.2);
         const tr2 = createTreeProp(idx + 5, isSnow);
-        tr2.position.set(tx - 4, -0.18, turnCz - TURN_RADIUS + 8.6);
+        tr2.position.set(tx + 9, -0.18, turnCz - TURN_RADIUS + 8.6);
         tr2.scale.setScalar(1.15);
         streetGroup.add(tr1, tr2);
+      });
+      [18, 28, 38].forEach((tx, idx) => {
+        const trR = createTreeProp(idx + 3, isSnow);
+        trR.position.set(tx, -0.18, turnCz - TURN_RADIUS + 8.6);
+        trR.scale.setScalar(1.18);
+        streetGroup.add(trR);
       });
 
       const rampTex = getProceduralTexture('ramp_arrow', 1, 1);
@@ -3930,13 +5668,56 @@
         const iceMat = new THREE.MeshStandardMaterial({
           color: 0xbae6fd,
           roughness: 0.04,
-          metalness: 0.45,
+          metalness: 0.42,
           transparent: true,
           opacity: 0.88,
+          polygonOffset: true,
+          polygonOffsetFactor: -4,
+          polygonOffsetUnits: -3
+        });
+        const iceRimMat = new THREE.MeshStandardMaterial({
+          color: 0xf0f9ff,
+          roughness: 0.25,
+          metalness: 0.1,
+          transparent: true,
+          opacity: 0.78,
           polygonOffset: true,
           polygonOffsetFactor: -3,
           polygonOffsetUnits: -2
         });
+        const iceGlintMat = new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.55,
+          polygonOffset: true,
+          polygonOffsetFactor: -5,
+          polygonOffsetUnits: -4
+        });
+        function makeOrganicIceGeo(rx, rz, seedVal, shrink, worldZ, baseY) {
+          const pts = [];
+          const steps = 28;
+          for (let s = 0; s < steps; s++) {
+            const a = (s / steps) * Math.PI * 2;
+            const wobble =
+              1.0 +
+              0.16 * Math.sin(a * 3.0 + seedVal * 1.7) +
+              0.10 * Math.cos(a * 5.0 - seedVal * 2.3) +
+              0.06 * Math.sin(a * 2.0 + seedVal * 0.9);
+            pts.push(new THREE.Vector2(Math.cos(a) * rx * wobble * shrink, Math.sin(a) * rz * wobble * shrink));
+          }
+          const shape = new THREE.Shape(pts);
+          const geo = new THREE.ShapeGeometry(shape, 18);
+          geo.rotateX(-Math.PI / 2);
+          // Conform every vertex directly to the exact road hill curve so no asphalt or center dashes ever poke through!
+          const posAttr = geo.attributes.position;
+          for (let vi = 0; vi < posAttr.count; vi++) {
+            const vz = posAttr.getZ(vi);
+            posAttr.setY(vi, getRoadHeight(worldZ + vz) - baseY);
+          }
+          posAttr.needsUpdate = true;
+          geo.computeVertexNormals();
+          return geo;
+        }
         const signPostMat = makeGlossyMat(0x64748b, 0.35, 0.65);
         const signBackMat = makeMat(0x1e293b, 0.6, 0.2);
         const iceSignFaceMat = new THREE.MeshBasicMaterial({
@@ -3950,8 +5731,18 @@
           if (rampZones.some(r => Math.abs(r.z - pz) < 6.5)) continue;
           const laneIdx = (i % 2 === 0) ? 2 : 1;
           const px = LANES[laneIdx];
-          const iceMesh = buildHillRibbon(2.5, pz + 2.2, pz - 2.2, 0.05, iceMat, px, 6);
-          streetGroup.add(iceMesh);
+          const py = getRoadHeight(pz);
+          const iceGrp = new THREE.Group();
+          const rimMesh = new THREE.Mesh(makeOrganicIceGeo(1.48, 2.38, i + 1, 1.0, pz, py), iceRimMat);
+          rimMesh.position.y = 0.075;
+          const coreMesh = new THREE.Mesh(makeOrganicIceGeo(1.48, 2.38, i + 1, 0.87, pz, py), iceMat);
+          coreMesh.position.y = 0.088;
+          const miniZ = pz + 1.35;
+          const miniPuddle = new THREE.Mesh(makeOrganicIceGeo(0.42, 0.56, i + 7, 1.0, miniZ, py), iceMat);
+          miniPuddle.position.set(laneIdx === 2 ? -1.15 : 1.15, 0.084, 1.35);
+          iceGrp.add(rimMesh, coreMesh, miniPuddle);
+          iceGrp.position.set(px, py, pz);
+          streetGroup.add(iceGrp);
           state.puddles.push({ x: px, z: pz, halfW: 1.25, halfL: 2.1, isIce: true });
 
           // "WARNING ICE!" road sign on the pavement edge right beside the ice patch
@@ -4094,35 +5885,89 @@
       });
 
       const brickMat = new THREE.MeshStandardMaterial({ map: getProceduralTexture('brick', 4, 2), roughness: 0.85 });
+      const schoolTrimMat = makeMat(0xf8fafc, 0.62, 0.05);
+      const schoolStoneMat = makeMat(0xcbd5e1, 0.78, 0.05);
+      const schoolRoofMat = makeMat(isSnow ? 0xe2e8f0 : 0x1e3a8a, 0.62, 0.08);
+      const schoolDarkRoofMat = makeMat(isSnow ? 0xf1f5f9 : 0x1e293b, 0.68, 0.08);
+      const schoolGoldMat = makeGlossyMat(0xfacc15, 0.22, 0.75);
+      const schoolDoorMat = makeMat(0x1d4ed8, 0.55, 0.1);
+      const schoolWinMat = makeGlossyMat(0x93c5fd, 0.14, 0.55);
+      const schoolWarmWinMat = makeGlossyMat(0xfef08a, 0.18, 0.35);
+
       const schoolGrp = new THREE.Group();
       schoolGrp.position.set(0, finishY + 0.18, finishZ - 9.2);
 
-      const mainHall = new THREE.Mesh(new THREE.BoxGeometry(18, 6.8, 7.5), brickMat);
-      mainHall.position.y = 3.4; mainHall.castShadow = true;
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.65, 8.2), makeMat(isSnow ? 0xe2e8f0 : 0x1e293b, 0.7, 0.1));
-      roof.position.y = 7.13;
-      const tower = new THREE.Mesh(new THREE.BoxGeometry(3.8, 3.2, 3.8), brickMat);
-      tower.position.set(0, 9.05, 0.5);
-      const spire = new THREE.Mesh(new THREE.ConeGeometry(2.9, 2.8, 4), makeMat(isSnow ? 0xf8fafc : 0x1e3a8a, 0.6, 0.1));
-      spire.rotation.y = Math.PI / 4; spire.position.set(0, 12.05, 0.5);
+      // ---- GRAND MAIN SCHOOL HALL ----
+      const mainBase = new THREE.Mesh(new THREE.BoxGeometry(18.5, 0.75, 8.0), schoolStoneMat);
+      mainBase.position.y = 0.375;
+      const mainHall = new THREE.Mesh(new THREE.BoxGeometry(18, 7.0, 7.6), brickMat);
+      mainHall.position.y = 3.85; mainHall.castShadow = true; mainHall.receiveShadow = true;
+      const cornice = new THREE.Mesh(new THREE.BoxGeometry(18.7, 0.38, 8.2), schoolTrimMat);
+      cornice.position.y = 7.36;
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(19.0, 0.62, 8.4), schoolDarkRoofMat);
+      roof.position.y = 7.82;
+      // Crisp white corner pilasters on main hall
+      [-8.95, 8.95].forEach(px => {
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.45, 7.0, 7.85), schoolTrimMat);
+        pil.position.set(px, 3.85, 0);
+        schoolGrp.add(pil);
+      });
 
-      // 3D clock rim + well-separated clock face & hands (zero distant z-fighting)
-      const clockRim = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.22, 20), makeMat(0x1e3a8a, 0.5, 0.2));
+      // ---- DETAILED CLOCK TOWER & SPIRE ----
+      const towerBase = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.55, 4.4), schoolTrimMat);
+      towerBase.position.set(0, 8.25, 0.4);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(4.0, 3.6, 4.0), brickMat);
+      tower.position.set(0, 10.25, 0.4); tower.castShadow = true;
+      const towerTrim = new THREE.Mesh(new THREE.BoxGeometry(4.35, 0.32, 4.35), schoolTrimMat);
+      towerTrim.position.set(0, 12.15, 0.4);
+      const spire = new THREE.Mesh(new THREE.ConeGeometry(3.1, 3.2, 4), schoolRoofMat);
+      spire.rotation.y = Math.PI / 4; spire.position.set(0, 13.85, 0.4);
+      const spireFinial = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), schoolGoldMat);
+      spireFinial.position.set(0, 15.55, 0.4);
+
+      // 3D golden-rimmed clock + hands
+      const clockRim = new THREE.Mesh(new THREE.CylinderGeometry(1.26, 1.26, 0.24, 24), schoolGoldMat);
       clockRim.rotation.x = Math.PI / 2;
-      clockRim.position.set(0, 9.15, 2.48);
-      const clockFace = new THREE.Mesh(new THREE.CircleGeometry(1.06, 20), makeMat(0xffffff, 0.3, 0.05));
-      clockFace.position.set(0, 9.15, 2.61);
-      const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.72, 0.08), makeMat(0x0f172a, 0.5, 0.1));
-      hand1.position.set(0, 9.41, 2.68);
-      const hand2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.08), makeMat(0x0f172a, 0.5, 0.1));
-      hand2.position.set(0.22, 9.15, 2.68);
+      clockRim.position.set(0, 10.25, 2.48);
+      const clockFace = new THREE.Mesh(new THREE.CircleGeometry(1.10, 24), makeMat(0xffffff, 0.3, 0.05));
+      clockFace.position.set(0, 10.25, 2.62);
+      const hand1 = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.74, 0.08), makeMat(0x0f172a, 0.5, 0.1));
+      hand1.position.set(0, 10.52, 2.69);
+      const hand2 = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.11, 0.08), makeMat(0x0f172a, 0.5, 0.1));
+      hand2.position.set(0.23, 10.25, 2.69);
 
-      const doorway = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.4, 0.5), makeMat(0x0f172a, 0.9, 0.02));
-      doorway.position.set(0, 1.7, 3.72);
+      // ---- GRAND FRONT ENTRANCE PORTICO, COLUMNS, STEPS & DOUBLE DOORS ----
+      const porticoSteps = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.42, 2.1), schoolStoneMat);
+      porticoSteps.position.set(0, 0.21, 4.65);
+      const porticoRoof = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.36, 2.2), schoolTrimMat);
+      porticoRoof.position.set(0, 4.18, 4.65);
+      const pediment = new THREE.Mesh(new THREE.ConeGeometry(3.8, 1.35, 3), schoolRoofMat);
+      pediment.rotation.y = Math.PI / 6;
+      pediment.scale.set(1.25, 1.0, 0.35);
+      pediment.position.set(0, 4.95, 4.65);
+      [-2.85, -1.65, 1.65, 2.85].forEach(cx => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.22, 3.75, 12), schoolTrimMat);
+        col.position.set(cx, 2.25, 5.45);
+        col.castShadow = true;
+        schoolGrp.add(col);
+      });
+      const doorway = new THREE.Mesh(new THREE.BoxGeometry(3.1, 3.35, 0.35), schoolTrimMat);
+      doorway.position.set(0, 1.95, 3.82);
+      [-0.72, 0.72].forEach(dx => {
+        const dLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.32, 3.05, 0.40), schoolDoorMat);
+        dLeaf.position.set(dx, 1.85, 3.86);
+        const dGlass = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.15, 0.44), schoolWinMat);
+        dGlass.position.set(dx, 2.48, 3.87);
+        const dHandle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.36, 0.12), schoolGoldMat);
+        dHandle.position.set(dx * 0.22, 1.72, 4.10);
+        schoolGrp.add(dLeaf, dGlass, dHandle);
+      });
 
       // 3D signboard frame + proud sign face (completely eliminates school sign flashing!)
-      const signBack = new THREE.Mesh(new THREE.BoxGeometry(7.55, 1.95, 0.28), makeMat(0x1e3a8a, 0.6, 0.15));
-      signBack.position.set(0, 5.2, 3.92);
+      const signBack = new THREE.Mesh(new THREE.BoxGeometry(7.65, 1.95, 0.30), makeMat(0x1e3a8a, 0.55, 0.15));
+      signBack.position.set(0, 5.95, 3.94);
+      const signBorder = new THREE.Mesh(new THREE.BoxGeometry(7.90, 2.18, 0.24), schoolGoldMat);
+      signBorder.position.set(0, 5.95, 3.90);
       const signMesh = new THREE.Mesh(
         new THREE.PlaneGeometry(7.2, 1.7),
         new THREE.MeshBasicMaterial({
@@ -4132,19 +5977,120 @@
           polygonOffsetUnits: -4
         })
       );
-      signMesh.position.set(0, 5.2, 4.10);
+      signMesh.position.set(0, 5.95, 4.13);
 
-      // 3D framed school windows instead of coplanar flat planes
-      const winGlassMat = makeGlossyMat(0xfef08a, 0.2, 0.3);
-      [-6.2, -3.6, 3.6, 6.2].forEach(wx => {
-        [2.2, 4.8].forEach(wy => {
-          const w = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.4, 0.22), winGlassMat);
-          w.position.set(wx, wy, 3.88);
-          schoolGrp.add(w);
-        });
+      // Helper for crisp multi-pane framed school windows with white sills & stone lintels
+      const addSchoolWindow = (wx, wy, wz, warm = false, wWidth = 1.65, wHeight = 1.65) => {
+        const wg = new THREE.Group();
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.22, wHeight + 0.22, 0.18), schoolTrimMat);
+        const pane = new THREE.Mesh(new THREE.BoxGeometry(wWidth, wHeight, 0.22), warm ? schoolWarmWinMat : schoolWinMat);
+        const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.10, wHeight + 0.04, 0.26), schoolTrimMat);
+        const hBar = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.04, 0.10, 0.26), schoolTrimMat);
+        const sill = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.16, 0.32), schoolStoneMat);
+        sill.position.y = -wHeight * 0.5 - 0.14;
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(wWidth + 0.42, 0.20, 0.28), schoolStoneMat);
+        lintel.position.y = wHeight * 0.5 + 0.15;
+        wg.add(frame, pane, vBar, hBar, sill, lintel);
+        wg.position.set(wx, wy, wz);
+        schoolGrp.add(wg);
+      };
+
+      [-6.8, -4.4, 4.4, 6.8].forEach((wx, idx) => {
+        addSchoolWindow(wx, 2.35, 3.84, idx % 2 === 0);
+        addSchoolWindow(wx, 5.15, 3.84, idx % 2 === 1);
       });
 
-      schoolGrp.add(mainHall, roof, tower, spire, clockRim, clockFace, hand1, hand2, doorway, signBack, signMesh);
+      // ---- GRAND EXTENDED RIGHT-SIDE SCHOOL WING (2-Story Classroom & Gym Wing!) ----
+      const rightWingX = 16.8;
+      const rightWingZ = 1.1;
+      const rwBase = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.75, 9.2), schoolStoneMat);
+      rwBase.position.set(rightWingX, 0.375, rightWingZ);
+      const rwBody = new THREE.Mesh(new THREE.BoxGeometry(16.2, 6.2, 8.8), brickMat);
+      rwBody.position.set(rightWingX, 3.45, rightWingZ);
+      rwBody.castShadow = true; rwBody.receiveShadow = true;
+      const rwCornice = new THREE.Mesh(new THREE.BoxGeometry(16.8, 0.36, 9.3), schoolTrimMat);
+      rwCornice.position.set(rightWingX, 6.62, rightWingZ);
+      // Pitched hipped roof over the expanded right wing + rooftop skylight!
+      const rwRoof = new THREE.Mesh(new THREE.BoxGeometry(16.9, 0.55, 9.4), schoolDarkRoofMat);
+      rwRoof.position.set(rightWingX, 7.05, rightWingZ);
+      const rwPitch = new THREE.Mesh(new THREE.ConeGeometry(8.8, 2.6, 4), schoolRoofMat);
+      rwPitch.rotation.y = Math.PI / 4;
+      rwPitch.scale.set(1.38, 1.0, 0.74);
+      rwPitch.position.set(rightWingX, 8.55, rightWingZ);
+      const rwSkylight = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.55, 1.8), schoolWinMat);
+      rwSkylight.position.set(rightWingX, 9.45, rightWingZ);
+      const rwChimney = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.8, 1.1), brickMat);
+      rwChimney.position.set(rightWingX + 5.6, 8.3, rightWingZ - 2.2);
+      const rwChimCap = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.22, 1.32), schoolTrimMat);
+      rwChimCap.position.set(rightWingX + 5.6, 9.76, rightWingZ - 2.2);
+      // White corner pilaster on far-right edge
+      const rwPil = new THREE.Mesh(new THREE.BoxGeometry(0.45, 6.2, 9.0), schoolTrimMat);
+      rwPil.position.set(rightWingX + 8.05, 3.45, rightWingZ);
+
+      // 5 bays of crisp multi-pane windows across both floors of the extended right wing!
+      [10.8, 13.6, 16.8, 20.0, 22.8].forEach((wx, idx) => {
+        if (idx === 2) {
+          // Side campus entrance door with canopy in the center of the right wing
+          const sideDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.35, 2.85, 0.30), schoolTrimMat);
+          sideDoorFrame.position.set(wx, 1.75, rightWingZ + 4.42);
+          const sideDoor = new THREE.Mesh(new THREE.BoxGeometry(1.95, 2.55, 0.36), schoolDoorMat);
+          sideDoor.position.set(wx, 1.65, rightWingZ + 4.46);
+          const sideAwning = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.26, 1.35), schoolRoofMat);
+          sideAwning.position.set(wx, 3.32, rightWingZ + 4.95);
+          sideAwning.rotation.x = 0.18;
+          schoolGrp.add(sideDoorFrame, sideDoor, sideAwning);
+        } else {
+          addSchoolWindow(wx, 2.20, rightWingZ + 4.44, idx % 2 === 1, 1.55, 1.55);
+        }
+        addSchoolWindow(wx, 4.85, rightWingZ + 4.44, idx % 2 === 0, 1.55, 1.55);
+      });
+
+      // Trimmed green hedges & bright flower planters along the right wing front!
+      [11.8, 21.8].forEach(hx => {
+        const hedge = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.95, 1.05), makeMat(0x16a34a, 0.82, 0.02));
+        hedge.position.set(hx, 0.48, rightWingZ + 5.15);
+        schoolGrp.add(hedge);
+      });
+
+      // Tall silver flagpole with waving blue & gold school flag on the right front lawn!
+      const flagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 9.2, 10), makeGlossyMat(0xe2e8f0, 0.2, 0.85));
+      flagPole.position.set(8.6, 4.6, 7.6);
+      const poleBall = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), schoolGoldMat);
+      poleBall.position.set(8.6, 9.3, 7.6);
+      const schoolFlag = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.15, 0.06), schoolDoorMat);
+      schoolFlag.position.set(9.7, 8.45, 7.6);
+      const flagStripe = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.28, 0.08), schoolGoldMat);
+      flagStripe.position.set(9.7, 8.45, 7.6);
+
+      schoolGrp.add(
+        mainBase, mainHall, cornice, roof,
+        towerBase, tower, towerTrim, spire, spireFinial,
+        clockRim, clockFace, hand1, hand2,
+        porticoSteps, porticoRoof, pediment, doorway,
+        signBorder, signBack, signMesh,
+        rwBase, rwBody, rwCornice, rwRoof, rwPitch, rwSkylight, rwChimney, rwChimCap, rwPil,
+        flagPole, poleBall, schoolFlag, flagStripe
+      );
+      if (state.conceptA) {
+        // Concept A School details: festive triangular bunting flags from the clocktower & brick entrance gate pillars!
+        const buntingCols = [0xfacc15, 0x38bdf8, 0xef4444, 0xf97316, 0x22c55e];
+        [-1, 1].forEach(side => {
+          for (let bf = 0; bf < 7; bf++) {
+            const u = (bf + 0.5) / 7;
+            const bx = side * (2.1 + u * 6.8);
+            const by = 9.0 - Math.sin(u * Math.PI) * 1.15 - u * 1.2;
+            const flag = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.62, 3), makeMat(buntingCols[bf % buntingCols.length], 0.5));
+            flag.rotation.z = Math.PI;
+            flag.position.set(bx, by, 4.25);
+            schoolGrp.add(flag);
+          }
+          const gatePillar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.1, 1.1), brickMat);
+          gatePillar.position.set(side * 4.4, 1.55, 8.2);
+          const gateCap = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.28, 1.3), schoolTrimMat);
+          gateCap.position.set(side * 4.4, 3.22, 8.2);
+          schoolGrp.add(gatePillar, gateCap);
+        });
+      }
       streetGroup.add(schoolGrp);
 
       // ---- SCHOOL BUS CARPARK TO THE LEFT OF SUNNYVALE SCHOOL (with parked yellow school buses!) ----
@@ -4190,28 +6136,45 @@
       streetGroup.add(star);
       state.schoolStar = star;
 
-      const friendSpecs = [
-        { x: -2.4, z: finishZ + 1.4, rot: 0.45, hair: { style: 'ponytail', color: 0x9a3412 }, bag: 0xec4899 },
-        { x: -3.2, z: finishZ - 0.8, rot: 0.32, hair: { style: 'spiky', color: 0xeab308 }, bag: 0x22c55e },
-        { x: 2.4,  z: finishZ + 1.4, rot: -0.45, hair: { style: 'buns', color: 0x1e293b }, bag: 0xa855f7 },
-        { x: 3.2,  z: finishZ - 0.8, rot: -0.32, hair: { style: 'short', color: 0x5a351a }, bag: 0xf97316 }
+      // The other 3 characters (everyone except the chosen player!) wait at Sunnyvale School to celebrate!
+      const otherChars = getOtherCharacters();
+      const friendPositions = [
+        { x: -2.8, z: finishZ + 1.2, rot: 0.42 },
+        { x: 0.0,  z: finishZ - 1.3, rot: 0.0 },
+        { x: 2.8,  z: finishZ + 1.2, rot: -0.42 }
       ];
-      friendSpecs.forEach((fs, idx) => {
-        const f = createStudentCharacter(false, true, fs.hair, fs.bag);
-        f.group.position.set(fs.x, finishY + 0.14, fs.z);
-        f.group.rotation.y = fs.rot;
+      otherChars.forEach((ch, idx) => {
+        const fp = friendPositions[idx] || friendPositions[0];
+        const f = createStudentCharacter(false, true, ch.hair, ch.bagColor, ch.bikeAccent, null, ch.skinColor);
+        f.shirtMat.color.setHex(ch.shirtColor);
+        if (f.pantsMat) f.pantsMat.color.setHex(ch.pantsColor);
+        f.group.position.set(fp.x, finishY + 0.14, fp.z);
+        f.group.rotation.y = fp.rot;
         streetGroup.add(f.group);
-        state.schoolFriends.push({ char: f, baseY: finishY + 0.14, phase: idx * 1.4 });
+        const friendEntry = { char: f, baseY: finishY + 0.14, phase: idx * 1.4, glbMixer: null };
+        state.schoolFriends.push(friendEntry);
+        attachRecoloredBoyGlb(f.group, {
+          modelName: ch.id,
+          hoodieHex: null,
+          animName: 'cheer',
+          height: 1.68,
+          phase: idx * 1.4,
+          onMixer: m => { friendEntry.glbMixer = m; }
+        });
       });
 
       const rigGroup = new THREE.Group();
       const bikeSpec = getEquippedBike();
       const bike = createBicycle3D(bikeSpec);
       const eqBag = getEquippedBag();
-      const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
+      const selChar = getSelectedCharacter();
+      const rider = createStudentCharacter(true, true, selChar.hair || getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet(), selChar.skinColor);
+      rider.shirtMat.color.setHex(selChar.shirtColor);
+      if (rider.pantsMat) rider.pantsMat.color.setHex(selChar.pantsColor);
       poseRiderOnBike(rider, bikeSpec);
       const backpackPup = createBackpackPuppy3D(isSnow);
       rider.backpack.add(backpackPup.group);
+      upgradeBikeBackpackAndPuppy(rider, backpackPup, eqBag, isSnow, false);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
       state.bikeRig = { group: rigGroup, bike, rider, backpackPup };
@@ -4249,6 +6212,14 @@
       state.fallenLogs = [];
       state.trailBear = null;
       state.canyonBirds = [];
+      state.jungleBoulders = [];
+      state.jungleMonkeys = [];
+      state.junglePanthers = [];
+      state.jungleSnakes = [];
+      state.jungleElephants = [];
+      state.jungleTigers = [];
+      state.jungleGorilla = null;
+      state.jungleCrocs = [];
       state.riverRipples = [];
       state.riverCurve = null;
       state.fishermanBobber = null;
@@ -4262,6 +6233,7 @@
 
       const isRace = !!cfg.isMountainRace;
       const isCanyon = !!cfg.isCanyon;
+      const isJungle = !!cfg.isJungle;
       const activeLanes = isRace ? RACE_LANES : LANES;
       const laneCount = activeLanes.length;
       const halfW = isRace ? 9.1 : 6.1;
@@ -4272,16 +6244,28 @@
       const totalLen = zStart - zEnd;
       const trailSegs = Math.ceil(totalLen / 3.0);
 
-      // Central packed dirt trail (split at the sheer canyon cliff drop for Grand Canyon Race!)
+      // Central packed dirt trail (rich painted earth & gravel, split at the sheer canyon cliff drop for Grand Canyon Race!)
+      const dirtTex = getProceduralTexture('dirt_trail', isRace ? 2 : 1, Math.ceil(totalLen / 14));
+      dirtTex.anisotropy = 8;
       const dirtTrailMat = new THREE.MeshStandardMaterial({
-        map: getProceduralTexture('dirt_trail', isRace ? 2 : 1, Math.ceil(totalLen / 12)),
-        color: isCanyon ? 0xd97706 : 0xffffff,
-        roughness: 0.9
+        map: dirtTex,
+        color: isCanyon ? 0xe08a3c : 0xffffff,
+        roughness: 0.90
       });
+      // Lush painted meadow grass (same high-res lawn-grass.jpg as house & street!) for alpine mountain banks!
+      const alpineGrassTex = (() => {
+        const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(16, Math.ceil(totalLen / 10));
+        t.anisotropy = 8;
+        t.encoding = THREE.sRGBEncoding;
+        return t;
+      })();
       const alpineBankMat = new THREE.MeshStandardMaterial({
-        map: getProceduralTexture('alpine_grass', 10, Math.ceil(totalLen / 16)),
-        color: isCanyon ? 0xb45309 : 0xffffff,
-        roughness: 0.94
+        map: alpineGrassTex,
+        color: isCanyon ? 0xb45309 : 0xe8f5e0,
+        roughness: 0.92
       });
 
       if (isCanyon) {
@@ -4653,6 +6637,783 @@
             phase: bi * 0.9
           });
         }
+      } else if (isJungle) {
+        // ---- JUNGLE RACE: DENSE DARK-GREEN RAINFOREST -> TEMPLE RUINS -> CROC LAGOON -> WATERFALL ----
+        const preLagoonSegs = Math.ceil((zStart - (-824)) / 3.0);
+        const valleySegs = Math.ceil((-852 - zEnd) / 3.0);
+
+        // Rich painted emerald rainforest grass for BOTH the jungle track and flanking banks!
+        const jungleTrackTex = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+        jungleTrackTex.wrapS = THREE.RepeatWrapping;
+        jungleTrackTex.wrapT = THREE.RepeatWrapping;
+        jungleTrackTex.repeat.set(3, Math.ceil(totalLen / 10));
+        jungleTrackTex.anisotropy = 8;
+        jungleTrackTex.encoding = THREE.sRGBEncoding;
+        const jungleBankTex = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+        jungleBankTex.wrapS = THREE.RepeatWrapping;
+        jungleBankTex.wrapT = THREE.RepeatWrapping;
+        jungleBankTex.repeat.set(14, Math.ceil(totalLen / 10));
+        jungleBankTex.anisotropy = 8;
+        jungleBankTex.encoding = THREE.sRGBEncoding;
+
+        const jungleTrailMat = new THREE.MeshStandardMaterial({
+          map: jungleTrackTex,
+          color: 0x86d67a,
+          roughness: 0.92
+        });
+        const jungleFloorMat = new THREE.MeshStandardMaterial({
+          map: jungleBankTex,
+          color: 0x64b85e,
+          roughness: 0.94
+        });
+
+        // Continuous lush green jungle grass trail (matching the sides!), splitting only at the Crocodile Lagoon!
+        streetGroup.add(buildHillRibbon(halfW * 2, zStart, -824, 0.0, jungleTrailMat, 0, preLagoonSegs));
+        streetGroup.add(buildHillRibbon(halfW * 2, -852, zEnd, 0.0, jungleTrailMat, 0, valleySegs));
+
+        // Flanking deep emerald rainforest banks along the entire track
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 22.0, zStart, -824, preLagoonSegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 22.0, zStart, -824, preLagoonSegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
+
+        // ---- LOADS OF 3D JUNGLE GRASS BLADES ACROSS THE TRACK & SIDES (single fast InstancedMesh draw call!) ----
+        const grassBladeGeo = new THREE.ConeGeometry(0.11, 0.72, 3);
+        grassBladeGeo.translate(0, 0.34, 0);
+        const grassBladeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.02 });
+        const grassCount = 2600;
+        const grassInst = new THREE.InstancedMesh(grassBladeGeo, grassBladeMat, grassCount);
+        const gDummy = new THREE.Object3D();
+        const gColor = new THREE.Color();
+        const grassPalette = [0x14532d, 0x166534, 0x15803d, 0x16a34a, 0x22c55e];
+        let gIdx = 0;
+        for (let gi = 0; gi < grassCount; gi++) {
+          let gz = zStart - 2 - Math.random() * (totalLen - 8);
+          if (gz <= -821 && gz >= -855) gz -= 36; // Keep Crocodile Lagoon water clear
+          const onTrack = Math.random() < 0.58;
+          let gx, gy;
+          if (onTrack) {
+            gx = (Math.random() - 0.5) * (halfW * 1.94);
+            gy = getRoadHeight(gz);
+          } else {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const edgeOff = 0.4 + Math.random() * 14.0;
+            const bankRise = (edgeOff / 115) * (gz > -824 ? 22.0 : 18.0);
+            gx = side * (halfW + edgeOff);
+            gy = getRoadHeight(gz) + bankRise;
+          }
+          gDummy.position.set(gx, gy - 0.03, gz);
+          gDummy.rotation.set((Math.random() - 0.5) * 0.35, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.35);
+          const sc = onTrack ? (0.62 + Math.random() * 0.55) : (0.95 + Math.random() * 0.85);
+          gDummy.scale.set(sc * 0.9, sc, sc * 0.9);
+          gDummy.updateMatrix();
+          grassInst.setMatrixAt(gIdx, gDummy.matrix);
+          gColor.setHex(grassPalette[gi % grassPalette.length]);
+          grassInst.setColorAt(gIdx, gColor);
+          gIdx++;
+        }
+        grassInst.instanceMatrix.needsUpdate = true;
+        if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
+        streetGroup.add(grassInst);
+
+        // ---- WOODLAND TRAIL STAKES & RED/WHITE RACING TAPE ALONG BOTH TRACK EDGES ----
+        const stakeSpacing = 8.0;
+        const stakePositions = [];
+        for (let sz = zStart - 4; sz >= finishZ; sz -= stakeSpacing) {
+          if (sz <= -822 && sz >= -854) continue; // Keep Crocodile Lagoon bridge opening clear
+          stakePositions.push(sz);
+        }
+        const stakeGeo = new THREE.CylinderGeometry(0.06, 0.075, 1.15, 6);
+        stakeGeo.translate(0, 0.54, 0);
+        const stakeMat = makeStylizedMat(0x78350f, 0.9, 0.02);
+        const stakeInst = new THREE.InstancedMesh(stakeGeo, stakeMat, stakePositions.length * 2);
+        const sDummy = new THREE.Object3D();
+        let sIdxCount = 0;
+        const edgeX = halfW + 0.15;
+        for (let si = 0; si < stakePositions.length; si++) {
+          const sz = stakePositions[si];
+          const sy = getRoadHeight(sz);
+          [-edgeX, edgeX].forEach(sx => {
+            sDummy.position.set(sx, sy - 0.04, sz);
+            sDummy.rotation.set(0, 0, (sx < 0 ? 0.04 : -0.04));
+            sDummy.scale.set(1, 1, 1);
+            sDummy.updateMatrix();
+            stakeInst.setMatrixAt(sIdxCount++, sDummy.matrix);
+          });
+        }
+        stakeInst.instanceMatrix.needsUpdate = true;
+        streetGroup.add(stakeInst);
+
+        // Continuous red-and-white racing tape ribbons strung along the trail stakes (with natural gentle sag!)
+        function buildRacingTapeRibbon(xPos, zA, zB) {
+          const segLen = 2.0;
+          const segs = Math.max(4, Math.ceil((zA - zB) / segLen));
+          const tapeH = 0.15;
+          const positions = [];
+          const uvs = [];
+          const indices = [];
+          for (let i = 0; i <= segs; i++) {
+            const frac = i / segs;
+            const z = zA + (zB - zA) * frac;
+            const sag = Math.abs(Math.sin(((zStart - 4 - z) / stakeSpacing) * Math.PI)) * 0.09;
+            const yMid = getRoadHeight(z) + 0.86 - sag;
+            positions.push(xPos, yMid + tapeH * 0.5, z);
+            positions.push(xPos, yMid - tapeH * 0.5, z);
+            const u = (zA - z) / 2.2;
+            uvs.push(u, 1, u, 0);
+            if (i < segs) {
+              const b = i * 2;
+              indices.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+          geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          const tapeMat = new THREE.MeshStandardMaterial({
+            map: getProceduralTexture('racing_tape', 1, 1),
+            roughness: 0.45,
+            metalness: 0.04,
+            side: THREE.DoubleSide
+          });
+          return new THREE.Mesh(geo, tapeMat);
+        }
+        [-edgeX, edgeX].forEach(sx => {
+          streetGroup.add(buildRacingTapeRibbon(sx, zStart - 4, -823));
+          streetGroup.add(buildRacingTapeRibbon(sx, -853, finishZ));
+        });
+
+        const vineMat = makeStylizedMat(0x14532d, 0.88, 0.02);
+        const darkTrunkMat = makeStylizedMat(0x451a03, 0.92, 0.02);
+        const canopyMats = [
+          makeStylizedMat(0x064e3b, 0.88, 0.02),
+          makeStylizedMat(0x14532d, 0.88, 0.02),
+          makeStylizedMat(0x166534, 0.86, 0.02),
+          makeStylizedMat(0x15803d, 0.85, 0.02)
+        ];
+
+        // Helper: stylized Darker-Green Tropical Palm Tree
+        function createPalmTree3D(seed, tallCanopy = false) {
+          const g = new THREE.Group();
+          const h = tallCanopy ? (12 + (seed % 4) * 2.4) : (4.8 + (seed % 3) * 1.1);
+          const leafMat = canopyMats[seed % canopyMats.length];
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.44, h, 7), darkTrunkMat);
+          trunk.position.y = h * 0.5;
+          trunk.rotation.z = ((seed % 3) - 1) * 0.08;
+          g.add(trunk);
+          const crown = new THREE.Group();
+          crown.position.set(Math.sin(trunk.rotation.z) * h * 0.5, h, 0);
+          for (let f = 0; f < 7; f++) {
+            const ang = (f / 7) * Math.PI * 2 + (seed % 5) * 0.2;
+            const frond = new THREE.Mesh(new THREE.ConeGeometry(0.85, 3.6, 4), leafMat);
+            frond.scale.set(1.0, 1.0, 0.28);
+            frond.rotation.z = Math.PI * 0.62;
+            frond.rotation.y = ang;
+            frond.position.set(Math.cos(ang) * 1.45, -0.22, -Math.sin(ang) * 1.45);
+            crown.add(frond);
+          }
+          g.add(crown);
+          return g;
+        }
+        state._createPalmTree3D = createPalmTree3D;
+
+        // Helper: Towering broad-canopy rainforest tree with high branches & layered dark-green foliage!
+        function createJungleCanopyTree3D(seed) {
+          const g = new THREE.Group();
+          const h = 9.5 + (seed % 5) * 2.2;
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.82, h, 7), darkTrunkMat);
+          trunk.position.y = h * 0.5;
+          g.add(trunk);
+          const cMat1 = canopyMats[seed % canopyMats.length];
+          const cMat2 = canopyMats[(seed + 1) % canopyMats.length];
+
+          // 3-4 sturdy dark-wood branches sprouting up high (well above the rider) into the canopy
+          const branchCount = 3 + (seed % 2);
+          for (let b = 0; b < branchCount; b++) {
+            const ang = (b / branchCount) * Math.PI * 2 + (seed * 0.6);
+            const bLen = 2.4 + ((seed + b) % 3) * 0.65;
+            const bBaseY = h * (0.64 + (b % 3) * 0.08);
+            const bGrp = new THREE.Group();
+            bGrp.position.set(0, bBaseY, 0);
+            bGrp.rotation.y = ang;
+            const bMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, bLen, 6), darkTrunkMat);
+            bMesh.rotation.z = -0.78;
+            bMesh.position.set(bLen * 0.36, bLen * 0.34, 0);
+            bGrp.add(bMesh);
+            // Leafy sub-cluster perched at the tip of the high branch
+            const subLeaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55 + (b % 2) * 0.35, 1), b % 2 === 0 ? cMat2 : cMat1);
+            subLeaf.scale.set(1.25, 0.72, 1.18);
+            subLeaf.position.set(bLen * 0.72, bLen * 0.72, 0);
+            bGrp.add(subLeaf);
+            g.add(bGrp);
+          }
+
+          const crown1 = new THREE.Mesh(new THREE.IcosahedronGeometry(3.8 + (seed % 3) * 0.8, 1), cMat1);
+          crown1.scale.set(1.35, 0.68, 1.25);
+          crown1.position.y = h + 0.6;
+          const crown2 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.8 + (seed % 2) * 0.6, 1), cMat2);
+          crown2.scale.set(1.25, 0.65, 1.2);
+          crown2.position.set((seed % 2 === 0 ? 1.8 : -1.8), h - 0.8, 1.1);
+          g.add(crown1, crown2);
+          return g;
+        }
+        state._createJungleCanopyTree3D = createJungleCanopyTree3D;
+
+        // DENSE MULTI-LAYERED RAINFOREST WALLS ALONG THE ENTIRE 1260m TRACK (no low bushes!)
+        for (let jz = 16; jz >= finishZ - 24; jz -= 7.5) {
+          if (jz <= -822 && jz >= -854) continue; // Keep Crocodile Lagoon open!
+          const jy = getRoadHeight(jz);
+          const seed = Math.abs(Math.floor(jz));
+
+          [-1, 1].forEach((side, sIdx) => {
+            const s = seed + sIdx * 13;
+            // Layer 1: Thick row of dark-emerald palms & broad-canopy rainforest trees right along the trail!
+            const nearDist = halfW + 3.2 + (s % 4) * 1.4;
+            const nearRise = ((nearDist - halfW) / 115) * 20.0;
+            const nearTree = (s % 3 === 0) ? createPalmTree3D(s, true) : createJungleCanopyTree3D(s);
+            nearTree.scale.setScalar(0.95 + (s % 3) * 0.2);
+            nearTree.position.set(side * nearDist, jy + nearRise - 0.3, jz - (s % 4));
+            streetGroup.add(nearTree);
+
+            // Layer 2: Deep dense background rainforest wall (every other row)
+            if (seed % 2 === 0) {
+              const farDist = halfW + 11.5 + (s % 5) * 2.8;
+              const farRise = ((farDist - halfW) / 115) * 20.0;
+              const farTree = createJungleCanopyTree3D(s + 5);
+              farTree.scale.setScalar(1.35 + (s % 3) * 0.28);
+              farTree.position.set(side * farDist, jy + farRise - 0.5, jz - 3);
+              streetGroup.add(farTree);
+            }
+          });
+        }
+
+        // 14 Colorful Tropical Parrots / Toucans flying through the jungle canopy!
+        const parrotColors = [
+          { body: 0xef4444, wing: 0xfacc15, beak: 0xf97316 },
+          { body: 0x0284c7, wing: 0x38bdf8, beak: 0xfacc15 },
+          { body: 0x16a34a, wing: 0x4ade80, beak: 0xf97316 },
+          { body: 0x1e293b, wing: 0x0f172a, beak: 0xf97316 } // Toucan!
+        ];
+        for (let bi = 0; bi < 14; bi++) {
+          const pc = parrotColors[bi % parrotColors.length];
+          const bg = new THREE.Group();
+          const bBody = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.85, 6), makeStylizedMat(pc.body, 0.65));
+          bBody.rotation.x = Math.PI / 2;
+          const bBeak = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 5), makeStylizedMat(pc.beak, 0.45));
+          bBeak.rotation.x = Math.PI / 2;
+          bBeak.position.z = 0.56;
+          const wingL = new THREE.Group();
+          const wMeshL = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
+          wMeshL.position.x = -0.55;
+          wingL.add(wMeshL);
+          const wingR = new THREE.Group();
+          const wMeshR = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
+          wMeshR.position.x = 0.55;
+          wingR.add(wMeshR);
+          bg.add(bBody, bBeak, wingL, wingR);
+          bg.scale.setScalar(1.25 + (bi % 3) * 0.2);
+
+          const birdZ = -30 - bi * 42;
+          const birdY = getRoadHeight(birdZ) + 5.0 + (bi % 4) * 2.0;
+          const startX = ((bi * 9) % 28) - 14;
+          const dir = bi % 2 === 0 ? 1 : -1;
+          bg.position.set(startX, birdY, birdZ);
+          bg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          streetGroup.add(bg);
+          state.canyonBirds.push({
+            group: bg,
+            wingL,
+            wingR,
+            x: startX,
+            y: birdY,
+            z: birdZ,
+            dir,
+            speed: 6.2 + (bi % 4) * 1.5,
+            phase: bi * 0.9
+          });
+        }
+
+        // Ancient mossy stone materials (used for the grand Finish Line Temple Ruins Arch!)
+        const stoneMat = makeStylizedMat(0x6b7280, 0.9, 0.04);
+        const mossStoneMat = makeStylizedMat(0x166534, 0.9, 0.02);
+
+        // 1 ROLLING TEMPLE STONE BOULDER entering from the right (+X) and rolling continuously off the left (-X) in a loop!
+        const boulderMat = makeStylizedMat(0x57534e, 0.88, 0.04);
+        [-585].forEach((bz, bi) => {
+          const bMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.18, 1), boulderMat);
+          bMesh.castShadow = true;
+          const bx = 16 - (bi * 7.5);
+          bMesh.position.set(bx, getRoadHeight(bz) + 1.15, bz);
+          streetGroup.add(bMesh);
+          state.jungleBoulders.push({
+            mesh: bMesh,
+            x: bx,
+            z: bz,
+            speed: 5.2 + (bi % 2) * 1.1
+          });
+        });
+
+        // A PLAYFUL TROOP OF 3 MONKEYS running around close together as a group!
+        const monkeyFur = makeStylizedMat(0x7c2d12, 0.84, 0.02);
+        const monkeyFace = makeStylizedMat(0xfed7aa, 0.82, 0.02);
+        const mEyeMat = makeMat(0x0f172a, 0.2);
+        [-268, -276, -284].forEach((mz, mi) => {
+          const mg = new THREE.Group();
+          const mBody = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), monkeyFur);
+          mBody.scale.set(0.85, 1.1, 0.85);
+          mBody.position.y = 0.56;
+          const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), monkeyFur);
+          mHead.position.set(0, 0.96, 0.08);
+          const mSnout = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), monkeyFace);
+          mSnout.position.set(0, 0.92, 0.24);
+          [-0.08, 0.08].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), monkeyFace);
+            ear.position.set(ex * 3.1, 0.96, 0.04);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 7, 6), mEyeMat);
+            eye.position.set(ex, 0.98, 0.3);
+            mg.add(ear, eye);
+          });
+          const mTail = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.042, 6, 12, Math.PI * 1.3), monkeyFur);
+          mTail.position.set(0, 0.65, -0.35);
+          mTail.rotation.y = Math.PI / 2;
+
+          // Articulated monkey arms & legs with tan paws/feet!
+          const mArms = [];
+          [-0.28, 0.28].forEach(ax => {
+            const armPiv = new THREE.Group();
+            armPiv.position.set(ax, 0.72, 0.02);
+            const armMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.44, 6), monkeyFur);
+            armMesh.position.y = -0.2;
+            const paw = new THREE.Mesh(new THREE.SphereGeometry(0.068, 6, 6), monkeyFace);
+            paw.position.y = -0.42;
+            armPiv.add(armMesh, paw);
+            mg.add(armPiv);
+            mArms.push(armPiv);
+          });
+          const mLegs = [];
+          [-0.14, 0.14].forEach(lx => {
+            const legPiv = new THREE.Group();
+            legPiv.position.set(lx, 0.34, 0);
+            const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.052, 0.34, 6), monkeyFur);
+            legMesh.position.y = -0.16;
+            const foot = new THREE.Mesh(new THREE.SphereGeometry(0.072, 6, 6), monkeyFace);
+            foot.scale.set(1.0, 0.65, 1.35);
+            foot.position.set(0, -0.32, 0.04);
+            legPiv.add(legMesh, foot);
+            mg.add(legPiv);
+            mLegs.push(legPiv);
+          });
+
+          mg.add(mBody, mHead, mSnout, mTail);
+          mg.scale.setScalar(1.22);
+
+          const mx = -3.2 + mi * 3.2;
+          mg.position.set(mx, getRoadHeight(mz), mz);
+          streetGroup.add(mg);
+          state.jungleMonkeys.push({
+            group: mg,
+            arms: mArms,
+            legs: mLegs,
+            x: mx,
+            z: mz,
+            dir: mi % 2 === 0 ? 1 : -1,
+            speed: 3.3 + mi * 0.45,
+            phase: mi * 1.4
+          });
+        });
+
+        // ---- 1 PROWLING BLACK PANTHER ----
+        const pantherMat = makeStylizedMat(0x111827, 0.55, 0.15);
+        const pantherEyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        [-660].forEach((pz, pi) => {
+          const pg = new THREE.Group();
+          const pBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46, 1), pantherMat);
+          pBody.scale.set(0.76, 0.72, 1.85);
+          pBody.position.set(0, 0.74, 0);
+          pBody.castShadow = true;
+          const pHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.29, 1), pantherMat);
+          pHead.position.set(0, 0.94, 0.88);
+          const pSnout = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.22), pantherMat);
+          pSnout.position.set(0, 0.86, 1.12);
+          [-0.14, 0.14].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 4), pantherMat);
+            ear.position.set(ex, 1.18, 0.82);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 7, 6), pantherEyeMat);
+            eye.position.set(ex * 0.85, 0.98, 1.12);
+            pg.add(ear, eye);
+          });
+          const pTail = new THREE.Group();
+          pTail.position.set(0, 0.8, -0.82);
+          const pTailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.035, 1.15, 6), pantherMat);
+          pTailMesh.rotation.x = -1.1;
+          pTailMesh.position.set(0, 0.22, -0.45);
+          pTail.add(pTailMesh);
+          const pLegs = [];
+          [[-0.24, 0.52], [0.24, 0.52], [-0.24, -0.52], [0.24, -0.52]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.68, 6), pantherMat);
+            leg.position.set(lx, 0.34, lz);
+            pg.add(leg);
+            pLegs.push(leg);
+          });
+          pg.add(pBody, pHead, pSnout, pTail);
+          pg.scale.setScalar(1.22);
+
+          const pLane = (pi * 2 + 1) % laneCount;
+          const px = activeLanes[pLane];
+          pg.position.set(px, getRoadHeight(pz), pz);
+          pg.rotation.y = 0; // Running uphill (+Z) straight towards the player!
+          streetGroup.add(pg);
+          state.junglePanthers.push({
+            group: pg,
+            legs: pLegs,
+            tail: pTail,
+            laneIdx: pLane,
+            x: px,
+            z: pz,
+            speed: 5.2 + (pi % 2) * 0.9,
+            phase: pi * 1.7
+          });
+        });
+
+        // ---- 1 GIANT 2-LANE SLITHERING JUNGLE PYTHON ----
+        const snakeMainMat = makeStylizedMat(0x15803d, 0.65, 0.1);
+        const snakeSpotMat = makeStylizedMat(0xeab308, 0.6, 0.1);
+        const snakeTongueMat = makeMat(0xef4444, 0.4);
+        [-470].forEach((sz, si) => {
+          const startLane = Math.floor(Math.random() * (laneCount - 1));
+          const sx = (activeLanes[startLane] + activeLanes[startLane + 1]) * 0.5;
+          const sy = getRoadHeight(sz);
+          const sg = new THREE.Group();
+          const segs = [];
+          const segCount = 10;
+          for (let k = 0; k < segCount; k++) {
+            const frac = k / (segCount - 1);
+            const r = k === 0 ? 0.42 : (0.38 - frac * 0.18);
+            const seg = new THREE.Mesh(
+              new THREE.SphereGeometry(r, 9, 8),
+              k % 2 === 0 ? snakeMainMat : snakeSpotMat
+            );
+            seg.scale.set(1.25, 0.78, 1.0);
+            const lx = -2.6 + frac * 5.2;
+            seg.position.set(lx, r * 0.72, 0);
+            sg.add(seg);
+            segs.push({ mesh: seg, baseX: lx, idx: k });
+          }
+          // Snake eyes & forked red tongue on head (segment 0 at x = -2.6)
+          [-0.16, 0.16].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), pantherEyeMat);
+            eye.position.set(-2.92, 0.42, ez);
+            sg.add(eye);
+          });
+          const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.12), snakeTongueMat);
+          tongue.position.set(-3.18, 0.28, 0);
+          sg.add(tongue);
+
+          sg.position.set(sx, sy, sz);
+          streetGroup.add(sg);
+          state.jungleSnakes.push({
+            group: sg,
+            segs,
+            tongue,
+            x: sx,
+            z: sz,
+            halfW: 2.85,
+            lanes: [startLane, startLane + 1],
+            phase: si * 1.9
+          });
+        });
+
+        // ---- 1 JUNGLE ELEPHANT LUMBERING UPHILL TOWARDS THE PLAYER ----
+        const eleMat = makeStylizedMat(0x64748b, 0.85, 0.02);
+        const eleDark = makeStylizedMat(0x475569, 0.88, 0.02);
+        const tuskMat = makeMat(0xfef9c3, 0.35);
+        [-1035].forEach((ez, ei) => {
+          const eg = new THREE.Group();
+          const eBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), eleMat);
+          eBody.scale.set(0.95, 0.92, 1.32);
+          eBody.position.set(0, 1.38, 0);
+          eBody.castShadow = true;
+          const eHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), eleMat);
+          eHead.position.set(0, 1.65, 1.05);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.09, 1.15, 7), eleMat);
+          trunk.position.set(0, 1.12, 1.62);
+          trunk.rotation.x = 0.28;
+          const earL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.72, 0.62), eleDark);
+          earL.position.set(-0.62, 1.68, 0.88);
+          earL.rotation.y = 0.4;
+          const earR = earL.clone();
+          earR.position.x = 0.62;
+          earR.rotation.y = -0.4;
+          [-0.22, 0.22].forEach(tx => {
+            const tusk = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.45, 6), tuskMat);
+            tusk.rotation.x = Math.PI / 2 - 0.35;
+            tusk.position.set(tx, 1.35, 1.56);
+            eg.add(tusk);
+          });
+          const eLegs = [];
+          [[-0.48, 0.62], [0.48, 0.62], [-0.48, -0.62], [0.48, -0.62]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.92, 8), eleDark);
+            leg.position.set(lx, 0.46, lz);
+            eg.add(leg);
+            eLegs.push(leg);
+          });
+          eg.add(eBody, eHead, trunk, earL, earR);
+          eg.scale.setScalar(1.08);
+
+          const eLane = (ei * 3 + 2) % laneCount;
+          const ex = activeLanes[eLane];
+          eg.position.set(ex, getRoadHeight(ez), ez);
+          eg.rotation.y = 0; // Lumbering uphill (+Z) towards the player!
+          streetGroup.add(eg);
+          state.jungleElephants.push({
+            group: eg,
+            trunk,
+            earL,
+            earR,
+            legs: eLegs,
+            laneIdx: eLane,
+            x: ex,
+            z: ez,
+            speed: 2.8,
+            phase: ei * 2.3
+          });
+        });
+
+        // ---- 1 PROWLING JUNGLE TIGER IN THE FINAL SECTION NEAR THE END ----
+        const tigerOrangeMat = makeStylizedMat(0xf97316, 0.58, 0.08);
+        const tigerStripeMat = makeStylizedMat(0x111827, 0.65, 0.05);
+        const tigerBellyMat = makeStylizedMat(0xfef3c7, 0.7, 0.02);
+        [-1215].forEach((tzPos, ti) => {
+          const tg = new THREE.Group();
+          const tBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), tigerOrangeMat);
+          tBody.scale.set(0.82, 0.76, 1.9);
+          tBody.position.set(0, 0.76, 0);
+          tBody.castShadow = true;
+          const tBelly = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 1.25), tigerBellyMat);
+          tBelly.position.set(0, 0.48, 0);
+          // Bold black tiger stripes across the back
+          [-0.48, -0.18, 0.14, 0.44].forEach(sz => {
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.26, 0.12), tigerStripeMat);
+            stripe.position.set(0, 0.92, sz);
+            tg.add(stripe);
+          });
+          const tHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), tigerOrangeMat);
+          tHead.position.set(0, 0.96, 0.92);
+          const tSnout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.22), tigerBellyMat);
+          tSnout.position.set(0, 0.87, 1.18);
+          const tNose = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.08), tigerStripeMat);
+          tNose.position.set(0, 0.92, 1.29);
+          [-0.16, 0.16].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 4), tigerOrangeMat);
+            ear.position.set(ex, 1.2, 0.86);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 7, 6), pantherEyeMat);
+            eye.position.set(ex * 0.85, 1.0, 1.16);
+            tg.add(ear, eye);
+          });
+          const tTail = new THREE.Group();
+          tTail.position.set(0, 0.82, -0.86);
+          const tTailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 1.18, 6), tigerOrangeMat);
+          tTailMesh.rotation.x = -1.05;
+          tTailMesh.position.set(0, 0.24, -0.46);
+          const tTailTip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), tigerStripeMat);
+          tTailTip.position.set(0, 0.48, -0.94);
+          tTail.add(tTailMesh, tTailTip);
+          const tLegs = [];
+          [[-0.26, 0.54], [0.26, 0.54], [-0.26, -0.54], [0.26, -0.54]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.72, 6), tigerOrangeMat);
+            leg.position.set(lx, 0.36, lz);
+            tg.add(leg);
+            tLegs.push(leg);
+          });
+          tg.add(tBody, tBelly, tHead, tSnout, tNose, tTail);
+          tg.scale.setScalar(1.26);
+
+          const tLane = 3;
+          const tx = activeLanes[tLane];
+          tg.position.set(tx, getRoadHeight(tzPos), tzPos);
+          tg.rotation.y = 0; // Prowling uphill (+Z) towards the player in the final stretch!
+          streetGroup.add(tg);
+          state.jungleTigers.push({
+            group: tg,
+            legs: tLegs,
+            tail: tTail,
+            laneIdx: tLane,
+            x: tx,
+            z: tzPos,
+            speed: 2.6,
+            phase: ti * 1.3
+          });
+        });
+
+        // ---- 1 BIG SILVERBACK GORILLA IN THE FINAL STRAIGHT (-1110 clearing): BEATS CHEST -> POINTS AT PLAYER -> SLOWLY MOVES INTO PLAYER'S LANE! ----
+        {
+          const gorFur = makeStylizedMat(0x1f2937, 0.85, 0.04);
+          const gorChestMat = makeStylizedMat(0x374151, 0.82, 0.04);
+          const gorSilver = makeStylizedMat(0x9ca3af, 0.78, 0.06);
+          const gorSkin = makeStylizedMat(0x111827, 0.65, 0.08);
+          const gorEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+          const gg = new THREE.Group();
+          // Massive muscular torso + silverback saddle
+          const gTorso = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 1), gorFur);
+          gTorso.scale.set(1.18, 1.12, 0.88);
+          gTorso.position.set(0, 1.25, 0);
+          gTorso.castShadow = true;
+          const gChest = new THREE.Mesh(new THREE.SphereGeometry(0.56, 10, 8), gorChestMat);
+          gChest.scale.set(1.15, 0.95, 0.6);
+          gChest.position.set(0, 1.28, 0.34);
+          const gSilverBack = new THREE.Mesh(new THREE.SphereGeometry(0.62, 10, 8), gorSilver);
+          gSilverBack.scale.set(1.05, 1.0, 0.55);
+          gSilverBack.position.set(0, 1.32, -0.32);
+
+          // Head with strong brow ridge & intense eyes
+          const gHead = new THREE.Group();
+          gHead.position.set(0, 2.08, 0.14);
+          const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), gorFur);
+          skull.scale.set(0.95, 1.05, 1.0);
+          const brow = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.32), gorFur);
+          brow.position.set(0, 0.1, 0.28);
+          const face = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.38, 0.28), gorSkin);
+          face.position.set(0, -0.08, 0.28);
+          [-0.14, 0.14].forEach(ex => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.052, 7, 6), gorEyeMat);
+            eye.position.set(ex, 0.02, 0.42);
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), gorSkin);
+            ear.position.set(ex * 3.0, 0.02, 0.02);
+            gHead.add(eye, ear);
+          });
+          gHead.add(skull, brow, face);
+
+          // Huge articulated arms (right arm has a pointing finger for when he spots the player!)
+          const gArmL = new THREE.Group();
+          gArmL.position.set(-0.88, 1.68, 0.04);
+          const aLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 1.18, 8), gorFur);
+          aLMesh.position.y = -0.56;
+          const fistL = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), gorSkin);
+          fistL.position.y = -1.16;
+          gArmL.add(aLMesh, fistL);
+
+          const gArmR = new THREE.Group();
+          gArmR.position.set(0.88, 1.68, 0.04);
+          const aRMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 1.18, 8), gorFur);
+          aRMesh.position.y = -0.56;
+          const fistR = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), gorSkin);
+          fistR.position.y = -1.16;
+          const pointFinger = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.42, 6), gorSkin);
+          pointFinger.position.set(0, -1.42, 0.04);
+          pointFinger.visible = false;
+          gArmR.add(aRMesh, fistR, pointFinger);
+
+          // Sturdy muscular legs
+          const gLegs = [];
+          [-0.42, 0.42].forEach(lx => {
+            const legPiv = new THREE.Group();
+            legPiv.position.set(lx, 0.68, 0);
+            const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.72, 8), gorFur);
+            legMesh.position.y = -0.34;
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.48), gorSkin);
+            foot.position.set(0, -0.64, 0.1);
+            legPiv.add(legMesh, foot);
+            gg.add(legPiv);
+            gLegs.push(legPiv);
+          });
+
+          gg.add(gTorso, gChest, gSilverBack, gHead, gArmL, gArmR);
+          gg.scale.setScalar(1.42);
+
+          const gz = -1110;
+          const gx = activeLanes[2];
+          gg.position.set(gx, getRoadHeight(gz), gz);
+          gg.rotation.y = 0; // Facing uphill (+Z) toward the approaching player!
+          streetGroup.add(gg);
+          state.jungleGorilla = {
+            group: gg,
+            head: gHead,
+            armL: gArmL,
+            armR: gArmR,
+            pointFinger,
+            legs: gLegs,
+            x: gx,
+            z: gz,
+            warned: false
+          };
+        }
+
+        // 3. CROCODILE LAGOON JUMP (-824 -> -852, glowing emerald water + 5 SNAPPING CROCODILES!)
+        const lagoonCenterZ = -838;
+        const lagoonY = getRoadHeight(lagoonCenterZ);
+        const lagoonTex = getProceduralTexture('jungle_lagoon', 10, 2);
+        const lagoonMat = new THREE.MeshStandardMaterial({
+          map: lagoonTex,
+          color: 0x2dd4bf,
+          emissive: 0x0f766e,
+          emissiveIntensity: 0.35,
+          roughness: 0.14,
+          metalness: 0.2,
+          transparent: true,
+          opacity: 0.95
+        });
+        state.crossRiverMat = lagoonMat;
+        const lagoonMesh = new THREE.Mesh(new THREE.PlaneGeometry(260, 29), lagoonMat);
+        lagoonMesh.rotation.x = -Math.PI / 2;
+        lagoonMesh.position.set(0, lagoonY - 1.5, lagoonCenterZ);
+        streetGroup.add(lagoonMesh);
+
+        // 5 Stylized 3D Crocodiles swimming & snapping their jaws in the lagoon below!
+        const crocMat = makeStylizedMat(0x166534, 0.78, 0.05);
+        const crocLight = makeStylizedMat(0x4d7c0f, 0.8, 0.04);
+        const crocEyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        const toothMat = makeMat(0xffffff, 0.3);
+        for (let ci = 0; ci < 5; ci++) {
+          const cg = new THREE.Group();
+          const cBody = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 2.8), crocMat);
+          cBody.position.y = 0.12;
+          const cTail = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.8, 5), crocMat);
+          cTail.rotation.x = -Math.PI / 2;
+          cTail.position.set(0, 0.1, -2.2);
+          // Ridge scales along back
+          [-0.8, -0.2, 0.4, 1.0].forEach(sz => {
+            const sc = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.32), crocLight);
+            sc.position.set(0, 0.36, sz);
+            cg.add(sc);
+          });
+          // Snapping upper & lower jaw!
+          const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.14, 1.25), crocLight);
+          lowerJaw.position.set(0, 0.05, 1.95);
+          const upperJawPivot = new THREE.Group();
+          upperJawPivot.position.set(0, 0.22, 1.35);
+          const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.18, 1.28), crocMat);
+          upperJaw.position.set(0, 0, 0.62);
+          [-0.22, 0.22].forEach(ex => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), crocEyeMat);
+            eye.position.set(ex, 0.14, 0.12);
+            const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.15, 4), toothMat);
+            tooth.rotation.x = Math.PI;
+            tooth.position.set(ex * 1.4, -0.1, 0.95);
+            upperJawPivot.add(eye, tooth);
+          });
+          upperJawPivot.add(upperJaw);
+          cg.add(cBody, cTail, lowerJaw, upperJawPivot);
+          cg.scale.setScalar(1.32);
+
+          const cx = -11 + ci * 5.5;
+          const cz = lagoonCenterZ + ((ci % 3) - 1) * 5.2;
+          const dir = ci % 2 === 0 ? 1 : -1;
+          cg.position.set(cx, lagoonY - 1.42, cz);
+          cg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          streetGroup.add(cg);
+          state.jungleCrocs.push({
+            group: cg,
+            jaw: upperJawPivot,
+            x: cx,
+            y: lagoonY - 1.42,
+            z: cz,
+            dir,
+            speed: 2.2 + (ci % 3) * 0.6,
+            phase: ci * 1.4
+          });
+        }
       } else {
         streetGroup.add(buildHillRibbon(halfW * 2, zStart, zEnd, 0.0, dirtTrailMat, 0, trailSegs));
         streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 16.0, zStart, zEnd, trailSegs, alpineBankMat));
@@ -4703,6 +7464,7 @@
       const snowCapMat = makeMat(isCanyon ? 0xd97706 : 0xf8fafc, 0.85, 0.02);
       for (let z = 14; z > finishZ - 36; z -= 44) {
         if (isCanyon && z < -415) continue; // Lower canyon uses towering striated cliff walls instead!
+        if (isJungle) continue; // Jungle uses dense tropical palms & ancient temples instead of snow peaks!
         const y = getRoadHeight(z);
         [-1, 1].forEach((side, sIdx) => {
           const seed = Math.abs(Math.floor(z)) + sIdx * 17 + (isRace ? 9 : 0);
@@ -4729,6 +7491,7 @@
       let flagIdx = 0;
       for (let z = 8; z >= finishZ + 14; z -= 11) {
         if (isCanyon && ((z <= -418 && z >= -492) || (z <= -878 && z >= -908))) continue;
+        if (isJungle) continue; // Jungle already has its own dense multi-layered rainforest walls & vines!
         const y = getRoadHeight(z);
         [-(halfW + 0.35), halfW + 0.35].forEach(sideX => {
           const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.35, 8), postMat);
@@ -4765,6 +7528,13 @@
               boulder.position.set(side * bDist, y + bRise, z - 3);
               streetGroup.add(boulder);
             }
+          } else if (isJungle && state._createPalmTree3D) {
+            const distOut = halfW + 3.0 + (seed % 5) * 2.4;
+            const bankRise = ((distOut - halfW) / 110) * 17.0;
+            const palm = state._createPalmTree3D(seed, false);
+            palm.scale.setScalar(1.1 + (seed % 3) * 0.25);
+            palm.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
+            streetGroup.add(palm);
           } else {
             const distOut = halfW + 3.3 + (seed % 6) * 2.1;
             const bankRise = ((distOut - halfW) / 115) * 16.0;
@@ -4853,11 +7623,67 @@
         }
       }
 
+      if (isJungle) {
+        // Arched wooden plank BRIDGE spanning the Crocodile Lagoon across lanes 2 & 3 (with a crest launch for big air!)
+        const bridgeStartZ = -823;
+        const bridgeEndZ = -853;
+        const bridgeMidZ = -838;
+        const bridgeY = getRoadHeight(bridgeMidZ);
+        state.riverJumpLane = 2;
+        const bridgeDeckMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('jungle_bridge', 1, 4),
+          roughness: 0.82
+        });
+        const bridgePostMat = makeMat(0x78350f, 0.88);
+        const bridgeRopeMat = makeMat(0xd97706, 0.85);
+        const bridgeGrp = new THREE.Group();
+        const bridgeW = 6.2; // Covers center lanes 2 & 3 cleanly!
+
+        // Gentle upward entry ramp -> arched crest -> downward exit ramp across the 30m crocodile lagoon
+        const upDeck = new THREE.Mesh(new THREE.BoxGeometry(bridgeW, 0.32, 15.8), bridgeDeckMat);
+        upDeck.position.set(0, bridgeY + 1.05, -830.5);
+        upDeck.rotation.x = 0.14;
+        upDeck.castShadow = true;
+        const downDeck = new THREE.Mesh(new THREE.BoxGeometry(bridgeW, 0.32, 15.8), bridgeDeckMat);
+        downDeck.position.set(0, bridgeY + 1.05, -845.5);
+        downDeck.rotation.x = -0.14;
+        downDeck.castShadow = true;
+        bridgeGrp.add(upDeck, downDeck);
+
+        // Wooden side posts & rope rails along both edges of the arched lagoon bridge
+        for (let bz = bridgeStartZ; bz >= bridgeEndZ; bz -= 5) {
+          const archH = Math.sin(((bridgeStartZ - bz) / (bridgeStartZ - bridgeEndZ)) * Math.PI) * 2.15;
+          [-bridgeW * 0.5, bridgeW * 0.5].forEach(sx => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 1.45, 7), bridgePostMat);
+            post.position.set(sx, bridgeY + archH + 0.72, bz);
+            bridgeGrp.add(post);
+          });
+        }
+        [-bridgeW * 0.5, bridgeW * 0.5].forEach(sx => {
+          const rUp = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 15.8), bridgeRopeMat);
+          rUp.position.set(sx, bridgeY + 2.1, -830.5);
+          rUp.rotation.x = 0.14;
+          const rDown = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 15.8), bridgeRopeMat);
+          rDown.position.set(sx, bridgeY + 2.1, -845.5);
+          rDown.rotation.x = -0.14;
+          bridgeGrp.add(rUp, rDown);
+        });
+        streetGroup.add(bridgeGrp);
+
+        // Launch trigger at the top crest of the arched bridge so you ride UP tilted up, pop into the air, and tilt DOWN onto the exit ramp!
+        [2, 3].forEach(l => {
+          const rx = activeLanes[l];
+          state.ramps.push({ x: rx, z: -837.5, laneIdx: l, used: false, isDirt: true, isLagoonJump: true });
+          rampZones.push({ z: -837.5, laneIdx: l });
+        });
+      }
+
       for (let i = 0; i < cfg.rampCount; i++) {
         const frac = (i + (isRace ? 0.42 : 0.55)) / (cfg.rampCount + 0.35);
         const rz = -(26 + frac * (cfg.routeLength - 68));
-        // Keep generous clear approach before both the mega cliff jump and the river jump so you never land in the river!
+        // Keep generous clear approach before mega cliff jump, river jump, and croc lagoon jump!
         if (isCanyon && ((rz < -350 && rz > -565) || (rz < -755 && rz > -945))) continue;
+        if (isJungle && ((rz < -710 && rz > -890) || (rz < -1080 && rz > -1140))) continue;
         const laneIdx = isRace ? ((i * 5 + 2) % laneCount) : ((i * 3 + 1) % laneCount);
         const rx = activeLanes[laneIdx];
         const ry = getRoadHeight(rz);
@@ -4903,13 +7729,18 @@
         const frac = (i + Math.random()) / (cfg.treeCount + 0.5);
         let tz = -(24 + frac * (cfg.routeLength - 64));
         if (isCanyon && ((tz < -392 && tz > -560) || (tz < -855 && tz > -936))) continue;
+        if (isJungle && ((tz < -795 && tz > -895) || (tz < -1090 && tz > -1130))) continue;
 
         let laneIdx = Math.floor(Math.random() * laneCount);
         let placed = false;
         for (let tries = 0; tries < laneCount; tries++) {
           const cand = (laneIdx + tries) % laneCount;
-          const nearRamp = rampZones.some(r => Math.abs(r.z - tz) < 9.5 && r.laneIdx === cand);
-          const nearSame = treeZones.some(t => Math.abs(t.z - tz) < 6.0 && t.laneIdx === cand);
+          // Never place a tree in the approach or full landing zone behind any jump ramp!
+          const nearRamp = rampZones.some(r =>
+            (r.laneIdx === cand && tz <= r.z + 10 && tz >= r.z - 44) ||
+            (Math.abs(r.laneIdx - cand) === 1 && tz <= r.z - 4 && tz >= r.z - 32)
+          );
+          const nearSame = treeZones.some(t => Math.abs(t.z - tz) < (isJungle ? 4.2 : 6.0) && t.laneIdx === cand);
           const crowdedRow = treeZones.filter(t => Math.abs(t.z - tz) < 4.5).length >= (laneCount - 2);
           if (!nearRamp && !nearSame && !crowdedRow) {
             laneIdx = cand;
@@ -4929,6 +7760,14 @@
           obsObj.position.set(tx, ty - 0.02, tz);
           streetGroup.add(obsObj);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: isRock ? 'rock' : 'cactus' });
+        } else if (isJungle && state._createPalmTree3D) {
+          const seed = i + Math.floor(Math.random() * 25);
+          const useCanopy = state._createJungleCanopyTree3D && (Math.random() < 0.55);
+          const treeObj = useCanopy ? state._createJungleCanopyTree3D(seed) : state._createPalmTree3D(seed, true);
+          treeObj.scale.setScalar(0.95 + Math.random() * 0.25);
+          treeObj.position.set(tx, ty - 0.04, tz);
+          streetGroup.add(treeObj);
+          state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'palm' });
         } else {
           const treeObj = createTreeProp(i + Math.floor(Math.random() * 30), false, true);
           treeObj.scale.setScalar(1.0 + Math.random() * 0.24);
@@ -4977,7 +7816,7 @@
       }
 
       // ---- FALLEN TREES & HALFWAY CROSSING GRIZZLY BEAR (MOUNTAIN RACE) ----
-      if (isRace && !isCanyon) {
+      if (isRace && !isCanyon && !isJungle) {
         const logBarkMat = makeStylizedMat(0x5c361e, 0.9, 0.02);
         const logEndMat = makeStylizedMat(0xd6b07c, 0.85, 0.02);
         const mossMat = makeStylizedMat(0x4d7c0f, 0.88, 0.02);
@@ -5106,27 +7945,146 @@
 
       const archPoleMat = makeGlossyMat(0xdc2626, 0.35, 0.25);
       const poleOffset = halfW + 0.7;
-      [-poleOffset, poleOffset].forEach(px => {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 6.2, 12), archPoleMat);
-        pole.position.set(px, finishY + 3.1, finishZ);
-        pole.castShadow = true;
-        const finial = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), makeGlossyMat(0xfacc15, 0.2, 0.6));
-        finial.position.set(px, finishY + 6.3, finishZ);
-        streetGroup.add(pole, finial);
-      });
-      const bannerBoard = new THREE.Mesh(new THREE.BoxGeometry(poleOffset * 2 + 0.4, 2.0, 0.38), makeMat(0x1e293b, 0.6));
-      bannerBoard.position.set(0, finishY + 5.2, finishZ);
-      const bannerFront = new THREE.Mesh(
-        new THREE.PlaneGeometry(poleOffset * 2, 1.8),
-        new THREE.MeshBasicMaterial({
-          map: getProceduralTexture('finish_banner', 1, 1),
-          polygonOffset: true,
-          polygonOffsetFactor: -4,
-          polygonOffsetUnits: -4
-        })
-      );
-      bannerFront.position.set(0, finishY + 5.2, finishZ + 0.28);
-      streetGroup.add(bannerBoard, bannerFront);
+      if (isJungle) {
+        // Grand Ancient Mossy Stone Temple Ruins Formation as the Jungle Finish Line!
+        const templeStone = makeStylizedMat(0x6b7280, 0.9, 0.04);
+        const templeMoss = makeStylizedMat(0x166534, 0.9, 0.02);
+        const templeVine = makeStylizedMat(0x14532d, 0.88, 0.02);
+        [-(halfW + 1.4), halfW + 1.4].forEach(px => {
+          const pillar = new THREE.Mesh(new THREE.BoxGeometry(3.0, 10.5, 3.0), templeStone);
+          pillar.position.set(px, finishY + 5.2, finishZ);
+          pillar.castShadow = true;
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.2, 3.6), templeMoss);
+          cap.position.set(px, finishY + 10.5, finishZ);
+          streetGroup.add(pillar, cap);
+        });
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 6.4, 2.4, 3.2), templeStone);
+        lintel.position.set(0, finishY + 11.4, finishZ);
+        lintel.castShadow = true;
+        const mossTop = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 6.6, 0.65, 3.3), templeMoss);
+        mossTop.position.set(0, finishY + 12.75, finishZ);
+        streetGroup.add(lintel, mossTop);
+        [-6.5, -2.0, 2.5, 6.8].forEach((vx, vi) => {
+          const v = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.05, 2.4 + (vi % 2) * 1.1, 5), templeVine);
+          v.position.set(vx, finishY + 9.2, finishZ + 1.4);
+          streetGroup.add(v);
+        });
+        const bannerFront = new THREE.Mesh(
+          new THREE.PlaneGeometry(poleOffset * 1.85, 1.75),
+          new THREE.MeshBasicMaterial({
+            map: getProceduralTexture('finish_banner', 1, 1),
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4
+          })
+        );
+        bannerFront.position.set(0, finishY + 11.4, finishZ + 1.66);
+        streetGroup.add(bannerFront);
+
+        // ---- ANCIENT MAYAN TEMPLE RUINS & DENSE JUNGLE BACKDROP BEHIND THE FINISH LINE ----
+        const templeDarkStone = makeStylizedMat(0x4b5563, 0.92, 0.04);
+        // 1. Grand Stepped Mossy Stone Temple Pyramid rising behind the podium clearing
+        const pyrZ = finishZ - 46;
+        const pyrGrp = new THREE.Group();
+        const tiers = [
+          { w: 28, h: 4.2, d: 22, y: 2.1 },
+          { w: 22, h: 4.0, d: 17, y: 6.1 },
+          { w: 16, h: 3.8, d: 13, y: 9.9 },
+          { w: 10.5, h: 3.4, d: 9, y: 13.4 }
+        ];
+        tiers.forEach((tr, ti) => {
+          const blk = new THREE.Mesh(new THREE.BoxGeometry(tr.w, tr.h, tr.d), ti % 2 === 0 ? templeStone : templeDarkStone);
+          blk.position.y = tr.y;
+          blk.castShadow = true;
+          const mTrim = new THREE.Mesh(new THREE.BoxGeometry(tr.w + 0.3, 0.45, tr.d + 0.3), templeMoss);
+          mTrim.position.y = tr.y + tr.h * 0.5;
+          pyrGrp.add(blk, mTrim);
+        });
+        // Temple summit sanctuary & doorway
+        const sanctuary = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.4, 6.2), templeStone);
+        sanctuary.position.y = 17.3;
+        const sanctRoof = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.0, 7.0), templeMoss);
+        sanctRoof.position.y = 19.7;
+        const doorway = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.0, 0.4), makeMat(0x111827, 0.95));
+        doorway.position.set(0, 16.6, 3.05);
+        // Central stone staircase climbing up the front of the pyramid
+        const stairs = new THREE.Mesh(new THREE.BoxGeometry(5.2, 15.6, 1.6), templeDarkStone);
+        stairs.position.set(0, 7.2, 9.2);
+        stairs.rotation.x = -0.46;
+        pyrGrp.add(sanctuary, sanctRoof, doorway, stairs);
+        pyrGrp.position.set(0, finishY, pyrZ);
+        streetGroup.add(pyrGrp);
+
+        // 2. Flanking ruined stone columns, broken walls & mossy blocks behind the finish line
+        [
+          { x: -15.5, z: finishZ - 18, h: 7.2, tilt: 0.08 },
+          { x: 15.5,  z: finishZ - 19, h: 6.4, tilt: -0.1 },
+          { x: -22.0, z: finishZ - 28, h: 8.8, tilt: -0.05 },
+          { x: 22.0,  z: finishZ - 27, h: 8.2, tilt: 0.06 },
+          { x: -12.0, z: finishZ - 32, h: 5.5, tilt: 0.14 },
+          { x: 12.5,  z: finishZ - 33, h: 5.8, tilt: -0.12 }
+        ].forEach(ruin => {
+          const rCol = new THREE.Mesh(new THREE.BoxGeometry(2.4, ruin.h, 2.4), templeStone);
+          rCol.position.set(ruin.x, finishY + ruin.h * 0.5, ruin.z);
+          rCol.rotation.z = ruin.tilt;
+          rCol.castShadow = true;
+          const rCap = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), templeMoss);
+          rCap.position.set(ruin.x - Math.sin(ruin.tilt) * ruin.h * 0.5, finishY + ruin.h, ruin.z);
+          rCap.rotation.z = ruin.tilt;
+          streetGroup.add(rCol, rCap);
+        });
+        // Broken low stone walls flanking the courtyard
+        [-18.5, 18.5].forEach(wx => {
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.2, 1.8), templeDarkStone);
+          wall.position.set(wx, finishY + 1.6, finishZ - 23);
+          wall.rotation.y = wx < 0 ? 0.25 : -0.25;
+          const wallMoss = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.5, 2.0), templeMoss);
+          wallMoss.position.set(wx, finishY + 3.35, finishZ - 23);
+          wallMoss.rotation.y = wx < 0 ? 0.25 : -0.25;
+          streetGroup.add(wall, wallMoss);
+        });
+
+        // 3. Dense towering rainforest backdrop surrounding & framing the ruins behind the finish line!
+        if (state._createJungleCanopyTree3D && state._createPalmTree3D) {
+          for (let bi = 0; bi < 44; bi++) {
+            const bx = -46 + (bi % 11) * 9.2 + ((bi * 7) % 5) - 2;
+            const row = Math.floor(bi / 11);
+            const bz = finishZ - 17 - row * 12.5 - ((bi * 3) % 5);
+            // Keep the immediate podium clearing open in front of the temple
+            if (Math.abs(bx) < 12.5 && bz > finishZ - 32) continue;
+            // Keep the front face of the central pyramid visible
+            if (Math.abs(bx) < 15.5 && bz <= finishZ - 32 && bz >= finishZ - 54) continue;
+            const bTree = (bi % 3 === 0)
+              ? state._createPalmTree3D(bi + 41, true)
+              : state._createJungleCanopyTree3D(bi + 19);
+            bTree.scale.setScalar(1.05 + (bi % 4) * 0.22);
+            bTree.position.set(bx, finishY - 0.3, bz);
+            streetGroup.add(bTree);
+          }
+        }
+      } else {
+        [-poleOffset, poleOffset].forEach(px => {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 6.2, 12), archPoleMat);
+          pole.position.set(px, finishY + 3.1, finishZ);
+          pole.castShadow = true;
+          const finial = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), makeGlossyMat(0xfacc15, 0.2, 0.6));
+          finial.position.set(px, finishY + 6.3, finishZ);
+          streetGroup.add(pole, finial);
+        });
+        const bannerBoard = new THREE.Mesh(new THREE.BoxGeometry(poleOffset * 2 + 0.4, 2.0, 0.38), makeMat(0x1e293b, 0.6));
+        bannerBoard.position.set(0, finishY + 5.2, finishZ);
+        const bannerFront = new THREE.Mesh(
+          new THREE.PlaneGeometry(poleOffset * 2, 1.8),
+          new THREE.MeshBasicMaterial({
+            map: getProceduralTexture('finish_banner', 1, 1),
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4
+          })
+        );
+        bannerFront.position.set(0, finishY + 5.2, finishZ + 0.28);
+        streetGroup.add(bannerBoard, bannerFront);
+      }
 
       const star = createUprightGoldStar();
       star.position.set(0, finishY + 2.55, finishZ - 1.2);
@@ -5145,83 +8103,44 @@
       const crowdHairCols = [0x5a351a, 0xeab308, 0x9a3412, 0x1e293b, 0x7c2d12, 0xec4899];
       const crowdShirts = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0x06b6d4, 0xf97316];
 
-      const crowdSpots = [];
-      const crowdSideX = halfW + 2.2;
-      for (let i = 0; i < 6; i++) {
-        crowdSpots.push({ x: -crowdSideX - (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: 1.25 });
-      }
-      for (let i = 0; i < 6; i++) {
-        crowdSpots.push({ x: crowdSideX + (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: -1.25 });
-      }
-      [-4.2, -1.5, 1.5, 4.2].forEach((cx, idx) => {
-        crowdSpots.push({ x: cx, z: finishZ - 11.5 - (idx % 2) * 1.4, rot: 0 });
-      });
-
-      crowdSpots.forEach((sp, idx) => {
-        const hairCfg = {
-          style: crowdHairStyles[idx % crowdHairStyles.length],
-          color: crowdHairCols[idx % crowdHairCols.length]
-        };
-        const fan = createStudentCharacter(false, false, hairCfg, crowdShirts[(idx + 3) % crowdShirts.length]);
-        fan.shirtMat.color.setHex(crowdShirts[idx % crowdShirts.length]);
-        fan.pantsMat.color.setHex(idx % 2 === 0 ? 0x1e293b : 0x334155);
-        fan.group.scale.setScalar(0.96 + (idx % 3) * 0.08);
-        const bankRise = Math.abs(sp.x) > halfW ? ((Math.abs(sp.x) - halfW) / 115) * 16.0 : 0;
-        const by = getRoadHeight(sp.z) + bankRise;
-        fan.group.position.set(sp.x, by, sp.z);
-        fan.group.rotation.y = sp.rot;
-        streetGroup.add(fan.group);
-        state.schoolFriends.push({ char: fan, baseY: by, phase: idx * 0.85 });
-      });
-
-      // ---- 3 AI MOUNTAIN BIKE COMPETITORS (Distinct bikes & looks! Fastest: 38s Grand Canyon, 40s Mountain Race) ----
+      // ---- 3 AI MOUNTAIN BIKE COMPETITORS (The other 3 characters!) ----
       if (isRace) {
-        const aiSpecs = [
-          {
-            name: 'Alex (Expert)',
-            difficulty: 'expert',
-            targetTime: isCanyon ? 38.0 : 40.0,
-            laneIdx: 3,
-            bikeColor: 0x06b6d4,
-            bikeAccent: 0xfacc15,
-            shirtColor: 0x0284c7,
-            pantsColor: 0x0f172a,
-            hair: { style: 'spiky', color: 0xeab308 },
-            bagColor: 0xfacc15,
-            helmet: { color: 0x06b6d4, stripe: 0xfef08a }
-          },
-          {
-            name: 'Maya (Medium)',
-            difficulty: 'medium',
-            targetTime: isCanyon ? 45.0 : 47.0,
-            laneIdx: 1,
-            bikeColor: 0xf97316,
-            bikeAccent: 0xffffff,
-            shirtColor: 0xea580c,
-            pantsColor: 0x1e293b,
-            hair: { style: 'ponytail', color: 0x9a3412 },
-            bagColor: 0xf97316,
-            helmet: { color: 0xf97316, stripe: 0xffffff }
-          },
-          {
-            name: 'Sam (Medium)',
-            difficulty: 'medium',
-            targetTime: isCanyon ? 41.5 : 43.5,
-            laneIdx: 4,
-            bikeColor: 0x8b5cf6,
-            bikeAccent: 0xf472b6,
-            shirtColor: 0x7c3aed,
-            pantsColor: 0x312e81,
-            hair: { style: 'buns', color: 0x1e293b },
-            bagColor: 0xec4899,
-            helmet: { color: 0x8b5cf6, stripe: 0xf472b6 }
-          }
+        const playerHair = getEquippedHair();
+        const altHairPool = [
+          { style: 'spiky', color: 0xfacc15 },
+          { style: 'ponytail', color: 0x9a3412 },
+          { style: 'buns', color: 0x1e293b },
+          { style: 'bob', color: 0xec4899 },
+          { style: 'curly', color: 0x7c2d12 }
+        ].filter(h => h.style !== playerHair.style || h.color !== playerHair.color);
+
+        // The other 3 characters (everyone except the chosen player!) are the 3 AI Racers!
+        const otherRacers = getOtherCharacters();
+        const aiTiers = [
+          { difficulty: 'expert', label: 'Expert', targetTime: isCanyon ? 38.0 : 40.0, laneIdx: 3 },
+          { difficulty: 'medium', label: 'Medium', targetTime: isCanyon ? 45.0 : 47.0, laneIdx: 1 },
+          { difficulty: 'medium', label: 'Medium', targetTime: isCanyon ? 41.5 : 43.5, laneIdx: 4 }
         ];
+        const aiSpecs = otherRacers.map((ch, i) => ({
+          charId: ch.id,
+          name: `${ch.name} (${aiTiers[i].label})`,
+          difficulty: aiTiers[i].difficulty,
+          targetTime: aiTiers[i].targetTime,
+          laneIdx: aiTiers[i].laneIdx,
+          bikeColor: ch.bikeColor,
+          bikeAccent: ch.bikeAccent,
+          shirtColor: ch.shirtColor,
+          pantsColor: ch.pantsColor,
+          skinColor: ch.skinColor,
+          hair: ch.hair,
+          bagColor: ch.bagColor,
+          helmet: ch.helmet
+        }));
         aiSpecs.forEach((sp, idx) => {
           const aiRigGrp = new THREE.Group();
           const aiBikeSpec = { id: 'mountain_pro', color: sp.bikeColor, accent: sp.bikeAccent, isMountain: true };
           const aiBike = createBicycle3D(aiBikeSpec);
-          const aiRider = createStudentCharacter(true, true, sp.hair, sp.bagColor, sp.bikeAccent, sp.helmet);
+          const aiRider = createStudentCharacter(true, true, sp.hair, sp.bagColor, sp.bikeAccent, sp.helmet, sp.skinColor);
           aiRider.shirtMat.color.setHex(sp.shirtColor);
           if (sp.pantsColor && aiRider.pantsMat) aiRider.pantsMat.color.setHex(sp.pantsColor);
           poseRiderOnBike(aiRider, aiBikeSpec);
@@ -5264,10 +8183,14 @@
       const mtbSpec = BIKE_CATALOG.find(b => b.id === 'mountain_pro') || getEquippedBike();
       const bike = createBicycle3D(mtbSpec);
       const eqBag = getEquippedBag();
-      const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
+      const selCharMtn = getSelectedCharacter();
+      const rider = createStudentCharacter(true, true, selCharMtn.hair || getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet(), selCharMtn.skinColor);
+      rider.shirtMat.color.setHex(selCharMtn.shirtColor);
+      if (rider.pantsMat) rider.pantsMat.color.setHex(selCharMtn.pantsColor);
       poseRiderOnBike(rider, mtbSpec);
-      const backpackPup = createBackpackPuppy3D();
+      const backpackPup = createBackpackPuppy3D(false, isJungle);
       rider.backpack.add(backpackPup.group);
+      upgradeBikeBackpackAndPuppy(rider, backpackPup, eqBag, false, isJungle);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
       state.bikeRig = { group: rigGroup, bike, rider, backpackPup };
@@ -5325,17 +8248,68 @@
           let charObj;
           if (entry.isPlayer) {
             const eqBag = getEquippedBag();
-            charObj = createStudentCharacter(false, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
+            // Helmets off on the podium so everyone's unique hairstyle & outfit stand out clearly!
+            charObj = createStudentCharacter(false, false, getEquippedHair(), eqBag.color, eqBag.accent, null);
           } else {
             const sp = entry.spec;
-            charObj = createStudentCharacter(false, true, sp.hair, sp.bagColor, sp.bikeAccent, sp.helmet);
+            charObj = createStudentCharacter(false, false, sp.hair, sp.bagColor, sp.bikeAccent, null);
             charObj.shirtMat.color.setHex(sp.shirtColor);
+            if (sp.pantsColor && charObj.pantsMat) charObj.pantsMat.color.setHex(sp.pantsColor);
           }
           const standY = 0.22 + sc.h + 0.1;
           charObj.group.position.set(sc.x, standY, 0);
           charObj.group.rotation.y = 0; // Facing camera (+Z)
           podiumGroup.add(charObj.group);
-          podiumRiders.push({ char: charObj, baseY: standY, phase: idx * 1.4, isPlayer: entry.isPlayer });
+          const riderEntry = { char: charObj, baseY: standY, phase: idx * 1.4, isPlayer: entry.isPlayer, glbMixer: null };
+          podiumRiders.push(riderEntry);
+
+          // On the podium, show each character's REAL 3D .glb (player's chosen character & the AI rivals' real .glbs!) doing the CHEER animation!
+          if (entry.isPlayer) {
+            const pCharId = getSelectedCharacter().id;
+            loadGlbAsset(pCharId).then(gltf => {
+              if (!gltf || !gltf.scene || !charObj || !charObj.group) return;
+              const pBoy = gltf.scene;
+              if (pBoy.parent) pBoy.parent.remove(pBoy);
+              pBoy.position.set(0, 0, 0);
+              pBoy.rotation.set(0, 0, 0);
+              pBoy.scale.set(1, 1, 1);
+              pBoy.updateMatrixWorld(true);
+              const box = new THREE.Box3().setFromObject(pBoy);
+              const size = new THREE.Vector3();
+              const center = new THREE.Vector3();
+              box.getSize(size);
+              box.getCenter(center);
+              const scale = 1.72 / Math.max(0.001, size.y);
+              pBoy.scale.setScalar(scale);
+              pBoy.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+              pBoy.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } });
+              charObj.group.children.forEach(ch => { ch.visible = false; });
+              charObj.group.add(pBoy);
+              if (gltf.animations && gltf.animations.length > 0) {
+                const pMixer = new THREE.AnimationMixer(pBoy);
+                const rawCheer = gltf.animations.find(a => /cheer/i.test(a.name)) || gltf.animations[0];
+                const cheerClip = rawCheer.clone();
+                cheerClip.tracks.forEach(tr => {
+                  if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                    const vals = tr.values;
+                    const bx = vals[0], bz = vals[2];
+                    for (let vi = 0; vi < vals.length; vi += 3) { vals[vi] = bx; vals[vi + 2] = bz; }
+                  }
+                });
+                pMixer.clipAction(cheerClip).play();
+                riderEntry.glbMixer = pMixer;
+              }
+            });
+          } else {
+            attachRecoloredBoyGlb(charObj.group, {
+              modelName: (entry.spec && entry.spec.charId) || 'boy2',
+              hoodieHex: null,
+              animName: 'cheer',
+              height: 1.68,
+              phase: idx * 1.7,
+              onMixer: m => { riderEntry.glbMixer = m; }
+            });
+          }
         }
       });
 
@@ -5571,15 +8545,32 @@
       });
     }
 
+    let selectedDifficulty = 'easy';
+
     function renderMenuLevels() {
       ui.menuStars.textContent = saveData.stars;
       ui.shopStars.textContent = saveData.stars;
       const levelsStarsEl = document.getElementById('levels-stars');
       if (levelsStarsEl) levelsStarsEl.textContent = saveData.stars;
+      const diffStarsEl = document.getElementById('diff-stars');
+      if (diffStarsEl) diffStarsEl.textContent = saveData.stars;
+      const levelsTitleEl = document.getElementById('levels-title');
+      if (levelsTitleEl) {
+        levelsTitleEl.textContent =
+          selectedDifficulty === 'easy' ? '☀️ Easy School Run'
+          : selectedDifficulty === 'hard' ? '❄️ Late School Run'
+          : '🏁 Race';
+      }
       updateMusicButtons();
       ui.levelList.innerHTML = '';
 
       LEVELS.forEach((lv, idx) => {
+        const inBucket =
+          selectedDifficulty === 'easy' ? (lv.id >= 1 && lv.id <= 5)
+          : selectedDifficulty === 'hard' ? (lv.id >= 6 && lv.id <= 10)
+          : !!lv.isMountain;
+        if (!inBucket) return;
+
         const cleared = saveData.clearedLevels.includes(lv.id);
         const isLocked = isLevelLocked(lv);
         const needsBike = !!(lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike));
@@ -5592,7 +8583,7 @@
           (isLocked ? ' locked' : '');
 
         const best = saveData.bestTimes ? saveData.bestTimes[lv.id] : undefined;
-        const prefix = lv.isCanyon ? '🏜️ BONUS: ' : (lv.isMountainRace ? '🏁 BONUS: ' : (lv.isMountain ? '🏔️ BONUS: ' : (lv.isSnow ? `❄️ Lv ${lv.id}: ` : `Lv ${lv.id}: `)));
+        const prefix = lv.isJungle ? '🌴 ' : (lv.isCanyon ? '🏜️ ' : (lv.isMountainRace ? '🏁 ' : (lv.isMountain ? '🏔️ ' : (lv.isSnow ? `❄️ Lv ${lv.id}: ` : `Lv ${lv.id}: `))));
         const medalIcon = lv.isMountainRace && saveData.raceBestMedal
           ? (saveData.raceBestMedal === 1 ? '🥇' : (saveData.raceBestMedal === 2 ? '🥈' : '🥉'))
           : '';
@@ -5606,7 +8597,7 @@
         const rightHtml = isLocked
           ? `<div class="level-reward">🔒 Locked</div><div class="level-time" style="color:#fde047;">${lockSub}</div>`
           : lv.isMountain
-            ? `<div class="level-reward">${medalIcon ? `${medalIcon} ` : ''}+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : (lv.isMountainRace ? '🏁 4-Rider Race' : '⏱ Time Trial')}</div>`
+            ? `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : (lv.isMountainRace ? '🏁 4-Rider Race' : '⏱ Time Trial')}</div>`
             : `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">⏱ ${lv.timeLimit}s</div>`;
 
         btn.innerHTML = `
@@ -5650,16 +8641,20 @@
           (lv.isMountain ? ' mountain-row' : '') +
           (hasRec ? ' has-record' : '');
 
-        const title = lv.isCanyon
-          ? `🏜️ BONUS: ${lv.name}`
-          : (lv.isMountainRace
-            ? `🏁 BONUS: ${lv.name}`
-            : (lv.isMountain ? `🏔️ BONUS: ${lv.name}` : `${lv.isSnow ? '❄️ ' : ''}Lv ${lv.id}: ${lv.name}`));
-        const sub = lv.isCanyon
-          ? `6-Lane Grand Canyon Race · ${lv.routeLength}m`
-          : (lv.isMountainRace
-            ? `6-Lane Mountain Race · ${lv.routeLength}m`
-            : (lv.isMountain ? `Epic Downhill Time Trial · ${lv.routeLength}m` : `Limit: ${lv.timeLimit}s · ${lv.routeLength}m`));
+        const title = lv.isJungle
+          ? `🌴 ${lv.name}`
+          : (lv.isCanyon
+            ? `🏜️ ${lv.name}`
+            : (lv.isMountainRace
+              ? `🏁 ${lv.name}`
+              : (lv.isMountain ? `🏔️ ${lv.name}` : `${lv.isSnow ? '❄️ ' : ''}Lv ${lv.id}: ${lv.name}`)));
+        const sub = lv.isJungle
+          ? `6-Lane Jungle Race · ${lv.routeLength}m`
+          : (lv.isCanyon
+            ? `6-Lane Grand Canyon Race · ${lv.routeLength}m`
+            : (lv.isMountainRace
+              ? `6-Lane Mountain Race · ${lv.routeLength}m`
+              : (lv.isMountain ? `Epic Downhill Time Trial · ${lv.routeLength}m` : `Limit: ${lv.timeLimit}s · ${lv.routeLength}m`)));
 
         row.innerHTML = `
           <div class="hof-level-info">
@@ -5768,6 +8763,8 @@
       state.isMountain = !!cfg.isMountain;
       state.isMountainRace = !!cfg.isMountainRace;
       state.isCanyon = !!cfg.isCanyon;
+      state.isJungle = !!cfg.isJungle;
+      state.conceptA = !cfg.isMountain;
       state.cliffLaunched = false;
       state.riverLaunched = false;
       state.pupFloatT = 0;
@@ -5780,6 +8777,10 @@
       ui.btnPedal.classList.remove('active');
 
       ui.menuOverlay.classList.add('hidden');
+      const charOverlayEl = document.getElementById('character-overlay');
+      if (charOverlayEl) charOverlayEl.classList.add('hidden');
+      const diffOverlayEl = document.getElementById('difficulty-overlay');
+      if (diffOverlayEl) diffOverlayEl.classList.add('hidden');
       const levelsOverlayEl = document.getElementById('levels-overlay');
       if (levelsOverlayEl) levelsOverlayEl.classList.add('hidden');
       ui.hofOverlay.classList.add('hidden');
@@ -5790,18 +8791,18 @@
 
       if (cfg.isMountain) {
         state.mode = 'street';
-        applyWeatherTheme(cfg.isCanyon ? 'canyon' : 'mountain');
+        applyWeatherTheme(cfg.isJungle ? 'jungle' : (cfg.isCanyon ? 'canyon' : 'mountain'));
         snowParticles.visible = false;
 
         buildMountainWorld(cfg);
         houseGroup.visible = false;
         streetGroup.visible = true;
 
-        ui.hudLevel.textContent = cfg.isCanyon ? '🏜️ 1st/4' : (cfg.isMountainRace ? '🏁 1st/4' : '🏔️ Mtn');
+        ui.hudLevel.textContent = cfg.isJungle ? '🌴 1st/4' : (cfg.isCanyon ? '🏜️ 1st/4' : (cfg.isMountainRace ? '🏁 1st/4' : '🏔️ Mtn'));
         ui.hudTimer.textContent = formatStopwatch(0);
         ui.hudTimer.classList.remove('urgent');
 
-        ui.progStartIcon.textContent = cfg.isCanyon ? '🏜️' : (cfg.isMountainRace ? '🏁' : '🏔️');
+        ui.progStartIcon.textContent = cfg.isJungle ? '🌴' : (cfg.isCanyon ? '🏜️' : (cfg.isMountainRace ? '🏁' : '🏔️'));
         ui.progEndIcon.textContent = '🏁';
         ui.streetProgFill.style.width = '0%';
         ui.streetDistLabel.textContent = `${cfg.routeLength}m`;
@@ -5818,11 +8819,13 @@
 
         audio.startMusic('mountain');
         showToast(
-          cfg.isCanyon
-            ? '🏜️ Grand Canyon Race! Dodge cacti & rocks — mega cliff jump ahead!'
-            : (cfg.isMountainRace
-              ? '🏁 Mountain Race! Beat the 3 AI riders to the valley podium!'
-              : '🏔️ Mountain Time Trial! Finish under 50s to unlock Mountain Race!'),
+          cfg.isJungle
+            ? '🌴 Jungle Race! Dodge panthers, giant snakes, elephants, monkeys & crocs!'
+            : (cfg.isCanyon
+              ? '🏜️ Grand Canyon Race! Dodge cacti & rocks — mega cliff jump ahead!'
+              : (cfg.isMountainRace
+                ? '🏁 Mountain Race! Beat the 3 AI riders to the valley podium!'
+                : '🏔️ Mountain Time Trial! Finish under 50s to unlock Mountain Race!')),
           2700
         );
         return;
@@ -5853,6 +8856,11 @@
       camera.lookAt(0, 0.5, 0.5);
       skyGroup.position.set(0, 0, 0);
 
+      if (new URLSearchParams(location.search).get('street') === '1') {
+        enterStreetPhase();
+        return;
+      }
+
       audio.startMusic('house');
       if (state.puppyStolenKind) {
         const stolenWord = state.puppyStolenKind === 'shoe' ? 'shoe' : 'backpack';
@@ -5865,6 +8873,7 @@
     function enterStreetPhase() {
       const cfg = LEVELS[state.levelIndex];
       state.mode = 'street';
+      applyWeatherTheme(cfg.isSnow ? 'snow' : 'sunny');
       buildStreetWorld(cfg);
 
       houseGroup.visible = false;
@@ -5972,21 +8981,21 @@
 
         if (cfg.isMountainRace) {
           if (racePlace === 1) {
-            ui.resultEmoji.textContent = '🥇';
-            ui.resultTitle.textContent = '1st Place — Gold Medal!';
-            ui.resultMsg.textContent = 'Champion of the mountain! The crowd and your puppy are going wild!';
+            ui.resultEmoji.textContent = '🏆';
+            ui.resultTitle.textContent = '1st Place!';
+            ui.resultMsg.textContent = 'Champion of the track! The crowd and your puppy are going wild!';
           } else if (racePlace === 2) {
-            ui.resultEmoji.textContent = '🥈';
-            ui.resultTitle.textContent = '2nd Place — Silver Medal!';
+            ui.resultEmoji.textContent = '🏁';
+            ui.resultTitle.textContent = '2nd Place!';
             ui.resultMsg.textContent = 'Awesome podium finish! Your puppy is celebrating with the crowd!';
           } else if (racePlace === 3) {
-            ui.resultEmoji.textContent = '🥉';
-            ui.resultTitle.textContent = '3rd Place — Bronze Medal!';
+            ui.resultEmoji.textContent = '🏁';
+            ui.resultTitle.textContent = '3rd Place!';
             ui.resultMsg.textContent = 'You made the podium! The crowd and your puppy cheered you on!';
           } else {
             ui.resultEmoji.textContent = '🏁';
             ui.resultTitle.textContent = '4th Place — Nice Try!';
-            ui.resultMsg.textContent = 'So close to a medal! Hit those dirt jumps to beat the AI riders!';
+            ui.resultMsg.textContent = 'So close! Hit those dirt jumps to beat the other riders!';
           }
         } else if (cfg.isMountain) {
           ui.resultEmoji.textContent = unlockedRaceNow ? '🏁' : (isNewRecord ? '🎆' : '🏔️');
@@ -6217,17 +9226,95 @@
       else returnToMenu();
     });
     const btnOpenLevels = document.getElementById('btn-open-levels');
+    const charOverlay = document.getElementById('character-overlay');
+    const charSelectGrid = document.getElementById('char-select-grid');
+    const charStarsEl = document.getElementById('char-stars');
+    const btnCharContinue = document.getElementById('btn-char-continue');
+    const btnCloseChar = document.getElementById('btn-close-char');
     const levelsOverlay = document.getElementById('levels-overlay');
     const btnCloseLevels = document.getElementById('btn-close-levels');
-    if (btnOpenLevels && levelsOverlay) {
-      btnOpenLevels.addEventListener('click', () => {
-        audio.unlock();
-        renderMenuLevels();
-        levelsOverlay.classList.remove('hidden');
+
+    function renderCharacterSelect() {
+      if (!charSelectGrid) return;
+      if (charStarsEl) charStarsEl.textContent = saveData.stars;
+      const curId = getSelectedCharacter().id;
+      charSelectGrid.innerHTML = '';
+      CHARACTER_CATALOG.forEach(ch => {
+        const selected = ch.id === curId;
+        const btn = document.createElement('button');
+        btn.className = `char-tile${selected ? ' selected' : ''}`;
+        btn.innerHTML = `
+          <div class="char-portrait-wrap">
+            <img src="${ch.portrait}" alt="${ch.name}" />
+          </div>
+          <div class="char-name">${ch.name}</div>
+          ${selected ? '<div class="char-badge">✓ Playing as ' + ch.name + '</div>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          audio.unlock();
+          audio.pickup();
+          saveData.selectedChar = ch.id;
+          persistSave();
+          renderCharacterSelect();
+        });
+        charSelectGrid.appendChild(btn);
       });
     }
+
+    if (btnOpenLevels && charOverlay) {
+      btnOpenLevels.addEventListener('click', () => {
+        audio.unlock();
+        renderCharacterSelect();
+        charOverlay.classList.remove('hidden');
+      });
+    }
+    const diffOverlay = document.getElementById('difficulty-overlay');
+    const diffStarsEl = document.getElementById('diff-stars');
+    const btnDiffEasy = document.getElementById('btn-diff-easy');
+    const btnDiffHard = document.getElementById('btn-diff-hard');
+    const btnDiffRace = document.getElementById('btn-diff-race');
+    const btnCloseDiff = document.getElementById('btn-close-diff');
+
+    function openDifficultyLevels(diff) {
+      audio.unlock();
+      selectedDifficulty = diff;
+      if (diffOverlay) diffOverlay.classList.add('hidden');
+      renderMenuLevels();
+      if (levelsOverlay) levelsOverlay.classList.remove('hidden');
+    }
+
+    if (btnDiffEasy) btnDiffEasy.addEventListener('click', () => openDifficultyLevels('easy'));
+    if (btnDiffHard) btnDiffHard.addEventListener('click', () => openDifficultyLevels('hard'));
+    if (btnDiffRace) btnDiffRace.addEventListener('click', () => openDifficultyLevels('race'));
+
+    if (btnCharContinue && charOverlay && diffOverlay) {
+      btnCharContinue.addEventListener('click', () => {
+        audio.unlock();
+        charOverlay.classList.add('hidden');
+        if (diffStarsEl) diffStarsEl.textContent = saveData.stars;
+        diffOverlay.classList.remove('hidden');
+      });
+    }
+    if (btnCloseDiff && diffOverlay) {
+      btnCloseDiff.addEventListener('click', () => {
+        diffOverlay.classList.add('hidden');
+        if (charOverlay) {
+          renderCharacterSelect();
+          charOverlay.classList.remove('hidden');
+        }
+      });
+    }
+    if (btnCloseChar && charOverlay) {
+      btnCloseChar.addEventListener('click', () => charOverlay.classList.add('hidden'));
+    }
     if (btnCloseLevels && levelsOverlay) {
-      btnCloseLevels.addEventListener('click', () => levelsOverlay.classList.add('hidden'));
+      btnCloseLevels.addEventListener('click', () => {
+        levelsOverlay.classList.add('hidden');
+        if (diffOverlay) {
+          if (diffStarsEl) diffStarsEl.textContent = saveData.stars;
+          diffOverlay.classList.remove('hidden');
+        }
+      });
     }
 
     ui.btnResMenu.addEventListener('click', () => {
@@ -6264,6 +9351,7 @@
           equippedBag: 'classic_red',
           ownedHelmets: ['classic_red'],
           equippedHelmet: 'classic_red',
+          selectedChar: 'boy',
           musicOn: saveData.musicOn
         };
         persistSave();
@@ -6279,6 +9367,9 @@
     function isCollidingHouse(nx, nz, r = 0.36) {
       if (nx < -6.0 + 0.15 + r || nx > 6.0 - 0.15 - r || nz < -6.0 + 0.15 + r) return true;
       if (nz > 6.0 - 0.15 - r && Math.abs(nx) > 1.05) return true;
+      // Keep the front door 100% solid while shut so the player never glitches through before collecting all 3 items!
+      const frontDoorOpen = Object.values(state.tasks).every(Boolean);
+      if (!frontDoorOpen && nz > 5.38) return true;
       if (nz > 6.2) return true;
       for (let i = 0; i < state.houseColliders.length; i++) {
         const c = state.houseColliders[i];
@@ -6318,7 +9409,7 @@
       }
 
       const mag = Math.hypot(mx, mz);
-      const speed = 5.4;
+      const speed = 4.86;
       let moving = false;
       if (mag > 0.08) {
         moving = true;
@@ -6348,6 +9439,24 @@
         state.player.legR.rotation.x = -swing;
         state.player.armL.rotation.x = -swing * 0.85;
         state.player.armR.rotation.x = swing * 0.85;
+        if (state.player.glbMixer && state.player.setGlbAnim) {
+          if (moving) {
+            state.player.glbIdleTimer = 0;
+            state.player.setGlbAnim('walk', 0.16);
+          } else {
+            state.player.glbIdleTimer = (state.player.glbIdleTimer || 0) + dt;
+            if (state.player.glbIdleTimer > 2.0 && state.player.glbActions.cheer) {
+              state.player.setGlbAnim('cheer', 0.25);
+            } else if (state.player.glbActions.look_around) {
+              state.player.setGlbAnim('look_around', 0.22);
+            }
+          }
+          state.player.glbMixer.update(dt * (state.player.glbCurAnim === 'walk' ? 1.45 : 1.0));
+        } else if (state.player.glbModel) {
+          // Gentle bounce preview when using a non-animated GLB (automatically replaced by real skeletal clip once animated boy.glb is exported!)
+          if (state.player.glbBaseY === undefined) state.player.glbBaseY = state.player.glbModel.position.y;
+          state.player.glbModel.position.y = state.player.glbBaseY + (moving ? Math.abs(Math.sin(t * 11)) * 0.08 : 0);
+        }
       }
 
       // Cute bedroom puppy: follows player on Lv 1-2, or playfully steals backpack/shoe on Lv 3+!
@@ -6444,16 +9553,50 @@
             ps.y = 0;
           }
         } else {
-          const dx = state.playerX - ps.x;
-          const dz = state.playerZ - ps.z;
-          const dist = Math.hypot(dx, dz);
-          if (dist > 1.35) {
-            const pSpd = Math.min(4.6, (dist - 1.0) * 2.8) * dt;
-            const nx = ps.x + (dx / dist) * pSpd;
-            const nz = ps.z + (dz / dist) * pSpd;
-            if (!isCollidingHouse(nx, ps.z, 0.44)) ps.x = nx;
-            if (!isCollidingHouse(ps.x, nz, 0.44)) ps.z = nz;
-            ps.rot = Math.atan2(dx, dz);
+          const dxPlayer = state.playerX - ps.x;
+          const dzPlayer = state.playerZ - ps.z;
+          const distToPlayer = Math.hypot(dxPlayer, dzPlayer);
+          if (distToPlayer > 1.35) {
+            // Check if a straight line to the player is clear of walls & furniture
+            let lineClear = true;
+            const steps = Math.max(2, Math.ceil(distToPlayer / 0.45));
+            for (let s = 1; s < steps; s++) {
+              const frac = s / steps;
+              if (isCollidingHouse(ps.x + dxPlayer * frac, ps.z + dzPlayer * frac, 0.36)) {
+                lineClear = false;
+                break;
+              }
+            }
+            let goalX = state.playerX;
+            let goalZ = state.playerZ;
+            if (!lineClear) {
+              // Navigate smoothly through doorways & around furniture using the 16-node house graph!
+              const curNodeId = findNearestHouseNode(ps.x, ps.z);
+              const playerNodeId = findNearestHouseNode(state.playerX, state.playerZ);
+              const fPath = computeHousePath(curNodeId, playerNodeId, 999, 999);
+              let wpId = fPath[0];
+              if (fPath.length > 1 && Math.hypot(HOUSE_NAV_NODES[wpId].x - ps.x, HOUSE_NAV_NODES[wpId].z - ps.z) < 0.65) {
+                wpId = fPath[1];
+              }
+              goalX = HOUSE_NAV_NODES[wpId].x;
+              goalZ = HOUSE_NAV_NODES[wpId].z;
+            }
+            const gdx = goalX - ps.x;
+            const gdz = goalZ - ps.z;
+            const gDist = Math.hypot(gdx, gdz);
+            if (gDist > 0.08) {
+              const pSpd = Math.min(4.4, Math.max(2.6, (distToPlayer - 0.8) * 2.5)) * dt;
+              const step = Math.min(gDist, pSpd);
+              const nx = ps.x + (gdx / gDist) * step;
+              const nz = ps.z + (gdz / gDist) * step;
+              if (!isCollidingHouse(nx, ps.z, 0.36)) ps.x = nx;
+              if (!isCollidingHouse(ps.x, nz, 0.36)) ps.z = nz;
+              const targetRot = Math.atan2(gdx, gdz);
+              let rDiff = targetRot - ps.rot;
+              while (rDiff > Math.PI) rDiff -= Math.PI * 2;
+              while (rDiff < -Math.PI) rDiff += Math.PI * 2;
+              ps.rot += rDiff * Math.min(1, dt * 12);
+            }
             state.puppy.legs.forEach((leg, i) => {
               leg.rotation.x = Math.sin(t * 15 + (i % 2 === 0 ? 0 : Math.PI)) * 0.5;
             });
@@ -6463,11 +9606,26 @@
         }
         state.puppy.group.position.set(ps.x, ps.y, ps.z);
         state.puppy.group.rotation.y = ps.rot;
+        if (state.puppy.glbModel) {
+          const pupMoving = ps.stealing || (!ps.onBed && !ps.hopping && Math.hypot(state.playerX - ps.x, state.playerZ - ps.z) > 1.35);
+          const hopFreq = ps.stealing ? 16 : 12;
+          const hopH = pupMoving ? Math.abs(Math.sin(t * hopFreq)) * 0.11 : Math.abs(Math.sin(t * 4.5)) * 0.015;
+          state.puppy.glbModel.position.y = (state.puppy.glbBaseY || 0) + hopH;
+          state.puppy.glbModel.rotation.z = pupMoving ? Math.sin(t * hopFreq) * 0.08 : 0;
+          if (state.puppy.glbUniforms) {
+            const targetMove = pupMoving ? 1.0 : 0.0;
+            state.puppy._pupMoveBlend = (state.puppy._pupMoveBlend || 0) + (targetMove - (state.puppy._pupMoveBlend || 0)) * Math.min(1, dt * 10);
+            state.puppy.glbUniforms.forEach(u => {
+              u.uTime.value = t;
+              u.uMove.value = state.puppy._pupMoveBlend;
+              u.uWagSpeed.value = ps.stealing ? 22.0 : (pupMoving ? 17.0 : 12.0);
+            });
+          }
+        }
       }
 
-      // Animate & collect the 4 morning tasks
+      // Animate & collect the 3 morning tasks
       const taskLabels = {
-        uniform: '👕 Uniform On!',
         teeth: '🪥 Teeth Sparkling Clean!',
         bag: state.puppyStolenKind === 'shoe' ? '👟 Caught the puppy & got your shoe!' : (state.puppyStolenKind === 'bag' ? '🎒 Caught the puppy & got your backpack!' : '🎒 School Bag Packed!'),
         breakfast: '🥣 Yummy Breakfast Eaten!'
@@ -6491,14 +9649,9 @@
           audio.pickup();
           triggerHaptic('medium');
           spawnFxBurst(tm.x, 1.0, tm.z, [0xfef08a, 0x38bdf8, 0x4ade80, 0xf472b6], 18, 4.2, 4.8, 0.72, 1.1);
-          if (key === 'uniform' && state.player) {
-            state.player.shirtMat.color.setHex(0x2563eb);
-            state.player.pantsMat.color.setHex(0x1e293b);
-            state.player.collar.visible = true;
-            if (state.player.tie) state.player.tie.visible = true;
-          }
           if (key === 'bag' && state.player) {
             state.player.backpack.visible = true;
+            if (state.player.glbBackpack) state.player.glbBackpack.visible = true;
           }
           updateTaskChipsUI();
 
@@ -6508,6 +9661,15 @@
       });
 
       const allDone = Object.values(state.tasks).every(Boolean);
+      if (state.frontDoorPivot) {
+        // Swing the front door smoothly wide open outward once all 3 items are collected!
+        const targetDoorRot = allDone ? (Math.PI * 0.62) : 0;
+        if (allDone && !state.frontDoorOpenedSound) {
+          state.frontDoorOpenedSound = true;
+          audio.doorOpen();
+        }
+        state.frontDoorPivot.rotation.y += (targetDoorRot - state.frontDoorPivot.rotation.y) * Math.min(1, dt * 6.5);
+      }
       if (state.exitRing) {
         state.exitRing.material.opacity = allDone ? (0.65 + Math.sin(t * 7) * 0.25) : 0.22;
         state.exitRing.scale.setScalar(allDone ? (1.02 + Math.sin(t * 6) * 0.1) : 1.0);
@@ -6641,11 +9803,15 @@
       const steerDelta = targetX - state.bikeX;
       state.bikeX += steerDelta * Math.min(1, dt * 12.5);
 
-      // Ground height (pavement is +0.14 on outer lanes 0 & 3 in regular/snow street levels)
+      // Ground height (pavement is +0.14 on outer lanes 0 & 3 in regular/snow street levels; arched bridge deck on Jungle Race)
       const isPavement = !state.isMountain && (state.bikeLane === 0 || state.bikeLane === 3);
-      const groundY = getRoadHeight(state.bikeZ) + (isPavement ? 0.14 : 0.0);
+      const bridgeInfo = getJungleBridgeInfo(state.bikeX, state.bikeZ);
+      const groundY = getRoadHeight(state.bikeZ) + (isPavement ? 0.14 : 0.0) + bridgeInfo.height;
+      const effectiveSlope = bridgeInfo.onBridge ? bridgeInfo.slope : slope;
 
-      if (state.bikeY > groundY || state.bikeVelY > 0) {
+      // Hug normal downhill slopes smoothly without micro-bouncing; only enter free-fall on real jumps or sheer cliff drops!
+      const isIntentionalAir = state.bikeVelY > 0 || state.fromRampJump || (state.bikeY - groundY >= 0.65);
+      if (isIntentionalAir) {
         state.bikeVelY -= 24.0 * dt;
         state.bikeY += state.bikeVelY * dt;
         if (state.bikeY <= groundY) {
@@ -6660,6 +9826,7 @@
         }
       } else {
         state.bikeY = groundY;
+        state.bikeVelY = 0;
       }
 
       const airborneHeight = Math.max(0, state.bikeY - groundY);
@@ -6697,9 +9864,10 @@
         state.bikeRig.group.rotation.z = Math.max(-0.35, Math.min(0.35, -steerDelta * 0.16));
         const targetBikeYaw = Math.max(-0.36, Math.min(0.36, -steerDelta * 0.16));
         state.bikeRig.group.rotation.y += (targetBikeYaw - state.bikeRig.group.rotation.y) * Math.min(1, dt * 14);
-        state.bikeRig.group.rotation.x = airborneHeight > 0.15
-          ? Math.max(-0.4, Math.min(0.45, state.bikeVelY * 0.04))
-          : slope;
+        const targetBikePitch = airborneHeight > 0.15
+          ? Math.max(-0.42, Math.min(0.45, state.bikeVelY * 0.04))
+          : effectiveSlope;
+        state.bikeRig.group.rotation.x += (targetBikePitch - state.bikeRig.group.rotation.x) * Math.min(1, dt * 12);
 
         // Blink gently during brief invulnerability after crash
         state.bikeRig.group.visible = state.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
@@ -6717,37 +9885,75 @@
           const bp = state.bikeRig.backpackPup;
           if (state.pupFloatT > 0) {
             state.pupFloatT += dt;
+            const bx = bp.basePos ? bp.basePos.x : 0;
+            const by = bp.basePos ? bp.basePos.y : 1.24;
+            const bz = bp.basePos ? bp.basePos.z : -0.25;
             if (state.pupFloatT >= 0.25 && state.pupFloatT <= 2.75) {
               const u = (state.pupFloatT - 0.25) / 2.5; // Full 2.5-second zero-G float!
               const arc = Math.sin(u * Math.PI);
-              bp.fullBody.visible = true;
-              bp.staticPaws.visible = false;
-              bp.group.position.set(0, 1.24 + arc * 1.15, -0.25 - arc * 0.22);
-              bp.head.position.y = 0;
-              bp.head.rotation.z = Math.sin(u * Math.PI * 5.0) * 0.28;
-              bp.tongue.rotation.x = 0.28 + Math.sin(t * 22) * 0.2;
-              bp.ears[0].rotation.z = -2.75 - arc * 0.75;
-              bp.ears[1].rotation.z =  2.75 + arc * 0.75;
-              bp.tailPivot.rotation.z = Math.sin(t * 28) * 0.75;
-              bp.legs.forEach((leg, li) => {
-                leg.rotation.x = Math.sin(t * 24 + li * 1.55) * 0.88;
-                leg.rotation.z = Math.cos(t * 18 + li) * 0.22;
-              });
+              if (bp.glbHolder) {
+                if (bp.glbInBagUniform) bp.glbInBagUniform.value = 0.0;
+                if (bp.glbTimeUniform) bp.glbTimeUniform.value = t;
+                if (bp.glbFloatUniform) bp.glbFloatUniform.value = 1.0;
+                if (bp.glbRimPaws) bp.glbRimPaws.visible = false;
+                if (bp.glbTongue) bp.glbTongue.rotation.x = 0.28 + Math.sin(t * 22) * 0.2;
+                bp.group.position.set(bx, by + arc * 1.15, bz - arc * 0.22);
+                bp.glbHolder.position.y = 0;
+                bp.glbHolder.rotation.z = Math.sin(u * Math.PI * 5.0) * 0.28;
+                bp.glbHolder.rotation.x = Math.sin(u * Math.PI * 3.0) * 0.16;
+              } else {
+                bp.fullBody.visible = true;
+                bp.staticPaws.visible = false;
+                bp.group.position.set(bx, by + arc * 1.15, bz - arc * 0.22);
+                bp.head.position.y = 0;
+                bp.head.rotation.z = Math.sin(u * Math.PI * 5.0) * 0.28;
+                bp.tongue.rotation.x = 0.28 + Math.sin(t * 22) * 0.2;
+                bp.ears[0].rotation.z = -2.75 - arc * 0.75;
+                bp.ears[1].rotation.z =  2.75 + arc * 0.75;
+                bp.tailPivot.rotation.z = Math.sin(t * 28) * 0.75;
+                bp.legs.forEach((leg, li) => {
+                  leg.rotation.x = Math.sin(t * 24 + li * 1.55) * 0.88;
+                  leg.rotation.z = Math.cos(t * 18 + li) * 0.22;
+                });
+              }
             } else if (state.pupFloatT > 2.75) {
               state.pupFloatT = 0;
-              bp.fullBody.visible = false;
-              bp.staticPaws.visible = true;
-              bp.group.position.set(0, 1.24, -0.25);
+              if (bp.glbHolder) {
+                if (bp.glbInBagUniform) bp.glbInBagUniform.value = 1.0;
+                if (bp.glbFloatUniform) bp.glbFloatUniform.value = 0.0;
+                if (bp.glbRimPaws) bp.glbRimPaws.visible = true;
+                bp.glbHolder.rotation.set(0, 0, 0);
+              } else {
+                bp.fullBody.visible = false;
+                bp.staticPaws.visible = true;
+              }
+              bp.group.position.set(bx, by, bz);
             }
           } else {
-            bp.fullBody.visible = false;
-            bp.staticPaws.visible = true;
-            bp.group.position.set(0, 1.24, -0.25);
-            bp.head.position.y = Math.sin(t * 9.5) * 0.018;
-            bp.head.rotation.z = Math.sin(t * 4.5) * 0.12;
-            bp.tongue.rotation.x = 0.22 + Math.sin(t * 14) * 0.14;
-            bp.ears[0].rotation.z = -2.75 + Math.sin(t * 11) * 0.16;
-            bp.ears[1].rotation.z = 2.75 - Math.sin(t * 11) * 0.16;
+            const bx = bp.basePos ? bp.basePos.x : 0;
+            const by = bp.basePos ? bp.basePos.y : 1.24;
+            const bz = bp.basePos ? bp.basePos.z : -0.25;
+            bp.group.position.set(bx, by, bz);
+            if (bp.glbHolder) {
+              if (bp.glbInBagUniform) bp.glbInBagUniform.value = 1.0;
+              if (bp.glbFloatUniform) bp.glbFloatUniform.value = 0.0;
+              if (bp.glbRimPaws) bp.glbRimPaws.visible = true;
+              if (bp.glbTongue) {
+                bp.glbTongue.rotation.x = 0.24 + Math.sin(t * 14) * 0.16;
+                bp.glbTongue.rotation.z = Math.sin(t * 9) * 0.12;
+              }
+              bp.glbHolder.position.y = Math.sin(t * 9.5) * 0.016;
+              bp.glbHolder.rotation.z = Math.sin(t * 4.5) * 0.09;
+              bp.glbHolder.rotation.x = 0;
+            } else {
+              bp.fullBody.visible = false;
+              bp.staticPaws.visible = true;
+              bp.head.position.y = Math.sin(t * 9.5) * 0.018;
+              bp.head.rotation.z = Math.sin(t * 4.5) * 0.12;
+              bp.tongue.rotation.x = 0.22 + Math.sin(t * 14) * 0.14;
+              bp.ears[0].rotation.z = -2.75 + Math.sin(t * 11) * 0.16;
+              bp.ears[1].rotation.z = 2.75 - Math.sin(t * 11) * 0.16;
+            }
           }
         }
       }
@@ -6788,18 +9994,18 @@
             audio.ramp();
             triggerHaptic('heavy');
             showToast('🦅 MEGA CANYON JUMP! Soaring through the clouds!', 2400);
-          } else if (r.isRiverJump) {
+          } else if (r.isRiverJump || r.isLagoonJump) {
             state.riverLaunched = true;
-            state.bikeVelY = 15.2;
+            state.bikeVelY = r.isLagoonJump ? 10.6 : 15.2;
             state.bikeSpeed = Math.max(state.bikeSpeed + 4.8, 30.0);
             state.fromRampJump = true;
             state.landingGraceTimer = 0;
             camShakeTimer = 0.24;
             camShakeMag = 0.18;
-            spawnFxBurst(state.bikeX, state.bikeY + 0.5, state.bikeZ, [0x38bdf8, 0xbae6fd, 0xfef08a, 0xffffff], 20, 6.5, 5.2, 0.68, 1.25);
+            spawnFxBurst(state.bikeX, state.bikeY + 0.5, state.bikeZ, r.isLagoonJump ? [0x2dd4bf, 0x4ade80, 0xfef08a, 0xffffff] : [0x38bdf8, 0xbae6fd, 0xfef08a, 0xffffff], 20, 6.5, 5.2, 0.68, 1.25);
             audio.ramp();
             triggerHaptic('medium');
-            showToast('🌊 RIVER CANYON JUMP! Soaring over the rapids!', 2000);
+            showToast(r.isLagoonJump ? '🐊 BRIDGE AIR! Flying over the crocs!' : '🌊 RIVER CANYON JUMP! Soaring over the rapids!', 2000);
           } else {
             state.bikeVelY = r.isDirt ? 13.4 : 12.8;
             state.bikeSpeed += r.isDirt ? 5.2 : 3.4;
@@ -6875,6 +10081,296 @@
           b.wingR.rotation.z = -flap;
           b.group.position.set(b.x, b.y + Math.sin(t * 2.2 + b.phase) * 0.9, b.z);
           b.group.rotation.y = b.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
+      }
+
+      // ---- JUNGLE RACE ANIMATIONS: PARROTS, TEMPLE BOULDERS, MONKEYS, SNAPPING CROCS & WATERFALL ----
+      if (state.isJungle) {
+        // Animate colorful tropical parrots/toucans
+        for (let i = 0; i < state.canyonBirds.length; i++) {
+          const b = state.canyonBirds[i];
+          b.x += b.dir * b.speed * dt;
+          if (b.x > 19) { b.x = 19; b.dir = -1; }
+          if (b.x < -19) { b.x = -19; b.dir = 1; }
+          const flap = Math.sin(t * 9.0 + b.phase) * 0.58;
+          b.wingL.rotation.z = flap;
+          b.wingR.rotation.z = -flap;
+          b.group.position.set(b.x, b.y + Math.sin(t * 2.6 + b.phase) * 0.8, b.z);
+          b.group.rotation.y = b.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
+
+        // Rolling stone temple boulders: enter from the right (+17) and roll continuously off the left (-17) in a loop!
+        for (let i = 0; i < state.jungleBoulders.length; i++) {
+          const b = state.jungleBoulders[i];
+          b.x -= b.speed * dt;
+          if (b.x < -17.5) b.x = 17.5;
+          b.mesh.position.set(b.x, getRoadHeight(b.z) + 1.15, b.z);
+          b.mesh.rotation.z += b.speed * dt * 0.9;
+          if (airborneHeight < 2.0 && Math.abs(state.bikeX - b.x) < 1.35 && Math.abs(state.bikeZ - b.z) < 1.35) {
+            triggerCrash('🪨 Watch out for the rolling temple boulder!');
+          }
+        }
+
+        // Helper: check if a jungle lane ahead is blocked by a palm tree, ramp, or giant snake so animals walk AROUND them!
+        function isJungleLaneBlocked(laneIdx, zPos) {
+          for (let j = 0; j < state.trailTrees.length; j++) {
+            if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 4.5) return true;
+          }
+          for (let j = 0; j < state.ramps.length; j++) {
+            if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 5.5) return true;
+          }
+          for (let j = 0; j < state.jungleSnakes.length; j++) {
+            if (state.jungleSnakes[j].lanes.includes(laneIdx) && Math.abs(state.jungleSnakes[j].z - zPos) < 3.5) return true;
+          }
+          return false;
+        }
+
+        // Playful bounding jungle monkeys (bounce around any tree trunk instead of clipping through!)
+        for (let i = 0; i < state.jungleMonkeys.length; i++) {
+          const m = state.jungleMonkeys[i];
+          const nextMX = m.x + m.dir * m.speed * dt;
+          let hitTree = false;
+          for (let j = 0; j < state.trailTrees.length; j++) {
+            const tr = state.trailTrees[j];
+            if (Math.abs(tr.z - m.z) < 2.2 && Math.abs(tr.x - nextMX) < 1.55) { hitTree = true; break; }
+          }
+          if (nextMX > 8.2 || nextMX < -8.2 || hitTree) {
+            m.dir = -m.dir;
+          } else {
+            m.x = nextMX;
+          }
+          const hop = Math.abs(Math.sin(t * 7.5 + m.phase)) * 0.72;
+          m.group.position.set(m.x, getRoadHeight(m.z) + hop, m.z);
+          m.group.rotation.y = m.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          if (m.arms && m.legs) {
+            const mSwing = Math.sin(t * 14 + m.phase) * 0.85;
+            m.arms[0].rotation.x = mSwing;
+            m.arms[1].rotation.x = -mSwing;
+            m.legs[0].rotation.x = -mSwing * 0.9;
+            m.legs[1].rotation.x = mSwing * 0.9;
+          }
+          if (airborneHeight < 1.5 && Math.abs(state.bikeX - m.x) < 0.95 && Math.abs(state.bikeZ - m.z) < 0.95) {
+            triggerCrash('🐒 Cheeky monkey! Watch out!');
+          }
+        }
+
+        // Prowling Black Panthers running uphill (+Z) towards the player, weaving cleanly AROUND trees & obstacles!
+        for (let i = 0; i < state.junglePanthers.length; i++) {
+          const p = state.junglePanthers[i];
+          if (isJungleLaneBlocked(p.laneIdx, p.z + 5.5) || isJungleLaneBlocked(p.laneIdx, p.z + 2.5)) {
+            const cands = [p.laneIdx - 1, p.laneIdx + 1, p.laneIdx - 2, p.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], p.z + 2.5) && !isJungleLaneBlocked(cands[c], p.z + 6.5)) {
+                p.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          p.z += p.speed * dt;
+          if (p.z > -855 && p.z < -818) p.z = -818;
+          if (p.z > -18) {
+            p.z = -state.routeLength + 70;
+            p.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetPX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, p.laneIdx))];
+          const pDx = targetPX - p.x;
+          p.x += pDx * Math.min(1, dt * 4.5);
+          p.group.position.set(p.x, getRoadHeight(p.z) + Math.abs(Math.sin(t * 10 + p.phase)) * 0.12, p.z);
+          p.group.rotation.y = Math.max(-0.55, Math.min(0.55, pDx * 0.28));
+          p.group.rotation.x = getRoadSlope(p.z);
+          p.tail.rotation.z = Math.sin(t * 9 + p.phase) * 0.35;
+          p.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 11 + p.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.55;
+          });
+          if (airborneHeight < 1.6 && Math.abs(state.bikeX - p.x) < 1.25 && Math.abs(state.bikeZ - p.z) < 1.05) {
+            triggerCrash('🐆 Whoa! Watch out for the black panther!');
+          }
+        }
+
+        // Giant 2-Lane Jungle Python slithering continuously across the track (right to left in a loop!)
+        for (let i = 0; i < state.jungleSnakes.length; i++) {
+          const sn = state.jungleSnakes[i];
+          sn.x -= (sn.speed || 3.4) * dt;
+          if (sn.x < -14.5) sn.x = 14.5;
+          sn.group.position.x = sn.x;
+          // Keep active lane coverage updated for AI & animal avoidance
+          const coveredLanes = [];
+          for (let li = 0; li < activeLanes.length; li++) {
+            if (Math.abs(activeLanes[li] - sn.x) < sn.halfW + 0.5) coveredLanes.push(li);
+          }
+          sn.lanes = coveredLanes;
+          for (let k = 0; k < sn.segs.length; k++) {
+            const sg = sn.segs[k];
+            sg.mesh.position.z = Math.sin(t * 6.5 + sn.phase + k * 0.7) * 0.45;
+          }
+          sn.tongue.scale.x = 0.6 + Math.abs(Math.sin(t * 10 + sn.phase)) * 0.8;
+          if (airborneHeight < 1.15 && Math.abs(state.bikeX - sn.x) < sn.halfW && Math.abs(state.bikeZ - sn.z) < 0.95) {
+            triggerCrash('🐍 Sss! Watch out for the giant python!');
+          }
+        }
+
+        // Lumbering Jungle Elephants walking uphill (+Z) towards the player, steering cleanly AROUND trees & obstacles!
+        for (let i = 0; i < state.jungleElephants.length; i++) {
+          const el = state.jungleElephants[i];
+          if (isJungleLaneBlocked(el.laneIdx, el.z + 6.5) || isJungleLaneBlocked(el.laneIdx, el.z + 3.0)) {
+            const cands = [el.laneIdx - 1, el.laneIdx + 1, el.laneIdx - 2, el.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], el.z + 3.0) && !isJungleLaneBlocked(cands[c], el.z + 7.5)) {
+                el.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          el.z += el.speed * dt;
+          if (el.z > -855 && el.z < -818) el.z = -818;
+          if (el.z > -18) {
+            el.z = -state.routeLength + 90;
+            el.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetEX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, el.laneIdx))];
+          const elDx = targetEX - el.x;
+          el.x += elDx * Math.min(1, dt * 3.2);
+          el.group.position.set(el.x, getRoadHeight(el.z) + Math.abs(Math.sin(t * 4.4 + el.phase)) * 0.08, el.z);
+          el.group.rotation.y = Math.max(-0.48, Math.min(0.48, elDx * 0.24));
+          el.group.rotation.x = getRoadSlope(el.z);
+          el.trunk.rotation.x = 0.28 + Math.sin(t * 3.5 + el.phase) * 0.22;
+          el.earL.rotation.y = 0.4 + Math.sin(t * 4.8 + el.phase) * 0.25;
+          el.earR.rotation.y = -0.4 - Math.sin(t * 4.8 + el.phase) * 0.25;
+          el.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 4.4 + el.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
+          });
+          if (airborneHeight < 2.2 && Math.abs(state.bikeX - el.x) < 1.45 && Math.abs(state.bikeZ - el.z) < 1.2) {
+            triggerCrash('🐘 Trumpet! Dodge the jungle elephant!');
+          }
+        }
+
+        // Prowling Jungle Tiger in the final stretch before the temple finish line (weaving cleanly AROUND trees!)
+        for (let i = 0; i < state.jungleTigers.length; i++) {
+          const tg = state.jungleTigers[i];
+          if (isJungleLaneBlocked(tg.laneIdx, tg.z + 5.5) || isJungleLaneBlocked(tg.laneIdx, tg.z + 2.5)) {
+            const cands = [tg.laneIdx - 1, tg.laneIdx + 1, tg.laneIdx - 2, tg.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], tg.z + 2.5) && !isJungleLaneBlocked(cands[c], tg.z + 6.5)) {
+                tg.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          tg.z += tg.speed * dt;
+          if (tg.z > -935) {
+            tg.z = -1220;
+            tg.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetTX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, tg.laneIdx))];
+          const tgDx = targetTX - tg.x;
+          tg.x += tgDx * Math.min(1, dt * 4.2);
+          tg.group.position.set(tg.x, getRoadHeight(tg.z) + Math.abs(Math.sin(t * 9.5 + tg.phase)) * 0.11, tg.z);
+          tg.group.rotation.y = Math.max(-0.55, Math.min(0.55, tgDx * 0.28));
+          tg.group.rotation.x = getRoadSlope(tg.z);
+          tg.tail.rotation.z = Math.sin(t * 8.5 + tg.phase) * 0.35;
+          tg.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 10.5 + tg.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.55;
+          });
+          if (airborneHeight < 1.6 && Math.abs(state.bikeX - tg.x) < 1.25 && Math.abs(state.bikeZ - tg.z) < 1.05) {
+            triggerCrash('🐯 Roar! Watch out for the jungle tiger!');
+          }
+        }
+
+        // Big Silverback Gorilla in the final straight: beats chest -> points at player -> slowly moves into player's lane (dodgeable!)
+        if (state.jungleGorilla) {
+          const gor = state.jungleGorilla;
+          const distToPlayer = state.bikeZ - gor.z; // Positive while player is approaching from +Z
+          const dxPlayer = state.bikeX - gor.x;
+          const baseY = getRoadHeight(gor.z);
+
+          if (distToPlayer > 0 && distToPlayer <= 72) {
+            if (!gor.warned) {
+              gor.warned = true;
+              showToast('🦍 Watch out! The Silverback Gorilla spotted you!', 2200);
+            }
+            // Turn head & body slightly toward the player
+            const aimYaw = Math.max(-0.55, Math.min(0.55, dxPlayer * 0.08));
+            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 6);
+            gor.head.rotation.y = aimYaw * 0.5;
+
+            // Point right arm straight forward at the player!
+            gor.pointFinger.visible = true;
+            gor.armR.rotation.x += (-1.52 - gor.armR.rotation.x) * Math.min(1, dt * 10);
+            gor.armR.rotation.z += (0.06 - gor.armR.rotation.z) * Math.min(1, dt * 10);
+
+            if (distToPlayer <= 44) {
+              // Slowly lumber sideways toward the player's lane (2.4 m/s — easily dodgeable if player switches lanes!)
+              const moveStep = Math.max(-2.4 * dt, Math.min(2.4 * dt, dxPlayer));
+              const nextGX = Math.max(-7.6, Math.min(7.6, gor.x + moveStep));
+              gor.x = nextGX;
+              const stomp = Math.sin(t * 9.5);
+              gor.group.position.set(gor.x, baseY + Math.abs(stomp) * 0.16, gor.z);
+              gor.legs[0].rotation.x = stomp * 0.52;
+              gor.legs[1].rotation.x = -stomp * 0.52;
+              gor.armL.rotation.x = -0.45 + stomp * 0.45;
+              gor.armL.rotation.z = -0.22;
+            } else {
+              // Pointing while giving a warning chest thump with left arm
+              const thump = Math.sin(t * 14);
+              gor.group.position.set(gor.x, baseY + Math.abs(thump) * 0.06, gor.z);
+              gor.armL.rotation.x = -1.05 + thump * 0.38;
+              gor.armL.rotation.z = -0.58;
+              gor.legs[0].rotation.x *= 0.85;
+              gor.legs[1].rotation.x *= 0.85;
+            }
+          } else {
+            // Far away (or already passed): Classic alternating chest-beating!
+            gor.pointFinger.visible = false;
+            const beat = Math.sin(t * 14.5);
+            gor.group.position.set(gor.x, baseY + Math.abs(beat) * 0.08, gor.z);
+            gor.group.rotation.y *= 0.92;
+            gor.head.rotation.y = Math.sin(t * 3.5) * 0.14;
+            gor.armL.rotation.x = -1.08 + beat * 0.42;
+            gor.armL.rotation.z = -0.58;
+            gor.armR.rotation.x = -1.08 - beat * 0.42;
+            gor.armR.rotation.z = 0.58;
+            gor.legs[0].rotation.x *= 0.85;
+            gor.legs[1].rotation.x *= 0.85;
+          }
+
+          if (airborneHeight < 2.2 && Math.abs(state.bikeX - gor.x) < 1.35 && Math.abs(state.bikeZ - gor.z) < 1.15) {
+            triggerCrash('🦍 Ooh-ooh! Dodge the Silverback Gorilla!');
+          }
+        }
+
+        // Snapping Crocodiles swimming in the lagoon + Croc Lagoon miss SPLASH respawn!
+        if (state.crossRiverMat && state.crossRiverMat.map) {
+          state.crossRiverMat.map.offset.x -= dt * 0.35;
+        }
+        for (let i = 0; i < state.jungleCrocs.length; i++) {
+          const cr = state.jungleCrocs[i];
+          cr.x += cr.dir * cr.speed * dt;
+          if (cr.x > 13) { cr.x = 13; cr.dir = -1; }
+          if (cr.x < -13) { cr.x = -13; cr.dir = 1; }
+          cr.group.position.set(cr.x, cr.y + Math.sin(t * 3.0 + cr.phase) * 0.08, cr.z);
+          cr.group.rotation.y = cr.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          cr.jaw.rotation.x = -Math.max(0, Math.sin(t * 3.8 + cr.phase)) * 0.58;
+        }
+        // If player goes off the sides of the bridge into the Crocodile Lagoon (-825 -> -850), SPLASH & respawn slowed down on far bank!
+        if (!state.riverLaunched && state.bikeZ <= -825 && state.bikeZ >= -850 && Math.abs(state.bikeX) > 3.4 && airborneHeight < 0.85) {
+          state.riverLaunched = true;
+          state.bikeZ = -856;
+          state.bikeY = getRoadHeight(-856);
+          state.bikeVelY = 0;
+          state.fromRampJump = false;
+          state.bikeSpeed = 2.0;
+          state.stunTimer = 2.05;
+          state.slowTimer = 2.25;
+          state.invulnTimer = 2.85;
+          camShakeTimer = 0.35;
+          camShakeMag = 0.32;
+          spawnFxBurst(state.bikeX, state.bikeY + 0.8, -838, [0x2dd4bf, 0x0d9488, 0xccfbf1, 0xffffff], 28, 7.2, 6.4, 0.8, 1.35);
+          audio.splash();
+          triggerHaptic('heavy');
+          triggerSplashScreen();
         }
       }
 
@@ -7056,7 +10552,7 @@
             triggerCrash(
               tr.kind === 'cactus'
                 ? '🌵 Ouch! Dodge the cacti!'
-                : (tr.kind === 'rock' ? '🪨 Bump! Watch out for the boulders!' : '🌲 Bonk! Dodge the pine trees!')
+                : (tr.kind === 'rock' ? '🪨 Bump! Watch out for the boulders!' : (tr.kind === 'palm' ? '🌴 Bonk! Dodge the palm trees!' : '🌲 Bonk! Dodge the pine trees!'))
             );
           }
         }
@@ -7162,6 +10658,10 @@
               const lg = state.fallenLogs[j];
               if (lg.lanes.includes(laneIdx) && lg.z < zPos + 1.5 && lg.z > zPos - lookAhead) return true;
             }
+            for (let j = 0; j < state.jungleSnakes.length; j++) {
+              const sn = state.jungleSnakes[j];
+              if (sn.lanes.includes(laneIdx) && sn.z < zPos + 1.5 && sn.z > zPos - lookAhead) return true;
+            }
             if (state.trailBear) {
               const br = state.trailBear;
               if (br.z < zPos + 1.5 && br.z > zPos - lookAhead && Math.abs(activeLanes[laneIdx] - br.x) < 2.2) return true;
@@ -7177,15 +10677,20 @@
               ai.stunTimer = Math.max(0, (ai.stunTimer || 0) - dt);
               ai.invulnTimer = Math.max(0, (ai.invulnTimer || 0) - dt);
 
-              // On Grand Canyon, guide AI racers toward the single river jump ramp as they approach -876!
+              // Guide AI racers cleanly onto the river jump ramp / Jungle wooden bridge!
               if (state.isCanyon && !ai.airborne && ai.z < -830 && ai.z > -876 && ai.laneIdx !== state.riverJumpLane && ai.laneCooldown <= 0) {
                 ai.laneIdx += Math.sign(state.riverJumpLane - ai.laneIdx);
                 ai.laneCooldown = 0.45;
               }
+              const onJungleBridgeApproach = state.isJungle && ai.z < -755 && ai.z > -855;
+              if (onJungleBridgeApproach && !ai.airborne && (ai.laneIdx < 2 || ai.laneIdx > 3) && ai.laneCooldown <= 0) {
+                ai.laneIdx += ai.laneIdx < 2 ? 1 : -1;
+                ai.laneCooldown = 0.22;
+              }
 
-              // Look ahead for obstacles (only change lanes when grounded & not stunned)
+              // Look ahead for obstacles (only change lanes when grounded, not stunned, and not crossing the Jungle bridge!)
               const lookDist = ai.difficulty === 'expert' ? 19.5 : 14.5;
-              if (!ai.airborne && ai.stunTimer <= 0 && ai.laneCooldown <= 0 && isAiLaneBlocked(ai.laneIdx, ai.z, lookDist)) {
+              if (!onJungleBridgeApproach && !ai.airborne && ai.stunTimer <= 0 && ai.laneCooldown <= 0 && isAiLaneBlocked(ai.laneIdx, ai.z, lookDist)) {
                 const cands = [ai.laneIdx - 1, ai.laneIdx + 1, ai.laneIdx - 2, ai.laneIdx + 2]
                   .filter(l => l >= 0 && l < activeLanes.length);
                 for (let c = 0; c < cands.length; c++) {
@@ -7212,8 +10717,9 @@
                     ai.velY = 18.5;
                     ai.speed = Math.max(ai.speed, 30.0);
                     ai.airborne = true;
-                  } else if (r.isRiverJump) {
-                    ai.velY = 15.2;
+                  } else if (r.isRiverJump || r.isLagoonJump) {
+                    ai.riverJumped = true;
+                    ai.velY = r.isLagoonJump ? 10.6 : 15.2;
                     ai.speed = Math.max(ai.speed, 30.0);
                     ai.airborne = true;
                   } else {
@@ -7237,6 +10743,15 @@
                 ai.stunTimer = 1.0;
                 ai.invulnTimer = 1.8;
               }
+              if (state.isJungle && !ai.riverJumped && ai.z <= -825 && ai.z >= -850 && Math.abs(ai.x) > 3.4 && !ai.airborne) {
+                ai.riverJumped = true;
+                ai.z = -856;
+                ai.y = getRoadHeight(-856);
+                ai.velY = 0;
+                ai.speed = 2.5;
+                ai.stunTimer = 1.6;
+                ai.invulnTimer = 2.2;
+              }
 
               // Slower, buttery-smooth lane transitions
               const aiTargetX = activeLanes[ai.laneIdx];
@@ -7245,8 +10760,9 @@
               const latStep = Math.max(-maxLatStep, Math.min(maxLatStep, aiDx * Math.min(1, dt * 3.8)));
               ai.x += latStep;
 
-              // Smooth ground hugging (zero downhill micro-bouncing!)
-              const aiGroundY = getRoadHeight(ai.z);
+              // Smooth ground hugging (including arched Jungle bridge deck, zero downhill micro-bouncing!)
+              const aiBridgeInfo = getJungleBridgeInfo(ai.x, ai.z);
+              const aiGroundY = getRoadHeight(ai.z) + aiBridgeInfo.height;
               if (ai.airborne) {
                 ai.velY -= 24.0 * dt;
                 ai.y += ai.velY * dt;
@@ -7296,7 +10812,7 @@
                 }
               }
 
-              const aiSlope = getRoadSlope(ai.z);
+              const aiSlope = aiBridgeInfo.onBridge ? aiBridgeInfo.slope : getRoadSlope(ai.z);
               const targetRotZ = Math.max(-0.24, Math.min(0.24, -aiDx * 0.085));
               const targetRotY = Math.max(-0.34, Math.min(0.34, -aiDx * 0.14));
               const targetRotX = ai.airborne
@@ -7338,10 +10854,15 @@
       }
       for (let i = 0; i < state.schoolFriends.length; i++) {
         const fr = state.schoolFriends[i];
-        const hop = Math.abs(Math.sin(t * 5.2 + fr.phase)) * 0.35;
-        fr.char.group.position.y = fr.baseY + hop;
-        fr.char.armL.rotation.z = -2.3 + Math.sin(t * 9 + fr.phase) * 0.35;
-        fr.char.armR.rotation.z = 2.3 - Math.sin(t * 9 + fr.phase) * 0.35;
+        if (fr.glbMixer) {
+          fr.char.group.position.y = fr.baseY;
+          fr.glbMixer.update(dt);
+        } else {
+          const hop = Math.abs(Math.sin(t * 5.2 + fr.phase)) * 0.35;
+          fr.char.group.position.y = fr.baseY + hop;
+          fr.char.armL.rotation.z = -2.3 + Math.sin(t * 9 + fr.phase) * 0.35;
+          fr.char.armR.rotation.z = 2.3 - Math.sin(t * 9 + fr.phase) * 0.35;
+        }
       }
 
       // ---- HUD PROGRESS BAR, SPEEDOMETER & SPEED LINES ----
@@ -7356,8 +10877,7 @@
         hudSpeedEl.classList.toggle('fast', kmh >= 34);
       }
       if (speedLinesEl) {
-        const lineAlpha = Math.max(0, Math.min(0.65, (state.bikeSpeed - 12.5) / 14));
-        speedLinesEl.style.opacity = lineAlpha.toFixed(2);
+        speedLinesEl.style.opacity = '0';
       }
 
       // ---- CAMERA, DYNAMIC SPEED FOV, SHAKE, LIGHTING & SKY FOLLOW ----
@@ -7422,19 +10942,29 @@
         if (state.schoolStar) state.schoolStar.rotation.y = t * 2.6;
         for (let i = 0; i < state.schoolFriends.length; i++) {
           const fr = state.schoolFriends[i];
-          fr.char.group.position.y = fr.baseY + Math.abs(Math.sin(t * 6 + fr.phase)) * 0.4;
-          fr.char.armL.rotation.z = -2.35 + Math.sin(t * 9.5 + fr.phase) * 0.4;
-          fr.char.armR.rotation.z = 2.35 - Math.sin(t * 9.5 + fr.phase) * 0.4;
+          if (fr.glbMixer) {
+            fr.char.group.position.y = fr.baseY;
+            fr.glbMixer.update(dt);
+          } else {
+            fr.char.group.position.y = fr.baseY + Math.abs(Math.sin(t * 6 + fr.phase)) * 0.4;
+            fr.char.armL.rotation.z = -2.35 + Math.sin(t * 9.5 + fr.phase) * 0.4;
+            fr.char.armR.rotation.z = 2.35 - Math.sin(t * 9.5 + fr.phase) * 0.4;
+          }
         }
         // Animate 3D Mountain Race Podium riders & cute puppy running around the podium!
         if (state.podiumScene) {
           const ps = state.podiumScene;
           for (let i = 0; i < ps.riders.length; i++) {
             const pr = ps.riders[i];
-            const cheerHop = Math.abs(Math.sin(t * 5.6 + pr.phase)) * (pr.isPlayer ? 0.28 : 0.16);
-            pr.char.group.position.y = pr.baseY + cheerHop;
-            pr.char.armL.rotation.z = -2.45 + Math.sin(t * 10 + pr.phase) * 0.35;
-            pr.char.armR.rotation.z = 2.45 - Math.sin(t * 10 + pr.phase) * 0.35;
+            if (pr.glbMixer) {
+              pr.char.group.position.y = pr.baseY;
+              pr.glbMixer.update(dt);
+            } else {
+              const cheerHop = Math.abs(Math.sin(t * 5.6 + pr.phase)) * (pr.isPlayer ? 0.28 : 0.16);
+              pr.char.group.position.y = pr.baseY + cheerHop;
+              pr.char.armL.rotation.z = -2.45 + Math.sin(t * 10 + pr.phase) * 0.35;
+              pr.char.armR.rotation.z = 2.45 - Math.sin(t * 10 + pr.phase) * 0.35;
+            }
           }
           if (ps.puppy) {
             const angle = t * 1.9;

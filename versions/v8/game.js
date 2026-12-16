@@ -167,9 +167,10 @@
         carSpeedMult: 1.56,
         crashPenalty: 1.0,
         stunDuration: 0.85,
-        rewardStars: 5,
+        rewardStars: 8,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresBike: 'snow_bike'
       },
       {
         id: 7,
@@ -186,9 +187,10 @@
         carSpeedMult: 1.69,
         crashPenalty: 1.1,
         stunDuration: 0.9,
-        rewardStars: 6,
+        rewardStars: 9,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresBike: 'snow_bike'
       },
       {
         id: 8,
@@ -205,9 +207,10 @@
         carSpeedMult: 1.82,
         crashPenalty: 1.2,
         stunDuration: 0.95,
-        rewardStars: 7,
+        rewardStars: 10,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresBike: 'snow_bike'
       },
       {
         id: 9,
@@ -224,9 +227,10 @@
         carSpeedMult: 1.92,
         crashPenalty: 1.4,
         stunDuration: 1.0,
-        rewardStars: 8,
+        rewardStars: 11,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresBike: 'snow_bike'
       },
       {
         id: 10,
@@ -243,32 +247,92 @@
         carSpeedMult: 2.03,
         crashPenalty: 1.5,
         stunDuration: 1.05,
-        rewardStars: 10,
+        rewardStars: 12,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresBike: 'snow_bike'
       },
       {
         id: 11,
-        name: 'Mountain Track',
-        desc: '🏔️ BONUS Epic Downhill · Dirt jumps, trees & trekkers · 1260m',
+        name: 'Mountain Time Trial',
+        desc: '🏔️ Epic 1260m Downhill · Beat 50s to unlock Mountain Race!',
         timeLimit: 0, // Stopwatch time-trial!
         routeLength: 1260, // 3x longer epic alpine descent!
         hillAmp: 0,
-        rampCount: 27,
+        rampCount: 15,
         treeCount: 72,
         hikerCount: 38,
         crashPenalty: 1.0,
         stunDuration: 0.85,
-        rewardStars: 18,
+        rewardStars: 12,
         isSnow: false,
         isMountain: true,
+        isMountainRace: false,
+        requiresBike: 'mountain_pro'
+      },
+      {
+        id: 12,
+        name: 'Mountain Race',
+        desc: '🏁 6-Lane Alpine Race vs 3 AI Riders · Win Gold, Silver or Bronze!',
+        timeLimit: 0,
+        routeLength: 1260,
+        hillAmp: 0,
+        rampCount: 15,
+        treeCount: 92,
+        hikerCount: 44,
+        crashPenalty: 1.0,
+        stunDuration: 0.85,
+        rewardStars: 12,
+        isSnow: false,
+        isMountain: true,
+        isMountainRace: true,
+        requiresBike: 'mountain_pro',
+        requiresTimeTrialUnder: 50
+      },
+      {
+        id: 13,
+        name: 'Grand Canyon Race',
+        desc: '🏜️ Texas Desert → Mega Cliff Jump → Canyon River Gorge & Valley Finish!',
+        timeLimit: 0,
+        routeLength: 1260,
+        hillAmp: 0,
+        rampCount: 12,
+        treeCount: 108,
+        hikerCount: 0,
+        crashPenalty: 1.0,
+        stunDuration: 0.85,
+        rewardStars: 12,
+        isSnow: false,
+        isMountain: true,
+        isMountainRace: true,
+        isCanyon: true,
+        requiresBike: 'mountain_pro'
+      },
+      {
+        id: 14,
+        name: 'Jungle Race',
+        desc: '🌴 6-Lane Rainforest Race · Panthers, giant snakes, elephants, monkeys & croc lagoon!',
+        timeLimit: 0,
+        routeLength: 1260,
+        hillAmp: 0,
+        rampCount: 11,
+        treeCount: 148,
+        hikerCount: 0,
+        crashPenalty: 1.0,
+        stunDuration: 0.85,
+        rewardStars: 12,
+        isSnow: false,
+        isMountain: true,
+        isMountainRace: true,
+        isCanyon: false,
+        isJungle: true,
         requiresBike: 'mountain_pro'
       }
     ];
 
     const BIKE_CATALOG = [
       { id: 'red_cruiser', name: 'Classic Red', color: 0xef4444, accent: 0xfef08a, speedMult: 1.30, stat: 'Base Speed ⚡', cost: 0 },
-      { id: 'gold_bolt', name: 'Golden Bolt', color: 0xf59e0b, accent: 0xfef08a, speedMult: 1.50, stat: '+15% Speed 🚀', cost: 8 },
+      { id: 'snow_bike', name: 'Snow Bike', color: 0x38bdf8, accent: 0xf8fafc, speedMult: 1.365, stat: '+5% · Unlocks ❄️ Winter', cost: 15, isSnowBike: true },
       { id: 'mountain_pro', name: 'Mountain Bike', color: 0x16a34a, accent: 0xf97316, speedMult: 1.70, stat: '+30% · Unlocks 🏔️ Track', cost: 50, isMountain: true }
     ];
 
@@ -365,10 +429,10 @@
       if (!Array.isArray(saveData.clearedLevels)) saveData.clearedLevels = [];
       if (!Array.isArray(saveData.ownedBikes)) saveData.ownedBikes = ['red_cruiser'];
       const validBikeIds = new Set(BIKE_CATALOG.map(b => b.id));
-      const legacyMidBikes = new Set(['sky_racer', 'mint_bmx', 'violet_pro']);
-      saveData.ownedBikes = Array.from(new Set(saveData.ownedBikes.map(id => legacyMidBikes.has(id) ? 'gold_bolt' : id).filter(id => validBikeIds.has(id))));
+      const legacyMidBikes = new Set(['sky_racer', 'mint_bmx', 'violet_pro', 'gold_bolt']);
+      saveData.ownedBikes = Array.from(new Set(saveData.ownedBikes.map(id => legacyMidBikes.has(id) ? 'snow_bike' : id).filter(id => validBikeIds.has(id))));
       if (!saveData.ownedBikes.includes('red_cruiser')) saveData.ownedBikes.unshift('red_cruiser');
-      if (legacyMidBikes.has(saveData.equippedBike)) saveData.equippedBike = 'gold_bolt';
+      if (legacyMidBikes.has(saveData.equippedBike)) saveData.equippedBike = 'snow_bike';
       if (!validBikeIds.has(saveData.equippedBike)) saveData.equippedBike = 'red_cruiser';
       if (!Array.isArray(saveData.ownedHair)) saveData.ownedHair = ['short_brown'];
       if (!Array.isArray(saveData.ownedBags)) saveData.ownedBags = ['classic_red'];
@@ -643,17 +707,30 @@
           bgmTrack.pause();
         }
         bgmTrack.src = src;
+        bgmTrack.load();
         try { bgmTrack.currentTime = 0; } catch (e) {}
       }
 
       function tryPlayBgm() {
         if (!wantMusic || !saveData.musicOn) return;
-        if (!bgmTrack.paused) return;
+        if (!bgmTrack.paused && !bgmTrack.ended) return;
+        if (bgmTrack.error || bgmTrack.networkState === 3) {
+          bgmTrack.load();
+        }
+        if (bgmTrack.ended) {
+          try { bgmTrack.currentTime = 0; } catch (e) {}
+        }
         const p = bgmTrack.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {});
         }
       }
+
+      bgmTrack.addEventListener('canplay', () => {
+        if (wantMusic && saveData.musicOn && bgmTrack.paused) {
+          tryPlayBgm();
+        }
+      });
 
       bgmTrack.addEventListener('ended', () => {
         if (!wantMusic || !saveData.musicOn) return;
@@ -833,16 +910,17 @@
     rimLight.position.set(-22, 18, -24);
     scene.add(rimLight);
 
-    // Sky dome + sun + clouds
+    // Upgraded high-resolution atmospheric Sky Dome + warm sun scattering + soft clouds
     const skyGroup = new THREE.Group();
-    const skyGeo = new THREE.SphereGeometry(280, 24, 16);
+    const skyGeo = new THREE.SphereGeometry(320, 48, 32);
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
         topColor: { value: new THREE.Color(0x0284c7) },
         midColor: { value: new THREE.Color(0x38bdf8) },
-        bottomColor: { value: new THREE.Color(0xbae6fd) }
+        bottomColor: { value: new THREE.Color(0xbae6fd) },
+        sunDir: { value: new THREE.Vector3(55, 88, -145).normalize() }
       },
       vertexShader: `
         varying vec3 vWorldPos;
@@ -856,11 +934,16 @@
         uniform vec3 topColor;
         uniform vec3 midColor;
         uniform vec3 bottomColor;
+        uniform vec3 sunDir;
         varying vec3 vWorldPos;
         void main() {
-          float h = normalize(vWorldPos).y;
-          vec3 col = mix(bottomColor, midColor, smoothstep(-0.08, 0.22, h));
-          col = mix(col, topColor, smoothstep(0.22, 0.85, h));
+          vec3 dir = normalize(vWorldPos);
+          float h = dir.y;
+          vec3 col = mix(bottomColor, midColor, smoothstep(-0.05, 0.24, h));
+          col = mix(col, topColor, smoothstep(0.20, 0.82, h));
+          float sunAmt = max(0.0, dot(dir, sunDir));
+          col += vec3(1.0, 0.94, 0.72) * pow(sunAmt, 14.0) * 0.28;
+          col += vec3(1.0, 0.98, 0.9) * pow(sunAmt, 96.0) * 0.35;
           gl_FragColor = vec4(col, 1.0);
         }
       `
@@ -967,6 +1050,30 @@
         hemiLight.color.setHex(0xe2e8f0);
         hemiLight.groundColor.setHex(0x64748b);
         dirLight.intensity = 0.95;
+      } else if (mode === 'jungle') {
+        scene.background.setHex(0x14532d);
+        scene.fog.color.setHex(0x166534);
+        scene.fog.density = 0.0034;
+        skyMat.uniforms.topColor.value.setHex(0x0369a1);
+        skyMat.uniforms.midColor.value.setHex(0x0f766e);
+        skyMat.uniforms.bottomColor.value.setHex(0x15803d);
+        sunMesh.visible = true;
+        cloudMat.color.setHex(0xd1fae5);
+        hemiLight.color.setHex(0x86efac);
+        hemiLight.groundColor.setHex(0x052e16);
+        dirLight.intensity = 1.12;
+      } else if (mode === 'canyon') {
+        scene.background.setHex(0x60a5fa);
+        scene.fog.color.setHex(0xcbd5e1);
+        scene.fog.density = 0.0018;
+        skyMat.uniforms.topColor.value.setHex(0x1d4ed8);
+        skyMat.uniforms.midColor.value.setHex(0x60a5fa);
+        skyMat.uniforms.bottomColor.value.setHex(0xfef3c7);
+        sunMesh.visible = true;
+        cloudMat.color.setHex(0xffffff);
+        hemiLight.color.setHex(0xe0f2fe);
+        hemiLight.groundColor.setHex(0xb46a3c);
+        dirLight.intensity = 1.35;
       } else if (mode === 'mountain') {
         scene.background.setHex(0x38bdf8);
         scene.fog.color.setHex(0x7dd3fc);
@@ -1104,6 +1211,132 @@
           const y = (i * 137) % 512;
           ctx.fillStyle = i % 3 === 0 ? '#1b8a3b' : (i % 3 === 1 ? '#2ec258' : '#26b34d');
           ctx.fillRect(x, y, 4, 8);
+        }
+      } else if (kind === 'texas_sand') {
+        ctx.fillStyle = '#d99b52';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 2800; i++) {
+          const x = (i * 83) % 512;
+          const y = (i * 149) % 512;
+          ctx.fillStyle = i % 4 === 0 ? '#e6b473' : (i % 4 === 1 ? '#c7833c' : (i % 4 === 2 ? '#b46a2c' : '#a15c24'));
+          ctx.fillRect(x, y, 6, 6);
+        }
+      } else if (kind === 'canyon_rock') {
+        ctx.fillStyle = '#c27b48';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 2800; i++) {
+          const x = (i * 79) % 512;
+          const y = (i * 137) % 512;
+          ctx.fillStyle = i % 4 === 0 ? '#d49a6a' : (i % 4 === 1 ? '#9e5330' : (i % 4 === 2 ? '#b8683d' : '#8a4326'));
+          ctx.fillRect(x, y, 7, 5);
+        }
+      } else if (kind === 'canyon_strata') {
+        // Photorealistic horizontal Grand Canyon sedimentary rock bands + vertical erosion fissures!
+        const palette = [
+          '#d9a473', '#c67d4b', '#a85332', '#e2bc8e', '#8e3d24',
+          '#b96a42', '#7e4a38', '#cfa074', '#9a472b', '#dfc09a'
+        ];
+        let y = 0;
+        let bandIdx = 0;
+        while (y < 512) {
+          const h = 6 + ((bandIdx * 11) % 18);
+          ctx.fillStyle = palette[bandIdx % palette.length];
+          ctx.fillRect(0, y, 512, h);
+          // Subtle horizontal ledge shadow line between geological strata
+          ctx.fillStyle = 'rgba(42, 18, 10, 0.24)';
+          ctx.fillRect(0, y + h - 2, 512, 2);
+          ctx.fillStyle = 'rgba(255, 236, 210, 0.16)';
+          ctx.fillRect(0, y, 512, 2);
+          y += h;
+          bandIdx++;
+        }
+        // Vertical erosion gullies & rocky cliff crevices
+        for (let i = 0; i < 42; i++) {
+          const cx = (i * 37) % 512;
+          const cw = 3 + (i % 7);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(45, 20, 12, 0.18)' : 'rgba(255, 230, 195, 0.12)';
+          ctx.fillRect(cx, 0, cw, 512);
+        }
+        // Fine sandstone rock grain
+        for (let i = 0; i < 2200; i++) {
+          const rx = (i * 97) % 512;
+          const ry = (i * 163) % 512;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(50, 22, 12, 0.14)' : 'rgba(255, 238, 214, 0.14)';
+          ctx.fillRect(rx, ry, 4, 3);
+        }
+      } else if (kind === 'jungle_bridge') {
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let y = 0; y < 512; y += 32) {
+          ctx.fillStyle = (y / 32) % 2 === 0 ? '#92400e' : '#854d0e';
+          ctx.fillRect(8, y + 3, 496, 26);
+          ctx.fillStyle = '#451a03';
+          ctx.fillRect(0, y, 512, 3);
+        }
+        // Rope side edges
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(0, 0, 14, 512);
+        ctx.fillRect(498, 0, 14, 512);
+      } else if (kind === 'jungle_floor') {
+        ctx.fillStyle = '#064e3b';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 4200; i++) {
+          const x = (i * 83) % 512;
+          const y = (i * 149) % 512;
+          ctx.fillStyle = i % 5 === 0 ? '#052e16' : (i % 5 === 1 ? '#14532d' : (i % 5 === 2 ? '#166534' : (i % 5 === 3 ? '#15803d' : '#22c55e')));
+          ctx.fillRect(x, y, 3, 11 + (i % 6));
+        }
+      } else if (kind === 'racing_tape') {
+        // Classic bright red & white diagonal MTB downhill course tape!
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#ef4444';
+        for (let sx = -512; sx < 1024; sx += 128) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx + 64, 0);
+          ctx.lineTo(sx - 64, 512);
+          ctx.lineTo(sx - 128, 512);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (kind === 'jungle_lagoon') {
+        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0.0, '#0f766e');
+        grad.addColorStop(0.5, '#14b8a6');
+        grad.addColorStop(1.0, '#0f766e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 80; i++) {
+          const x = (i * 67) % 512;
+          const y = 40 + ((i * 53) % 432);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(94, 234, 212, 0.35)' : 'rgba(204, 251, 241, 0.25)';
+          ctx.fillRect(x, y, 42 + (i % 4) * 18, 4);
+        }
+      } else if (kind === 'flowing_river') {
+        // Rich blue Colorado-style canyon river with horizontal left-to-right current streaks & rapids!
+        const grad = ctx.createLinearGradient(0, 0, 0, 512);
+        grad.addColorStop(0.0, '#0284c7');
+        grad.addColorStop(0.25, '#0369a1');
+        grad.addColorStop(0.5, '#0ea5e9');
+        grad.addColorStop(0.75, '#0369a1');
+        grad.addColorStop(1.0, '#0284c7');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+        // Flowing horizontal current ribbons
+        for (let i = 0; i < 95; i++) {
+          const x = (i * 67) % 512;
+          const y = (i * 53) % 512;
+          const w = 48 + (i % 5) * 26;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(224, 242, 254, 0.45)' : 'rgba(56, 189, 248, 0.38)';
+          ctx.fillRect(x, y, w, 4 + (i % 3) * 2);
+        }
+        // White-water foam streaks strictly inside the center of the flow (no bright edge lines!)
+        for (let i = 0; i < 40; i++) {
+          const x = (i * 89) % 512;
+          const y = 72 + ((i * 71) % 368);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+          ctx.fillRect(x, y, 28 + (i % 4) * 14, 3);
         }
       } else if (kind === 'alpine_grass') {
         ctx.fillStyle = '#3f6212';
@@ -1345,13 +1578,49 @@
     // 4. ROAD HEIGHT (HILLS & 1260m MOUNTAIN DOWNHILL) & CURVED ROAD MATH
     // =========================================================================
     const LANES = [-4.5, -1.65, 1.65, 4.5];
+    const RACE_LANES = [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5];
     const TURN_RADIUS = 10.0;
+
+    function getActiveLanes() {
+      return state.isMountainRace ? RACE_LANES : LANES;
+    }
+
+    function isLevelLocked(lv) {
+      if (!lv) return false;
+      if (lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike)) return true;
+      if (lv.requiresTimeTrialUnder) {
+        const bestTT = saveData.bestTimes ? saveData.bestTimes[11] : undefined;
+        if (!(typeof bestTT === 'number' && bestTT < lv.requiresTimeTrialUnder)) return true;
+      }
+      return false;
+    }
 
     const state = {
       mode: 'menu',
       prevMode: 'house',
       levelIndex: 0,
       isMountain: false,
+      isMountainRace: false,
+      isCanyon: false,
+      isJungle: false,
+      cliffLaunched: false,
+      riverLaunched: false,
+      riverJumpLane: 2,
+      pupFloatT: 0,
+      canyonBirds: [],
+      jungleBoulders: [],
+      jungleMonkeys: [],
+      junglePanthers: [],
+      jungleSnakes: [],
+      jungleElephants: [],
+      jungleTigers: [],
+      jungleGorilla: null,
+      jungleCrocs: [],
+      riverRipples: [],
+      riverCurve: null,
+      fishermanBobber: null,
+      crossRiverMat: null,
+      lastRunWon: false,
       routeLength: 145,
       hillAmp: 0,
       timeLeft: 58,
@@ -1403,16 +1672,50 @@
       prams: [],
       snowmen: [],
       ramps: [],
-      apexRings: [],
       puddles: [],
       trailTrees: [],
+      fallenLogs: [],
+      trailBear: null,
       hikers: [],
+      aiRacers: [],
+      podiumScene: null,
       dogWalker: null,
       schoolStar: null,
       schoolFriends: []
     };
 
     function getRoadHeight(z) {
+      if (state.isJungle) {
+        const d = Math.max(0, Math.min(state.routeLength, -z));
+        // Smooth lush jungle hillside descent (0m -> 740m): 58m down to 0m, then flat jungle river valley!
+        if (d < 740) {
+          const u = d / 740;
+          const smooth = 1 - (3 * u * u - 2 * u * u * u);
+          return smooth * 58.0 + Math.sin(u * Math.PI) * Math.sin(d * 0.032) * 1.2;
+        }
+        return 0.0;
+      }
+      if (state.isCanyon) {
+        const L = state.routeLength;
+        const d = Math.max(0, Math.min(L, -z));
+        // Upper canyon plateau (0m -> 420m): 220m down to 175m
+        if (d <= 420) {
+          const u = d / 420;
+          return 220.0 - u * 45.0 + Math.sin(d * 0.04) * 1.1;
+        }
+        // Canyon cliff chasm (420m -> 490m): sheer 80m drop to 95m lower canyon floor
+        if (d < 490) {
+          return 95.0;
+        }
+        // Lower canyon floor (490m -> 810m): descends from 95m down to 0m, then flattens out before the river & stays flat to the finish!
+        if (d >= 810) {
+          return 0.0;
+        }
+        const u2 = Math.max(0, Math.min(1, (d - 490) / (810 - 490)));
+        const smooth = 1 - (3 * u2 * u2 - 2 * u2 * u2 * u2);
+        const waveEnv = Math.sin(u2 * Math.PI);
+        return smooth * 95.0 + waveEnv * (Math.sin(d * 0.036) * 1.2);
+      }
       if (state.isMountain) {
         const L = state.routeLength;
         const d = Math.max(0, Math.min(L, -z));
@@ -1437,6 +1740,18 @@
       const h1 = getRoadHeight(z + eps);
       const h2 = getRoadHeight(z - eps);
       return Math.atan2(h2 - h1, eps * 2);
+    }
+
+    function getJungleBridgeInfo(x, z) {
+      if (!state.isJungle || Math.abs(x) > 3.35 || z > -822.5 || z < -853.5) {
+        return { onBridge: false, height: 0, slope: 0 };
+      }
+      if (z >= -838) {
+        const u = Math.max(0, Math.min(1, (-822.5 - z) / 15.5));
+        return { onBridge: true, height: u * 2.2, slope: 0.24 };
+      }
+      const u = Math.max(0, Math.min(1, (z - (-853.5)) / 15.5));
+      return { onBridge: true, height: u * 2.2, slope: -0.24 };
     }
 
     function getCarPathInfo(laneIdx) {
@@ -2086,6 +2401,121 @@
       return { group: grp, head, tailPivot, legs };
     }
 
+    // Cute golden puppy peeking out of the player's backpack (with full animated body & paws when floating out, Christmas hat on snow, Safari hat on jungle!)
+    function createBackpackPuppy3D(isSnow = false, isJungle = false) {
+      const grp = new THREE.Group();
+      const furMain = makeStylizedMat(0xdcb072, 0.78, 0.02);
+      const furLight = makeStylizedMat(0xfef3c7, 0.8, 0.02);
+      const earMat = makeStylizedMat(0xb67b3c, 0.8, 0.02);
+      const noseMat = makeMat(0x0f172a, 0.25, 0.15);
+
+      const head = new THREE.Group();
+      const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.165, 1), furMain);
+      skull.castShadow = true;
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.095, 0.13), furLight);
+      snout.position.set(0, -0.04, 0.145);
+      const nose = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.04, 0.042), noseMat);
+      nose.position.set(0, -0.008, 0.21);
+      // Cute pink tongue sticking out & wagging!
+      const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.095, 0.024), makeStylizedMat(0xf472b6, 0.42));
+      tongue.position.set(0, -0.105, 0.195);
+      tongue.rotation.x = 0.24;
+      head.add(skull, snout, nose, tongue);
+
+      // Adorable little red-and-white Christmas wooly bobble hat on snow levels!
+      if (isSnow) {
+        const hatGrp = new THREE.Group();
+        const whiteWool = makeStylizedMat(0xffffff, 0.92, 0.02);
+        const redWool = makeStylizedMat(0xdc2626, 0.88, 0.02);
+        const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.142, 0.04, 8, 16), whiteWool);
+        cuff.rotation.x = Math.PI / 2;
+        cuff.position.y = 0.125;
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.27, 10), redWool);
+        cone.position.set(0, 0.255, -0.025);
+        cone.rotation.x = -0.22;
+        const pom = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), whiteWool);
+        pom.position.set(0, 0.385, -0.06);
+        hatGrp.add(cuff, cone, pom);
+        head.add(hatGrp);
+      } else if (isJungle) {
+        // Tiny safari explorer hat on the Jungle level!
+        const safariGrp = new THREE.Group();
+        const tanHat = makeStylizedMat(0xd6b07c, 0.85, 0.02);
+        const oliveBand = makeStylizedMat(0x4d7c0f, 0.8, 0.02);
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.026, 14), tanHat);
+        brim.position.y = 0.135;
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(0.135, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), tanHat);
+        crown.position.y = 0.135;
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.138, 0.142, 0.036, 12), oliveBand);
+        band.position.y = 0.155;
+        safariGrp.add(brim, crown, band);
+        safariGrp.rotation.x = -0.08;
+        head.add(safariGrp);
+      }
+
+      const ears = [];
+      [-0.072, 0.072].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), noseMat);
+        eye.position.set(ex, 0.042, 0.138);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), makeMat(0xffffff, 0.1));
+        glint.position.set(ex + 0.008, 0.052, 0.159);
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.19, 4), earMat);
+        ear.position.set(ex * 2.25, -0.005, -0.01);
+        ear.rotation.z = ex > 0 ? 2.75 : -2.75;
+        ear.rotation.y = ex > 0 ? 0.35 : -0.35;
+        head.add(eye, glint, ear);
+        ears.push(ear);
+      });
+
+      // Little resting paws when tucked inside the backpack
+      const staticPaws = new THREE.Group();
+      [-0.105, 0.105].forEach(px => {
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.046, 8, 6), furMain);
+        paw.scale.set(0.95, 0.72, 1.25);
+        paw.position.set(px, -0.12, 0.11);
+        staticPaws.add(paw);
+      });
+
+      // Full golden puppy body, collar, wagging tail & 4 animated paddling paws (shown when floating out!)
+      const fullBody = new THREE.Group();
+      const torso = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 1), furMain);
+      torso.scale.set(0.84, 0.85, 1.32);
+      torso.position.set(0, -0.19, -0.12);
+      const belly = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 1), furLight);
+      belly.scale.set(0.76, 0.7, 1.1);
+      belly.position.set(0, -0.23, -0.08);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.024, 7, 10), makeStylizedMat(0xdc2626, 0.48));
+      collar.rotation.x = Math.PI / 2 - 0.25;
+      collar.position.set(0, -0.11, 0.02);
+      const tailPivot = new THREE.Group();
+      tailPivot.position.set(0, -0.14, -0.33);
+      const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.22, 5), furMain);
+      tailMesh.position.set(0, 0.09, -0.05);
+      tailMesh.rotation.x = -0.65;
+      tailPivot.add(tailMesh);
+
+      const legs = [];
+      [[-0.095, 0.02], [0.095, 0.02], [-0.095, -0.24], [0.095, -0.24]].forEach(([lx, lz]) => {
+        const legPivot = new THREE.Group();
+        legPivot.position.set(lx, -0.26, lz);
+        const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.036, 0.2, 6), furMain);
+        legMesh.position.y = -0.09;
+        const pawTip = new THREE.Mesh(new THREE.SphereGeometry(0.042, 7, 6), furLight);
+        pawTip.position.set(0, -0.19, 0.03);
+        legPivot.add(legMesh, pawTip);
+        fullBody.add(legPivot);
+        legs.push(legPivot);
+      });
+      fullBody.add(torso, belly, collar, tailPivot);
+      fullBody.visible = false;
+
+      grp.add(head, staticPaws, fullBody);
+      // Position inside top of backpack, rotated PI so puppy looks straight back at the screen (+Z world)!
+      grp.position.set(0, 1.24, -0.25);
+      grp.rotation.y = Math.PI;
+      return { group: grp, head, tongue, ears, staticPaws, fullBody, legs, tailPivot };
+    }
+
     function createBicycle3D(bikeSpec) {
       const grp = new THREE.Group();
       const frameMat = makeGlossyMat(bikeSpec.color, 0.26, 0.45);
@@ -2597,15 +3027,76 @@
       });
     }
 
-    const HOUSE_WAYPOINTS = [
-      { x: 0.0,  z: 0.0 },
-      { x: 2.4,  z: 2.2 },
-      { x: 0.0,  z: 3.1 },
-      { x: -2.4, z: 2.4 },
-      { x: -2.4, z: -1.6 },
-      { x: 0.0,  z: -2.6 },
-      { x: 2.5,  z: -2.0 }
+    // Connected room & doorway navigation graph (wide-open loops around BOTH TV room & kitchen tables!)
+    const HOUSE_NAV_NODES = [
+      { id: 0,  room: 'hall',    x:  0.0,  z: -1.35, next: [1, 3, 6] },       // Upper hall (Bedroom & Bath doors)
+      { id: 1,  room: 'hall',    x:  0.0,  z:  1.5,  next: [0, 2, 8, 12] },   // Mid hall (Living & Kitchen doors)
+      { id: 2,  room: 'hall',    x:  0.0,  z:  3.55, next: [1] },             // Lower hall
+      { id: 3,  room: 'bedroom', x: -2.2,  z: -1.35, next: [0, 4, 5] },       // Bedroom door entry
+      { id: 4,  room: 'bedroom', x: -4.4,  z: -1.65, next: [3, 5] },          // Bedroom foot of bed
+      { id: 5,  room: 'bedroom', x: -2.2,  z: -3.55, next: [3, 4] },          // Bedroom side of bed
+      { id: 6,  room: 'bath',    x:  2.3,  z: -1.35, next: [0, 7] },          // Bathroom door entry
+      { id: 7,  room: 'bath',    x:  3.1,  z: -3.45, next: [6] },             // Bathroom open center
+      { id: 8,  room: 'living',  x: -2.1,  z:  1.55, next: [1, 9, 11] },      // TV Room NE of coffee table
+      { id: 9,  room: 'living',  x: -5.05, z:  1.55, next: [8, 10] },         // TV Room NW of coffee table
+      { id: 10, room: 'living',  x: -5.05, z:  4.05, next: [9, 11] },         // TV Room SW of coffee table
+      { id: 11, room: 'living',  x: -2.1,  z:  4.05, next: [8, 10] },         // TV Room SE of coffee table
+      { id: 12, room: 'kitchen', x:  2.0,  z:  1.55, next: [1, 13, 15] },     // Kitchen NW of breakfast table
+      { id: 13, room: 'kitchen', x:  4.95, z:  1.8,  next: [12, 14] },        // Kitchen NE of breakfast table
+      { id: 14, room: 'kitchen', x:  5.05, z:  4.25, next: [13, 15] },        // Kitchen SE of breakfast table
+      { id: 15, room: 'kitchen', x:  2.0,  z:  4.25, next: [12, 14] }         // Kitchen SW of breakfast table
     ];
+
+    function findNearestHouseNode(px, pz) {
+      let bestId = 0;
+      let bestD = Infinity;
+      for (let i = 0; i < HOUSE_NAV_NODES.length; i++) {
+        const n = HOUSE_NAV_NODES[i];
+        const d = Math.hypot(n.x - px, n.z - pz);
+        if (d < bestD) { bestD = d; bestId = n.id; }
+      }
+      return bestId;
+    }
+
+    function computeHousePath(startId, goalId, avoidX, avoidZ) {
+      if (startId === goalId) return [goalId];
+      const dist = new Array(HOUSE_NAV_NODES.length).fill(Infinity);
+      const prev = new Array(HOUSE_NAV_NODES.length).fill(-1);
+      const visited = new Array(HOUSE_NAV_NODES.length).fill(false);
+      dist[startId] = 0;
+
+      for (let iter = 0; iter < HOUSE_NAV_NODES.length; iter++) {
+        let u = -1;
+        let best = Infinity;
+        for (let i = 0; i < HOUSE_NAV_NODES.length; i++) {
+          if (!visited[i] && dist[i] < best) { best = dist[i]; u = i; }
+        }
+        if (u === -1 || u === goalId) break;
+        visited[u] = true;
+        const nu = HOUSE_NAV_NODES[u];
+        for (let j = 0; j < nu.next.length; j++) {
+          const v = nu.next[j];
+          const nv = HOUSE_NAV_NODES[v];
+          const edgeLen = Math.hypot(nv.x - nu.x, nv.z - nu.z);
+          const dPlayer = Math.hypot(nv.x - avoidX, nv.z - avoidZ);
+          const dangerPenalty = dPlayer < 2.0 ? (2.0 - dPlayer) * 6.5 : 0;
+          const alt = dist[u] + edgeLen + dangerPenalty;
+          if (alt < dist[v]) {
+            dist[v] = alt;
+            prev[v] = u;
+          }
+        }
+      }
+
+      const path = [];
+      let cur = goalId;
+      while (cur !== -1 && cur !== startId) {
+        path.push(cur);
+        cur = prev[cur];
+      }
+      path.reverse();
+      return path.length > 0 ? path : [goalId];
+    }
 
     function createStolenItemProp3D(kind, bagSpec) {
       const g = new THREE.Group();
@@ -3008,77 +3499,78 @@
       houseGroup.add(tubOuter, tubWater);
       addColliderBox(5.2, -2.55, 1.2, 2.25);
 
-      // ---- BOTTOM-LEFT: LIVING ROOM ----
+      // ---- BOTTOM-LEFT: LIVING ROOM (TV ROOM — wide open loop around coffee table!) ----
       const sofaMat = makeMat(0x0f766e, 0.82, 0.02);
       const sofaDark = makeMat(0x115e59, 0.82, 0.02);
-      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.54, 0.38, 0.96), sofaDark);
-      sofaBase.position.set(-4.3, 0.2, 4.85); sofaBase.castShadow = true;
-      [-5.06, -4.3, -3.54].forEach(cx => {
-        const cush = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.18, 0.78), sofaMat);
-        cush.position.set(cx, 0.46, 4.78); cush.castShadow = true;
+      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.38, 0.78), sofaDark);
+      sofaBase.position.set(-3.8, 0.2, 5.25); sofaBase.castShadow = true;
+      [-4.5, -3.8, -3.1].forEach(cx => {
+        const cush = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.18, 0.62), sofaMat);
+        cush.position.set(cx, 0.46, 5.18); cush.castShadow = true;
         houseGroup.add(cush);
       });
-      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.54, 0.62, 0.24), sofaDark);
-      sofaBack.position.set(-4.3, 0.68, 5.22); sofaBack.castShadow = true;
-      [-5.48, -3.12].forEach(ax => {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.56, 0.96), sofaDark);
-        arm.position.set(ax, 0.46, 4.85); arm.castShadow = true;
+      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.62, 0.22), sofaDark);
+      sofaBack.position.set(-3.8, 0.68, 5.54); sofaBack.castShadow = true;
+      [-4.86, -2.74].forEach(ax => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.78), sofaDark);
+        arm.position.set(ax, 0.46, 5.25); arm.castShadow = true;
         houseGroup.add(arm);
       });
-      const throwPillow = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.14), makeMat(0xf59e0b, 0.8, 0.02));
-      throwPillow.position.set(-5.02, 0.7, 4.98); throwPillow.rotation.z = 0.18;
+      const throwPillow = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.32, 0.14), makeMat(0xf59e0b, 0.8, 0.02));
+      throwPillow.position.set(-4.48, 0.7, 5.34); throwPillow.rotation.z = 0.18;
       houseGroup.add(sofaBase, sofaBack, throwPillow);
-      addColliderBox(-4.3, 4.85, 2.55, 1.0);
+      addColliderBox(-3.8, 5.25, 2.32, 0.8);
 
-      const coffeeTableTop = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.09, 0.86), makeMat(0x78350f, 0.65, 0.06));
-      coffeeTableTop.position.set(-4.3, 0.46, 3.15); coffeeTableTop.castShadow = true;
-      [[-0.66, -0.34], [0.66, -0.34], [-0.66, 0.34], [0.66, 0.34]].forEach(([lx, lz]) => {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.44, 0.09), makeMat(0x451a03, 0.72, 0.05));
-        leg.position.set(-4.3 + lx, 0.22, 3.15 + lz);
+      const coffeeTableTop = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.09, 0.72), makeMat(0x78350f, 0.65, 0.06));
+      coffeeTableTop.position.set(-3.6, 0.46, 2.85); coffeeTableTop.castShadow = true;
+      [[-0.52, -0.28], [0.52, -0.28], [-0.52, 0.28], [0.52, 0.28]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.44, 0.08), makeMat(0x451a03, 0.72, 0.05));
+        leg.position.set(-3.6 + lx, 0.22, 2.85 + lz);
         houseGroup.add(leg);
       });
       const remote = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.03, 0.24), makeMat(0x1e293b, 0.5, 0.15));
-      remote.position.set(-3.9, 0.52, 3.18); remote.rotation.y = 0.25;
-      const plantPot = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.22), makeMat(0xc2410c, 0.75, 0.04));
-      plantPot.position.set(-4.65, 0.58, 3.12);
-      const plantLeaf = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.28, 6), makeMat(0x16a34a, 0.8, 0.02));
-      plantLeaf.position.set(-4.65, 0.78, 3.12);
+      remote.position.set(-3.3, 0.52, 2.88); remote.rotation.y = 0.25;
+      const plantPot = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.18, 0.2), makeMat(0xc2410c, 0.75, 0.04));
+      plantPot.position.set(-3.92, 0.58, 2.82);
+      const plantLeaf = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.26, 6), makeMat(0x16a34a, 0.8, 0.02));
+      plantLeaf.position.set(-3.92, 0.77, 2.82);
       houseGroup.add(coffeeTableTop, remote, plantPot, plantLeaf);
-      addColliderBox(-4.3, 3.15, 1.55, 0.9);
+      addColliderBox(-3.6, 2.85, 1.25, 0.72);
 
-      const tvCabinet = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.56, 0.62), makeMat(0x451a03, 0.65, 0.08));
-      tvCabinet.position.set(-4.3, 0.28, 0.56); tvCabinet.castShadow = true;
-      const tvShelf = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.18, 0.54), makeMat(0x1e293b, 0.6, 0.1));
-      tvShelf.position.set(-4.3, 0.32, 0.61);
+      const tvCabinet = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.56, 0.48), makeMat(0x451a03, 0.65, 0.08));
+      tvCabinet.position.set(-3.8, 0.28, 0.45); tvCabinet.castShadow = true;
+      const tvShelf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.18, 0.42), makeMat(0x1e293b, 0.6, 0.1));
+      tvShelf.position.set(-3.8, 0.32, 0.48);
       const tvStandNeck = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.1), makeMat(0x0f172a, 0.4, 0.4));
-      tvStandNeck.position.set(-4.3, 0.68, 0.54);
-      const tvStandBase = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.05, 0.32), makeMat(0x0f172a, 0.4, 0.4));
-      tvStandBase.position.set(-4.3, 0.58, 0.54);
-      const tvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.78, 1.05, 0.1), makeGlossyMat(0x0f172a, 0.25, 0.4));
-      tvBezel.position.set(-4.3, 1.28, 0.56); tvBezel.castShadow = true;
+      tvStandNeck.position.set(-3.8, 0.68, 0.44);
+      const tvStandBase = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 0.28), makeMat(0x0f172a, 0.4, 0.4));
+      tvStandBase.position.set(-3.8, 0.58, 0.44);
+      const tvBezel = new THREE.Mesh(new THREE.BoxGeometry(1.72, 1.02, 0.1), makeGlossyMat(0x0f172a, 0.25, 0.4));
+      tvBezel.position.set(-3.8, 1.28, 0.45); tvBezel.castShadow = true;
       const tvDisplay = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.64, 0.9),
+        new THREE.PlaneGeometry(1.58, 0.88),
         new THREE.MeshBasicMaterial({ map: getProceduralTexture('tv_screen', 1, 1) })
       );
-      tvDisplay.position.set(-4.3, 1.28, 0.635);
+      tvDisplay.position.set(-3.8, 1.28, 0.525);
       const tvLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.02), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
-      tvLed.position.set(-3.54, 0.8, 0.635);
+      tvLed.position.set(-3.06, 0.8, 0.525);
       houseGroup.add(tvCabinet, tvShelf, tvStandNeck, tvStandBase, tvBezel, tvDisplay, tvLed);
-      addColliderBox(-4.3, 0.56, 2.15, 0.68);
+      addColliderBox(-3.8, 0.45, 1.95, 0.52);
 
-      // ---- BOTTOM-RIGHT: KITCHEN WITH UPGRADED BREAKFAST TABLE ----
-      const fridge = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.95, 1.05), makeGlossyMat(0xe0f2fe, 0.25, 0.2));
-      fridge.position.set(5.1, 0.98, 1.0); fridge.castShadow = true;
+      // ---- BOTTOM-RIGHT: KITCHEN (wide open loop around breakfast table!) ----
+      const fridge = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.95, 0.82), makeGlossyMat(0xe0f2fe, 0.25, 0.2));
+      fridge.position.set(5.32, 0.98, 0.72); fridge.castShadow = true;
       const fHandle = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.55, 0.08), makeGlossyMat(0x64748b, 0.2, 0.7));
-      fHandle.position.set(4.5, 1.2, 1.25);
-      const counter = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.88, 0.85), makeMat(0x475569, 0.65));
-      counter.position.set(3.85, 0.44, 5.35); counter.castShadow = true;
+      fHandle.position.set(4.84, 1.2, 0.92);
+      const counter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.88, 0.72), makeMat(0x475569, 0.65));
+      counter.position.set(3.9, 0.44, 5.42); counter.castShadow = true;
       houseGroup.add(fridge, fHandle, counter);
-      addColliderBox(5.1, 1.0, 1.2, 1.1);
-      addColliderBox(3.85, 5.35, 3.6, 0.9);
+      addColliderBox(5.32, 0.72, 0.94, 0.84);
+      addColliderBox(3.9, 5.42, 3.22, 0.74);
 
       const tableGrp = new THREE.Group();
-      tableGrp.position.set(3.8, 0, 2.85);
+      tableGrp.position.set(3.5, 0, 2.95);
+      tableGrp.scale.set(0.76, 1, 0.78);
       const oakMat = makeMat(0xb45309, 0.6, 0.05);
       const darkOakMat = makeMat(0x78350f, 0.68, 0.05);
 
@@ -3160,7 +3652,7 @@
         cerealBox, milkCarton, milkTop, chairLeft, chairRight
       );
       houseGroup.add(tableGrp);
-      addColliderBox(3.8, 2.85, 2.15, 1.45);
+      addColliderBox(3.5, 2.95, 1.65, 1.15);
 
       // ---- 4 MORNING PICKUP TASKS ----
       function addTask(key, x, z, ringColor, buildPropFn) {
@@ -3268,12 +3760,13 @@
         hopping: false,
         hopT: 0,
         stealing: stealMode,
-        wpIdx: 1,
-        stuckTimer: 0,
+        nodeId: stealMode ? 8 : 3,
+        path: stealMode ? [9, 10, 11, 8] : [],
+        replanTimer: 0,
         mouthProp,
-        x: stealMode ? 0.0 : -4.45,
+        x: stealMode ? -2.1 : -4.45,
         y: stealMode ? 0 : 0.72,
-        z: stealMode ? 2.4 : -4.2,
+        z: stealMode ? 1.55 : -4.2,
         rot: 0.45
       };
       state.puppy.group.position.set(state.puppyState.x, state.puppyState.y, state.puppyState.z);
@@ -3281,22 +3774,6 @@
       houseGroup.add(state.puppy.group);
 
       updateTaskChipsUI();
-    }
-
-    function createApexRing3D() {
-      const g = new THREE.Group();
-      const outer = new THREE.Mesh(
-        new THREE.TorusGeometry(1.18, 0.12, 10, 28),
-        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.45 })
-      );
-      const inner = new THREE.Mesh(
-        new THREE.TorusGeometry(0.96, 0.045, 8, 24),
-        new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.78 })
-      );
-      const star = createUprightGoldStar();
-      star.scale.setScalar(0.42);
-      g.add(outer, inner, star);
-      return { group: g, star, outer };
     }
 
     function createBikeShadow3D() {
@@ -3340,9 +3817,12 @@
       state.prams = [];
       state.snowmen = [];
       state.ramps = [];
-      state.apexRings = [];
+      state.fallenLogs = [];
+      state.trailBear = null;
       state.puddles = [];
       state.trailTrees = [];
+      state.fallenLogs = [];
+      state.trailBear = null;
       state.hikers = [];
       state.dogWalker = null;
       state.schoolStar = null;
@@ -3564,14 +4044,6 @@
 
         state.ramps.push({ x: rx, z: rz, laneIdx, used: false, mat: rampMat });
         rampZones.push({ z: rz, laneIdx });
-
-        // Glowing Apex Speed Ring + Bonus Star at top of the jump arc
-        const apexZ = rz - 11.2;
-        const apexY = getRoadHeight(apexZ) + 3.55;
-        const ringObj = createApexRing3D();
-        ringObj.group.position.set(rx, apexY, apexZ);
-        streetGroup.add(ringObj.group);
-        state.apexRings.push({ x: rx, y: apexY, z: apexZ, group: ringObj.group, star: ringObj.star, used: false });
       }
 
       // Summer levels have NO water puddles; Winter levels place ice strictly at the bottoms (valleys) of hills!
@@ -3701,8 +4173,11 @@
         const s = 38 + i * spacing;
         const pose = sampleCarPath(s, laneIdx, dir);
         const usePlow = isSnow && (i % 2 === 0);
-        const useTruck = !usePlow && (i % 3 === 1);
-        const veh = usePlow ? createSnowPlow3D(i) : (useTruck ? createTruck3D(i) : createCar3D(i, false));
+        const useBus = !isSnow && ((i === 1 && cfg.carCount <= 2) || (i > 0 && i % 3 === 0));
+        const useTruck = !usePlow && !useBus && (i % 3 === 1);
+        const veh = usePlow
+          ? createSnowPlow3D(i)
+          : (useBus ? createTruck3D(0) : (useTruck ? createTruck3D(1) : createCar3D(i, false)));
         veh.group.position.set(pose.x, pose.y, pose.z);
         veh.group.rotation.y = pose.rotY;
         veh.group.rotation.x = pose.slope;
@@ -3804,6 +4279,44 @@
       schoolGrp.add(mainHall, roof, tower, spire, clockRim, clockFace, hand1, hand2, doorway, signBack, signMesh);
       streetGroup.add(schoolGrp);
 
+      // ---- SCHOOL BUS CARPARK TO THE LEFT OF SUNNYVALE SCHOOL (with parked yellow school buses!) ----
+      const carparkGrp = new THREE.Group();
+      carparkGrp.position.set(-18.5, finishY + 0.14, finishZ - 4.5);
+      const lotAsphalt = new THREE.Mesh(
+        new THREE.PlaneGeometry(14.5, 19.0),
+        new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          roughness: 0.88,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2
+        })
+      );
+      lotAsphalt.rotation.x = -Math.PI / 2;
+      lotAsphalt.receiveShadow = true;
+      carparkGrp.add(lotAsphalt);
+
+      const bayLineMat = new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        polygonOffset: true,
+        polygonOffsetFactor: -3,
+        polygonOffsetUnits: -3
+      });
+      [-5.4, -1.8, 1.8, 5.4].forEach(lx => {
+        const line = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 7.6), bayLineMat);
+        line.rotation.x = -Math.PI / 2;
+        line.position.set(lx, 0.02, -3.2);
+        carparkGrp.add(line);
+      });
+      // Park 3 big yellow school buses neatly in the carpark bays!
+      [-3.6, 0.0, 3.6].forEach((bx, bIdx) => {
+        const parkedBus = createTruck3D(0);
+        parkedBus.group.position.set(bx, 0.02, -3.2 + (bIdx === 1 ? 0.35 : 0));
+        parkedBus.group.rotation.y = Math.PI; // Facing out toward the road
+        carparkGrp.add(parkedBus.group);
+      });
+      streetGroup.add(carparkGrp);
+
       const star = createUprightGoldStar();
       star.position.set(0, finishY + 2.45, finishZ + 0.6);
       streetGroup.add(star);
@@ -3829,12 +4342,12 @@
       const eqBag = getEquippedBag();
       const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
       poseRiderOnBike(rider, bikeSpec);
+      const backpackPup = createBackpackPuppy3D(isSnow);
+      rider.backpack.add(backpackPup.group);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
-      state.bikeRig = { group: rigGroup, bike, rider };
-
-      state.bikeShadow = createBikeShadow3D();
-      streetGroup.add(state.bikeShadow.group);
+      state.bikeRig = { group: rigGroup, bike, rider, backpackPup };
+      state.bikeShadow = null;
 
       state.bikeLane = 2;
       state.bikeX = LANES[2];
@@ -3861,13 +4374,38 @@
       state.prams = [];
       state.snowmen = [];
       state.ramps = [];
-      state.apexRings = [];
+      state.fallenLogs = [];
+      state.trailBear = null;
       state.puddles = [];
       state.trailTrees = [];
+      state.fallenLogs = [];
+      state.trailBear = null;
+      state.canyonBirds = [];
+      state.jungleBoulders = [];
+      state.jungleMonkeys = [];
+      state.junglePanthers = [];
+      state.jungleSnakes = [];
+      state.jungleElephants = [];
+      state.jungleTigers = [];
+      state.jungleGorilla = null;
+      state.jungleCrocs = [];
+      state.riverRipples = [];
+      state.riverCurve = null;
+      state.fishermanBobber = null;
+      state.crossRiverMat = null;
       state.hikers = [];
+      state.aiRacers = [];
+      state.podiumScene = null;
       state.dogWalker = null;
       state.schoolStar = null;
       state.schoolFriends = [];
+
+      const isRace = !!cfg.isMountainRace;
+      const isCanyon = !!cfg.isCanyon;
+      const isJungle = !!cfg.isJungle;
+      const activeLanes = isRace ? RACE_LANES : LANES;
+      const laneCount = activeLanes.length;
+      const halfW = isRace ? 9.1 : 6.1;
 
       const zStart = 24;
       const finishZ = -cfg.routeLength;
@@ -3875,43 +4413,1228 @@
       const totalLen = zStart - zEnd;
       const trailSegs = Math.ceil(totalLen / 3.0);
 
-      // Central 4-Lane packed dirt trail (x in [-6.1, +6.1]) — NO overlapping ground mesh beneath it!
+      // Central packed dirt trail (split at the sheer canyon cliff drop for Grand Canyon Race!)
       const dirtTrailMat = new THREE.MeshStandardMaterial({
-        map: getProceduralTexture('dirt_trail', 1, Math.ceil(totalLen / 12)),
+        map: getProceduralTexture('dirt_trail', isRace ? 2 : 1, Math.ceil(totalLen / 12)),
+        color: isCanyon ? 0xd97706 : 0xffffff,
         roughness: 0.9
       });
-      streetGroup.add(buildHillRibbon(12.2, zStart, zEnd, 0.0, dirtTrailMat, 0, trailSegs));
-
-      // Flanking alpine mountainside slopes joining cleanly at x = ±6.1 (ZERO z-fighting!)
       const alpineBankMat = new THREE.MeshStandardMaterial({
         map: getProceduralTexture('alpine_grass', 10, Math.ceil(totalLen / 16)),
+        color: isCanyon ? 0xb45309 : 0xffffff,
         roughness: 0.94
       });
-      streetGroup.add(buildMountainBankRibbon(-1, -6.1, 115, 16.0, zStart, zEnd, trailSegs, alpineBankMat));
-      streetGroup.add(buildMountainBankRibbon( 1,  6.1, 115, 16.0, zStart, zEnd, trailSegs, alpineBankMat));
 
-      // Flicker-free stacked alpine peaks flanking the entire 1260m descent
-      const rockMat = makeMat(0x57534e, 0.92, 0.04);
-      const snowCapMat = makeMat(0xf8fafc, 0.85, 0.02);
+      if (isCanyon) {
+        // Upper Texas desert plateau (zStart -> -419), lower canyon pre-river (-490 -> -880), & post-river (-906 -> zEnd)
+        const upperSegs = Math.ceil((zStart - (-419)) / 3.0);
+        const lowerPreSegs = Math.ceil((-490 - (-880)) / 3.0);
+        const lowerPostSegs = Math.ceil((-906 - zEnd) / 3.0);
+        streetGroup.add(buildHillRibbon(halfW * 2, zStart, -419, 0.0, dirtTrailMat, 0, upperSegs));
+        streetGroup.add(buildHillRibbon(halfW * 2, -490, -880, 0.0, dirtTrailMat, 0, lowerPreSegs));
+        streetGroup.add(buildHillRibbon(halfW * 2, -906, zEnd, 0.0, dirtTrailMat, 0, lowerPostSegs));
+
+        // Upper section: pure sandy Texas desert plains on both sides (ZERO green grass!)
+        const texasDesertMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('texas_sand', 10, Math.ceil((zStart - (-419)) / 16)),
+          roughness: 0.96
+        });
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 130, 3.5, zStart, -419, upperSegs, texasDesertMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 130, 3.5, zStart, -419, upperSegs, texasDesertMat));
+
+        // Lower section: wide red-rock canyon floor extending smoothly out to the distant background canyon walls!
+        const canyonFloorMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('canyon_rock', 10, Math.ceil((-490 - zEnd) / 16)),
+          roughness: 0.94
+        });
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 120, 12.0, -490, -880, lowerPreSegs, canyonFloorMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 120, 12.0, -490, -880, lowerPreSegs, canyonFloorMat));
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 120, 10.0, -906, zEnd, lowerPostSegs, canyonFloorMat));
+        // On the right side past the river, keep pure sandy Texas desert ground around the river!
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 8.0, 0.15, -906, zEnd, lowerPostSegs, texasDesertMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  42.0, 110, 11.0, -906, zEnd, lowerPostSegs, texasDesertMat));
+
+        // Realistic distant Grand Canyon terraced cliffs with horizontal sedimentary strata, talus slopes & vertical buttresses!
+        const strataTex = getProceduralTexture('canyon_strata', 2, 2);
+        const cliffBaseMat = new THREE.MeshStandardMaterial({ map: strataTex, color: 0xf4d2b0, roughness: 0.92, metalness: 0.02 });
+        const cliffMidMat = new THREE.MeshStandardMaterial({ map: strataTex, color: 0xe3a87c, roughness: 0.93, metalness: 0.02 });
+        const cliffDeepMat = new THREE.MeshStandardMaterial({ map: strataTex, color: 0xc97b55, roughness: 0.94, metalness: 0.02 });
+        const talusMat = new THREE.MeshStandardMaterial({ map: getProceduralTexture('canyon_rock', 3, 2), color: 0xc98b5b, roughness: 0.96 });
+
+        for (let cz = -485; cz >= finishZ - 60; cz -= 34) {
+          // Wide natural gorge gap between the canyon walls for the crossing blue river (-858 to -928)!
+          if (cz <= -858 && cz >= -928) continue;
+          const cy = getRoadHeight(cz);
+          const seed = Math.abs(Math.floor(cz));
+          [-1, 1].forEach((side, sIdx) => {
+            const wallGrp = new THREE.Group();
+            // Push walls far out as majestic background scenery (55m–74m from track center!)
+            const wallDist = halfW + 46.0 + ((seed + sIdx * 5) % 5) * 4.5;
+            const totalH = 56 + ((seed + sIdx * 7) % 28);
+
+            // 1. Sloping rocky talus rubble fan at the base of the cliff (like real Grand Canyon!)
+            const talus = new THREE.Mesh(new THREE.CylinderGeometry(10, 24, 18, 6), talusMat);
+            talus.scale.set(1.1, 1.0, 1.6);
+            talus.position.set(-side * 8, 6.0, 0);
+            wallGrp.add(talus);
+
+            // 2. Three terraced horizontal sedimentary cliff tiers stepping back as they rise
+            const tierSpecs = [
+              { h: totalH * 0.34, w: 18, d: 38, xOff: 0,           mat: cliffBaseMat },
+              { h: totalH * 0.34, w: 20, d: 36, xOff: side * 7.5,  mat: cliffMidMat  },
+              { h: totalH * 0.32, w: 22, d: 35, xOff: side * 15.5, mat: cliffDeepMat }
+            ];
+            let curY = 2.0;
+            tierSpecs.forEach((ts, ti) => {
+              const tier = new THREE.Mesh(new THREE.BoxGeometry(ts.w, ts.h + 1.2, ts.d), ts.mat);
+              tier.position.set(ts.xOff, curY + ts.h * 0.5, 0);
+              wallGrp.add(tier);
+
+              // Protruding vertical sandstone buttresses / ribs jutting forward from each cliff tier
+              for (let bi = 0; bi < 3; bi++) {
+                const bW = 5.5 + ((seed + bi + ti) % 4) * 1.4;
+                const bD = 7.5 + ((seed + bi * 3) % 5) * 1.6;
+                const bH = ts.h * (0.85 + ((seed + bi) % 3) * 0.14);
+                const buttress = new THREE.Mesh(new THREE.BoxGeometry(bW, bH, bD), ts.mat);
+                buttress.position.set(
+                  ts.xOff - side * (ts.w * 0.45 + bW * 0.25),
+                  curY + bH * 0.5,
+                  -12 + bi * 12 + ((seed + ti) % 4) - 2
+                );
+                wallGrp.add(buttress);
+              }
+              curY += ts.h;
+            });
+
+            // 3. Weathered stepped sandstone rim caps & solid outer canyon plateau backing so there is ZERO gap behind the walls!
+            for (let ri = 0; ri < 4; ri++) {
+              const capH = 4 + ((seed + ri * 5) % 9);
+              const capW = 9 + ((seed + ri * 3) % 6);
+              const capD = 8 + ((seed + ri * 4) % 7);
+              const rimCap = new THREE.Mesh(new THREE.BoxGeometry(capW, capH, capD), cliffDeepMat);
+              rimCap.position.set(
+                side * (12 + ((ri + seed) % 3) * 3.5),
+                curY + capH * 0.38,
+                -13 + ri * 8.5
+              );
+              rimCap.rotation.y = ((seed + ri) % 5 - 2) * 0.12;
+              wallGrp.add(rimCap);
+            }
+            // Wide solid outer plateau extending far out to the horizon behind the canyon cliffs (no sky gaps!)
+            const outerPlateau = new THREE.Mesh(new THREE.BoxGeometry(120, totalH + 14, 38), cliffDeepMat);
+            outerPlateau.position.set(side * 82, (totalH + 14) * 0.5 - 6.0, 0);
+            wallGrp.add(outerPlateau);
+
+            wallGrp.position.set(side * wallDist, cy, cz);
+            streetGroup.add(wallGrp);
+          });
+        }
+
+        // Smooth, natural CURVED BLUE RIVER crossing the track (-893) and sweeping gracefully around the right bend past the finish!
+        const riverCenterZ = -893;
+        const riverY = getRoadHeight(riverCenterZ);
+        const waterY = riverY - 1.45;
+        const riverCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-165, waterY, -893),
+          new THREE.Vector3(-75,  waterY, -893),
+          new THREE.Vector3(-14,  waterY, -893),
+          new THREE.Vector3(10,   waterY, -893),
+          new THREE.Vector3(24,   waterY, -897),
+          new THREE.Vector3(33,   waterY, -912),
+          new THREE.Vector3(34,   waterY, -942),
+          new THREE.Vector3(28,   waterY, -1005),
+          new THREE.Vector3(35,   waterY, -1075),
+          new THREE.Vector3(29,   waterY, -1155),
+          new THREE.Vector3(34,   waterY, -1235),
+          new THREE.Vector3(30,   waterY, -1315),
+          new THREE.Vector3(33,   waterY, -1385)
+        ]);
+        state.riverCurve = riverCurve;
+
+        function buildCurvedRibbon(curve, segs, leftOffset, rightOffset, yLeft, yRight, mat, uvRepeatU = 22) {
+          const geo = new THREE.BufferGeometry();
+          const verts = [];
+          const uvs = [];
+          const indices = [];
+          for (let i = 0; i <= segs; i++) {
+            const u = i / segs;
+            const pt = curve.getPointAt(u);
+            const tan = curve.getTangentAt(u).normalize();
+            // Right-hand perpendicular in XZ plane
+            const nx = -tan.z;
+            const nz = tan.x;
+            verts.push(pt.x + nx * leftOffset,  pt.y + yLeft,  pt.z + nz * leftOffset);
+            verts.push(pt.x + nx * rightOffset, pt.y + yRight, pt.z + nz * rightOffset);
+            uvs.push(u * uvRepeatU, 0);
+            uvs.push(u * uvRepeatU, 1);
+            if (i < segs) {
+              const b = i * 2;
+              indices.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+            }
+          }
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+          geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return new THREE.Mesh(geo, mat);
+        }
+
+        const crossRiverTex = getProceduralTexture('flowing_river', 1, 1);
+        crossRiverTex.wrapS = THREE.RepeatWrapping;
+        crossRiverTex.wrapT = THREE.RepeatWrapping;
+        const crossRiverMat = new THREE.MeshStandardMaterial({
+          map: crossRiverTex,
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.34,
+          roughness: 0.12,
+          metalness: 0.2,
+          transparent: true,
+          opacity: 0.96,
+          side: THREE.DoubleSide
+        });
+        state.crossRiverMat = crossRiverMat;
+
+        const riverSegs = 120;
+        const riverMesh = buildCurvedRibbon(riverCurve, riverSegs, -13.0, 13.0, 0, 0, crossRiverMat, 26);
+        streetGroup.add(riverMesh);
+
+        // Soft sloped sandy desert curved riverbanks (flush with terrain, no white edge seams!)
+        const softBankMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('texas_sand', 4, 2),
+          roughness: 0.95,
+          polygonOffset: true,
+          polygonOffsetFactor: 2,
+          polygonOffsetUnits: 2,
+          side: THREE.DoubleSide
+        });
+        const leftCurvedBank = buildCurvedRibbon(riverCurve, riverSegs, -22.0, -12.6, 1.42, -0.35, softBankMat, 22);
+        const rightCurvedBank = buildCurvedRibbon(riverCurve, riverSegs, 12.6, 22.0, -0.35, 1.42, softBankMat, 22);
+        streetGroup.add(leftCurvedBank, rightCurvedBank);
+
+        // Subtle sky-blue flow ripples inside the center of the blue river (no harsh white curvy edge line!)
+        const rippleMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.52 });
+        function createFlowChevron(len) {
+          const rGrp = new THREE.Group();
+          const bar = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.42), rippleMat);
+          bar.rotation.x = -Math.PI / 2;
+          const head1 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), rippleMat);
+          head1.rotation.set(-Math.PI / 2, 0, -0.45);
+          head1.position.set(len * 0.46, 0.01, -0.25);
+          const head2 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.34), rippleMat);
+          head2.rotation.set(-Math.PI / 2, 0, 0.45);
+          head2.position.set(len * 0.46, 0.01, 0.25);
+          rGrp.add(bar, head1, head2);
+          return rGrp;
+        }
+        for (let ri = 0; ri < 24; ri++) {
+          const rGrp = createFlowChevron(3.4 + (ri % 3) * 1.1);
+          const uStart = ri / 24;
+          const lateral = ((ri % 5) - 2) * 2.4;
+          streetGroup.add(rGrp);
+          state.riverRipples.push({
+            group: rGrp,
+            u: uStart,
+            lateral,
+            speed: 0.022 + (ri % 4) * 0.004
+          });
+        }
+
+        // Desert cacti & sandstone boulders along the RIGHT sandy riverbank (z = -885 -> finishZ - 40)
+        const desertBankRockMat = makeMat(0xa85520, 0.92, 0.04);
+        for (let gz = -885; gz >= finishZ - 40; gz -= 15) {
+          const seed = Math.abs(Math.floor(gz));
+          const riverXApprox = 31 + Math.sin(gz * 0.018) * 3.2;
+          // Inner right bank (between track & river): desert cacti & small rocks
+          if (gz < -915) {
+            const innerX = halfW + 2.6 + (seed % 3) * 1.0;
+            const innerProp = seed % 2 === 0 ? createCactus3D(seed + 1) : createDesertRock3D(seed + 2, desertBankRockMat);
+            innerProp.scale.setScalar(0.95 + (seed % 3) * 0.18);
+            innerProp.position.set(innerX, 0, gz);
+            streetGroup.add(innerProp);
+          }
+          // Outer right bank (far side of the river!): desert cacti & boulders
+          const outerX = riverXApprox + 14.5 + (seed % 4) * 2.2;
+          const outerProp = seed % 3 !== 0 ? createCactus3D(seed + 5) : createDesertRock3D(seed + 7, desertBankRockMat);
+          outerProp.scale.setScalar(1.1 + (seed % 3) * 0.22);
+          outerProp.position.set(outerX, 0.2, gz - 4);
+          streetGroup.add(outerProp);
+        }
+
+        // Someone FISHING on the grassy right riverbank! (Sitting on camp stool with sun hat, rod, line & bobber!)
+        const fisherGrp = new THREE.Group();
+        const fz = -955;
+        const fx = 16.5;
+        fisherGrp.position.set(fx, 0, fz);
+        fisherGrp.rotation.y = Math.PI / 2; // Facing +X toward the blue river!
+
+        const fisherChar = createStudentCharacter(false, false, { style: 'short', color: 0x5a351a }, 0x16a34a);
+        fisherChar.shirtMat.color.setHex(0x15803d); // Olive fishing vest/shirt
+        fisherChar.pantsMat.color.setHex(0x92400e); // Khaki trousers
+        fisherChar.backpack.visible = false;
+        // Seated pose on camp stool
+        fisherChar.group.position.set(0, 0.18, 0);
+        fisherChar.legL.rotation.x = -1.3;
+        fisherChar.legR.rotation.x = -1.3;
+        fisherChar.armR.rotation.x = -1.1;
+        fisherChar.armL.rotation.x = -0.7;
+
+        // Wide-brim straw sun hat!
+        const hatMat = makeStylizedMat(0xeab308, 0.85, 0.02);
+        const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.05, 14), hatMat);
+        hatBrim.position.set(0, 1.56, 0);
+        const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.2, 12), hatMat);
+        hatCrown.position.set(0, 1.66, 0);
+        const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.285, 0.285, 0.05, 12), makeMat(0xdc2626, 0.7));
+        hatBand.position.set(0, 1.59, 0);
+        fisherChar.group.add(hatBrim, hatCrown, hatBand);
+
+        // Wooden camp stool & blue tackle bucket
+        const stoolMat = makeMat(0x78350f, 0.85);
+        const stoolTop = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 10), stoolMat);
+        stoolTop.position.set(0, 0.56, -0.06);
+        const stoolLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.18, 0.54, 8), stoolMat);
+        stoolLeg.position.set(0, 0.27, -0.06);
+        const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.2, 0.38, 12), makeGlossyMat(0x2563eb, 0.35));
+        bucket.position.set(-0.68, 0.19, 0.12);
+
+        // Bamboo fishing rod extending out over the blue river!
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.042, 4.4, 8), makeMat(0xca8a04, 0.6));
+        rod.rotation.x = 1.05;
+        rod.position.set(0.22, 1.95, 1.9);
+
+        // Fishing line dropping from rod tip into the water + bobbing red-and-white bobber!
+        const line = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.01, 0.01, 4.4, 6),
+          new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.75 })
+        );
+        line.position.set(0.22, 0.85, 3.85);
+        const bobber = new THREE.Group();
+        const bobTop = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), makeGlossyMat(0xef4444, 0.2));
+        bobTop.position.y = 0.06;
+        const bobBot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), makeGlossyMat(0xffffff, 0.2));
+        bobBot.position.y = -0.04;
+        bobber.add(bobTop, bobBot);
+        bobber.position.set(0.22, waterY + 0.08, 3.85);
+        state.fishermanBobber = { group: bobber, baseY: waterY + 0.08 };
+
+        fisherGrp.add(fisherChar.group, stoolTop, stoolLeg, bucket, rod, line, bobber);
+        fisherGrp.scale.setScalar(1.18);
+        streetGroup.add(fisherGrp);
+
+        // Sheer vertical red-rock cliff face expanding all the way across the horizon (280m wide, zero side gaps!)
+        const cliffWallMat = new THREE.MeshStandardMaterial({ map: strataTex, color: 0xd99b66, roughness: 0.92 });
+        const cliffTopY = getRoadHeight(-419);
+        const cliffWall = new THREE.Mesh(new THREE.BoxGeometry(280, 115, 4.0), cliffWallMat);
+        cliffWall.position.set(0, cliffTopY - 57.5, -419);
+        streetGroup.add(cliffWall);
+
+        // Billowing 3D clouds floating through the chasm drop zone so you plunge right through them!
+        const chasmCloudMat = new THREE.MeshStandardMaterial({
+          color: 0xfffbeb,
+          roughness: 0.92,
+          transparent: true,
+          opacity: 0.88
+        });
+        for (let ci = 0; ci < 22; ci++) {
+          const cg = new THREE.Group();
+          const puffCount = 3 + (ci % 3);
+          for (let p = 0; p < puffCount; p++) {
+            const rad = 2.6 + ((ci + p) % 3) * 1.1;
+            const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), chasmCloudMat);
+            puff.scale.set(1.5, 0.65, 1.2);
+            puff.position.set((p - 1) * 2.6, (p % 2) * 0.7, ((p + ci) % 3 - 1) * 1.4);
+            cg.add(puff);
+          }
+          const cx = ((ci * 7) % 24) - 12;
+          const cy = 112 + (ci % 5) * 11.5;
+          const cz = -428 - (ci * 3.6);
+          cg.position.set(cx, cy, cz);
+          streetGroup.add(cg);
+        }
+
+        // Flock of 12 soaring 3D canyon birds gliding underneath you across the chasm!
+        const birdBodyMat = makeStylizedMat(0x451a03, 0.75, 0.05);
+        const birdWingMat = makeStylizedMat(0x78350f, 0.78, 0.04);
+        const birdBeakMat = makeStylizedMat(0xfacc15, 0.5, 0.1);
+        for (let bi = 0; bi < 12; bi++) {
+          const bg = new THREE.Group();
+          const bBody = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.9, 6), birdBodyMat);
+          bBody.rotation.x = Math.PI / 2;
+          const bBeak = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.25, 5), birdBeakMat);
+          bBeak.rotation.x = Math.PI / 2;
+          bBeak.position.z = 0.52;
+          const wingL = new THREE.Group();
+          const wMeshL = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.38), birdWingMat);
+          wMeshL.position.x = -0.58;
+          wingL.add(wMeshL);
+          const wingR = new THREE.Group();
+          const wMeshR = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.38), birdWingMat);
+          wMeshR.position.x = 0.58;
+          wingR.add(wMeshR);
+          bg.add(bBody, bBeak, wingL, wingR);
+          bg.scale.setScalar(1.35 + (bi % 3) * 0.25);
+
+          const startX = ((bi * 9) % 28) - 14;
+          const birdY = 104 + (bi % 6) * 9.5;
+          const birdZ = -428 - (bi * 6.2);
+          const dir = bi % 2 === 0 ? 1 : -1;
+          bg.position.set(startX, birdY, birdZ);
+          bg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          streetGroup.add(bg);
+          state.canyonBirds.push({
+            group: bg,
+            wingL,
+            wingR,
+            x: startX,
+            y: birdY,
+            z: birdZ,
+            dir,
+            speed: 5.5 + (bi % 4) * 1.4,
+            phase: bi * 0.9
+          });
+        }
+      } else if (isJungle) {
+        // ---- JUNGLE RACE: DENSE DARK-GREEN RAINFOREST -> TEMPLE RUINS -> CROC LAGOON -> WATERFALL ----
+        const preLagoonSegs = Math.ceil((zStart - (-824)) / 3.0);
+        const valleySegs = Math.ceil((-852 - zEnd) / 3.0);
+
+        const jungleTrailMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('jungle_floor', 2, Math.ceil(totalLen / 14)),
+          roughness: 0.96
+        });
+        const jungleFloorMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('jungle_floor', 12, Math.ceil(totalLen / 14)),
+          roughness: 0.96
+        });
+
+        // Continuous lush green jungle grass trail (matching the sides!), splitting only at the Crocodile Lagoon!
+        streetGroup.add(buildHillRibbon(halfW * 2, zStart, -824, 0.0, jungleTrailMat, 0, preLagoonSegs));
+        streetGroup.add(buildHillRibbon(halfW * 2, -852, zEnd, 0.0, jungleTrailMat, 0, valleySegs));
+
+        // Flanking deep emerald rainforest banks along the entire track
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 22.0, zStart, -824, preLagoonSegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 22.0, zStart, -824, preLagoonSegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 18.0, -852, zEnd, valleySegs, jungleFloorMat));
+
+        // ---- LOADS OF 3D JUNGLE GRASS BLADES ACROSS THE TRACK & SIDES (single fast InstancedMesh draw call!) ----
+        const grassBladeGeo = new THREE.ConeGeometry(0.11, 0.72, 3);
+        grassBladeGeo.translate(0, 0.34, 0);
+        const grassBladeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.02 });
+        const grassCount = 2600;
+        const grassInst = new THREE.InstancedMesh(grassBladeGeo, grassBladeMat, grassCount);
+        const gDummy = new THREE.Object3D();
+        const gColor = new THREE.Color();
+        const grassPalette = [0x14532d, 0x166534, 0x15803d, 0x16a34a, 0x22c55e];
+        let gIdx = 0;
+        for (let gi = 0; gi < grassCount; gi++) {
+          let gz = zStart - 2 - Math.random() * (totalLen - 8);
+          if (gz <= -821 && gz >= -855) gz -= 36; // Keep Crocodile Lagoon water clear
+          const onTrack = Math.random() < 0.58;
+          let gx, gy;
+          if (onTrack) {
+            gx = (Math.random() - 0.5) * (halfW * 1.94);
+            gy = getRoadHeight(gz);
+          } else {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const edgeOff = 0.4 + Math.random() * 14.0;
+            const bankRise = (edgeOff / 115) * (gz > -824 ? 22.0 : 18.0);
+            gx = side * (halfW + edgeOff);
+            gy = getRoadHeight(gz) + bankRise;
+          }
+          gDummy.position.set(gx, gy - 0.03, gz);
+          gDummy.rotation.set((Math.random() - 0.5) * 0.35, Math.random() * Math.PI * 2, (Math.random() - 0.5) * 0.35);
+          const sc = onTrack ? (0.62 + Math.random() * 0.55) : (0.95 + Math.random() * 0.85);
+          gDummy.scale.set(sc * 0.9, sc, sc * 0.9);
+          gDummy.updateMatrix();
+          grassInst.setMatrixAt(gIdx, gDummy.matrix);
+          gColor.setHex(grassPalette[gi % grassPalette.length]);
+          grassInst.setColorAt(gIdx, gColor);
+          gIdx++;
+        }
+        grassInst.instanceMatrix.needsUpdate = true;
+        if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
+        streetGroup.add(grassInst);
+
+        // ---- WOODLAND TRAIL STAKES & RED/WHITE RACING TAPE ALONG BOTH TRACK EDGES ----
+        const stakeSpacing = 8.0;
+        const stakePositions = [];
+        for (let sz = zStart - 4; sz >= finishZ; sz -= stakeSpacing) {
+          if (sz <= -822 && sz >= -854) continue; // Keep Crocodile Lagoon bridge opening clear
+          stakePositions.push(sz);
+        }
+        const stakeGeo = new THREE.CylinderGeometry(0.06, 0.075, 1.15, 6);
+        stakeGeo.translate(0, 0.54, 0);
+        const stakeMat = makeStylizedMat(0x78350f, 0.9, 0.02);
+        const stakeInst = new THREE.InstancedMesh(stakeGeo, stakeMat, stakePositions.length * 2);
+        const sDummy = new THREE.Object3D();
+        let sIdxCount = 0;
+        const edgeX = halfW + 0.15;
+        for (let si = 0; si < stakePositions.length; si++) {
+          const sz = stakePositions[si];
+          const sy = getRoadHeight(sz);
+          [-edgeX, edgeX].forEach(sx => {
+            sDummy.position.set(sx, sy - 0.04, sz);
+            sDummy.rotation.set(0, 0, (sx < 0 ? 0.04 : -0.04));
+            sDummy.scale.set(1, 1, 1);
+            sDummy.updateMatrix();
+            stakeInst.setMatrixAt(sIdxCount++, sDummy.matrix);
+          });
+        }
+        stakeInst.instanceMatrix.needsUpdate = true;
+        streetGroup.add(stakeInst);
+
+        // Continuous red-and-white racing tape ribbons strung along the trail stakes (with natural gentle sag!)
+        function buildRacingTapeRibbon(xPos, zA, zB) {
+          const segLen = 2.0;
+          const segs = Math.max(4, Math.ceil((zA - zB) / segLen));
+          const tapeH = 0.15;
+          const positions = [];
+          const uvs = [];
+          const indices = [];
+          for (let i = 0; i <= segs; i++) {
+            const frac = i / segs;
+            const z = zA + (zB - zA) * frac;
+            const sag = Math.abs(Math.sin(((zStart - 4 - z) / stakeSpacing) * Math.PI)) * 0.09;
+            const yMid = getRoadHeight(z) + 0.86 - sag;
+            positions.push(xPos, yMid + tapeH * 0.5, z);
+            positions.push(xPos, yMid - tapeH * 0.5, z);
+            const u = (zA - z) / 2.2;
+            uvs.push(u, 1, u, 0);
+            if (i < segs) {
+              const b = i * 2;
+              indices.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+            }
+          }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+          geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          const tapeMat = new THREE.MeshStandardMaterial({
+            map: getProceduralTexture('racing_tape', 1, 1),
+            roughness: 0.45,
+            metalness: 0.04,
+            side: THREE.DoubleSide
+          });
+          return new THREE.Mesh(geo, tapeMat);
+        }
+        [-edgeX, edgeX].forEach(sx => {
+          streetGroup.add(buildRacingTapeRibbon(sx, zStart - 4, -823));
+          streetGroup.add(buildRacingTapeRibbon(sx, -853, finishZ));
+        });
+
+        const vineMat = makeStylizedMat(0x14532d, 0.88, 0.02);
+        const darkTrunkMat = makeStylizedMat(0x451a03, 0.92, 0.02);
+        const canopyMats = [
+          makeStylizedMat(0x064e3b, 0.88, 0.02),
+          makeStylizedMat(0x14532d, 0.88, 0.02),
+          makeStylizedMat(0x166534, 0.86, 0.02),
+          makeStylizedMat(0x15803d, 0.85, 0.02)
+        ];
+
+        // Helper: stylized Darker-Green Tropical Palm Tree
+        function createPalmTree3D(seed, tallCanopy = false) {
+          const g = new THREE.Group();
+          const h = tallCanopy ? (12 + (seed % 4) * 2.4) : (4.8 + (seed % 3) * 1.1);
+          const leafMat = canopyMats[seed % canopyMats.length];
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.44, h, 7), darkTrunkMat);
+          trunk.position.y = h * 0.5;
+          trunk.rotation.z = ((seed % 3) - 1) * 0.08;
+          g.add(trunk);
+          const crown = new THREE.Group();
+          crown.position.set(Math.sin(trunk.rotation.z) * h * 0.5, h, 0);
+          for (let f = 0; f < 7; f++) {
+            const ang = (f / 7) * Math.PI * 2 + (seed % 5) * 0.2;
+            const frond = new THREE.Mesh(new THREE.ConeGeometry(0.85, 3.6, 4), leafMat);
+            frond.scale.set(1.0, 1.0, 0.28);
+            frond.rotation.z = Math.PI * 0.62;
+            frond.rotation.y = ang;
+            frond.position.set(Math.cos(ang) * 1.45, -0.22, -Math.sin(ang) * 1.45);
+            crown.add(frond);
+          }
+          g.add(crown);
+          return g;
+        }
+        state._createPalmTree3D = createPalmTree3D;
+
+        // Helper: Towering broad-canopy rainforest tree with high branches & layered dark-green foliage!
+        function createJungleCanopyTree3D(seed) {
+          const g = new THREE.Group();
+          const h = 9.5 + (seed % 5) * 2.2;
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.82, h, 7), darkTrunkMat);
+          trunk.position.y = h * 0.5;
+          g.add(trunk);
+          const cMat1 = canopyMats[seed % canopyMats.length];
+          const cMat2 = canopyMats[(seed + 1) % canopyMats.length];
+
+          // 3-4 sturdy dark-wood branches sprouting up high (well above the rider) into the canopy
+          const branchCount = 3 + (seed % 2);
+          for (let b = 0; b < branchCount; b++) {
+            const ang = (b / branchCount) * Math.PI * 2 + (seed * 0.6);
+            const bLen = 2.4 + ((seed + b) % 3) * 0.65;
+            const bBaseY = h * (0.64 + (b % 3) * 0.08);
+            const bGrp = new THREE.Group();
+            bGrp.position.set(0, bBaseY, 0);
+            bGrp.rotation.y = ang;
+            const bMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, bLen, 6), darkTrunkMat);
+            bMesh.rotation.z = -0.78;
+            bMesh.position.set(bLen * 0.36, bLen * 0.34, 0);
+            bGrp.add(bMesh);
+            // Leafy sub-cluster perched at the tip of the high branch
+            const subLeaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55 + (b % 2) * 0.35, 1), b % 2 === 0 ? cMat2 : cMat1);
+            subLeaf.scale.set(1.25, 0.72, 1.18);
+            subLeaf.position.set(bLen * 0.72, bLen * 0.72, 0);
+            bGrp.add(subLeaf);
+            g.add(bGrp);
+          }
+
+          const crown1 = new THREE.Mesh(new THREE.IcosahedronGeometry(3.8 + (seed % 3) * 0.8, 1), cMat1);
+          crown1.scale.set(1.35, 0.68, 1.25);
+          crown1.position.y = h + 0.6;
+          const crown2 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.8 + (seed % 2) * 0.6, 1), cMat2);
+          crown2.scale.set(1.25, 0.65, 1.2);
+          crown2.position.set((seed % 2 === 0 ? 1.8 : -1.8), h - 0.8, 1.1);
+          g.add(crown1, crown2);
+          return g;
+        }
+        state._createJungleCanopyTree3D = createJungleCanopyTree3D;
+
+        // DENSE MULTI-LAYERED RAINFOREST WALLS ALONG THE ENTIRE 1260m TRACK (no low bushes!)
+        for (let jz = 16; jz >= finishZ - 24; jz -= 7.5) {
+          if (jz <= -822 && jz >= -854) continue; // Keep Crocodile Lagoon open!
+          const jy = getRoadHeight(jz);
+          const seed = Math.abs(Math.floor(jz));
+
+          [-1, 1].forEach((side, sIdx) => {
+            const s = seed + sIdx * 13;
+            // Layer 1: Thick row of dark-emerald palms & broad-canopy rainforest trees right along the trail!
+            const nearDist = halfW + 3.2 + (s % 4) * 1.4;
+            const nearRise = ((nearDist - halfW) / 115) * 20.0;
+            const nearTree = (s % 3 === 0) ? createPalmTree3D(s, true) : createJungleCanopyTree3D(s);
+            nearTree.scale.setScalar(0.95 + (s % 3) * 0.2);
+            nearTree.position.set(side * nearDist, jy + nearRise - 0.3, jz - (s % 4));
+            streetGroup.add(nearTree);
+
+            // Layer 2: Deep dense background rainforest wall (every other row)
+            if (seed % 2 === 0) {
+              const farDist = halfW + 11.5 + (s % 5) * 2.8;
+              const farRise = ((farDist - halfW) / 115) * 20.0;
+              const farTree = createJungleCanopyTree3D(s + 5);
+              farTree.scale.setScalar(1.35 + (s % 3) * 0.28);
+              farTree.position.set(side * farDist, jy + farRise - 0.5, jz - 3);
+              streetGroup.add(farTree);
+            }
+          });
+        }
+
+        // 14 Colorful Tropical Parrots / Toucans flying through the jungle canopy!
+        const parrotColors = [
+          { body: 0xef4444, wing: 0xfacc15, beak: 0xf97316 },
+          { body: 0x0284c7, wing: 0x38bdf8, beak: 0xfacc15 },
+          { body: 0x16a34a, wing: 0x4ade80, beak: 0xf97316 },
+          { body: 0x1e293b, wing: 0x0f172a, beak: 0xf97316 } // Toucan!
+        ];
+        for (let bi = 0; bi < 14; bi++) {
+          const pc = parrotColors[bi % parrotColors.length];
+          const bg = new THREE.Group();
+          const bBody = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.85, 6), makeStylizedMat(pc.body, 0.65));
+          bBody.rotation.x = Math.PI / 2;
+          const bBeak = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.36, 5), makeStylizedMat(pc.beak, 0.45));
+          bBeak.rotation.x = Math.PI / 2;
+          bBeak.position.z = 0.56;
+          const wingL = new THREE.Group();
+          const wMeshL = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
+          wMeshL.position.x = -0.55;
+          wingL.add(wMeshL);
+          const wingR = new THREE.Group();
+          const wMeshR = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.06, 0.38), makeStylizedMat(pc.wing, 0.7));
+          wMeshR.position.x = 0.55;
+          wingR.add(wMeshR);
+          bg.add(bBody, bBeak, wingL, wingR);
+          bg.scale.setScalar(1.25 + (bi % 3) * 0.2);
+
+          const birdZ = -30 - bi * 42;
+          const birdY = getRoadHeight(birdZ) + 5.0 + (bi % 4) * 2.0;
+          const startX = ((bi * 9) % 28) - 14;
+          const dir = bi % 2 === 0 ? 1 : -1;
+          bg.position.set(startX, birdY, birdZ);
+          bg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          streetGroup.add(bg);
+          state.canyonBirds.push({
+            group: bg,
+            wingL,
+            wingR,
+            x: startX,
+            y: birdY,
+            z: birdZ,
+            dir,
+            speed: 6.2 + (bi % 4) * 1.5,
+            phase: bi * 0.9
+          });
+        }
+
+        // Ancient mossy stone materials (used for the grand Finish Line Temple Ruins Arch!)
+        const stoneMat = makeStylizedMat(0x6b7280, 0.9, 0.04);
+        const mossStoneMat = makeStylizedMat(0x166534, 0.9, 0.02);
+
+        // 1 ROLLING TEMPLE STONE BOULDER entering from the right (+X) and rolling continuously off the left (-X) in a loop!
+        const boulderMat = makeStylizedMat(0x57534e, 0.88, 0.04);
+        [-585].forEach((bz, bi) => {
+          const bMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.18, 1), boulderMat);
+          bMesh.castShadow = true;
+          const bx = 16 - (bi * 7.5);
+          bMesh.position.set(bx, getRoadHeight(bz) + 1.15, bz);
+          streetGroup.add(bMesh);
+          state.jungleBoulders.push({
+            mesh: bMesh,
+            x: bx,
+            z: bz,
+            speed: 5.2 + (bi % 2) * 1.1
+          });
+        });
+
+        // A PLAYFUL TROOP OF 3 MONKEYS running around close together as a group!
+        const monkeyFur = makeStylizedMat(0x7c2d12, 0.84, 0.02);
+        const monkeyFace = makeStylizedMat(0xfed7aa, 0.82, 0.02);
+        const mEyeMat = makeMat(0x0f172a, 0.2);
+        [-268, -276, -284].forEach((mz, mi) => {
+          const mg = new THREE.Group();
+          const mBody = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), monkeyFur);
+          mBody.scale.set(0.85, 1.1, 0.85);
+          mBody.position.y = 0.56;
+          const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), monkeyFur);
+          mHead.position.set(0, 0.96, 0.08);
+          const mSnout = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), monkeyFace);
+          mSnout.position.set(0, 0.92, 0.24);
+          [-0.08, 0.08].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), monkeyFace);
+            ear.position.set(ex * 3.1, 0.96, 0.04);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 7, 6), mEyeMat);
+            eye.position.set(ex, 0.98, 0.3);
+            mg.add(ear, eye);
+          });
+          const mTail = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.042, 6, 12, Math.PI * 1.3), monkeyFur);
+          mTail.position.set(0, 0.65, -0.35);
+          mTail.rotation.y = Math.PI / 2;
+
+          // Articulated monkey arms & legs with tan paws/feet!
+          const mArms = [];
+          [-0.28, 0.28].forEach(ax => {
+            const armPiv = new THREE.Group();
+            armPiv.position.set(ax, 0.72, 0.02);
+            const armMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.44, 6), monkeyFur);
+            armMesh.position.y = -0.2;
+            const paw = new THREE.Mesh(new THREE.SphereGeometry(0.068, 6, 6), monkeyFace);
+            paw.position.y = -0.42;
+            armPiv.add(armMesh, paw);
+            mg.add(armPiv);
+            mArms.push(armPiv);
+          });
+          const mLegs = [];
+          [-0.14, 0.14].forEach(lx => {
+            const legPiv = new THREE.Group();
+            legPiv.position.set(lx, 0.34, 0);
+            const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.052, 0.34, 6), monkeyFur);
+            legMesh.position.y = -0.16;
+            const foot = new THREE.Mesh(new THREE.SphereGeometry(0.072, 6, 6), monkeyFace);
+            foot.scale.set(1.0, 0.65, 1.35);
+            foot.position.set(0, -0.32, 0.04);
+            legPiv.add(legMesh, foot);
+            mg.add(legPiv);
+            mLegs.push(legPiv);
+          });
+
+          mg.add(mBody, mHead, mSnout, mTail);
+          mg.scale.setScalar(1.22);
+
+          const mx = -3.2 + mi * 3.2;
+          mg.position.set(mx, getRoadHeight(mz), mz);
+          streetGroup.add(mg);
+          state.jungleMonkeys.push({
+            group: mg,
+            arms: mArms,
+            legs: mLegs,
+            x: mx,
+            z: mz,
+            dir: mi % 2 === 0 ? 1 : -1,
+            speed: 3.3 + mi * 0.45,
+            phase: mi * 1.4
+          });
+        });
+
+        // ---- 1 PROWLING BLACK PANTHER ----
+        const pantherMat = makeStylizedMat(0x111827, 0.55, 0.15);
+        const pantherEyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        [-660].forEach((pz, pi) => {
+          const pg = new THREE.Group();
+          const pBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.46, 1), pantherMat);
+          pBody.scale.set(0.76, 0.72, 1.85);
+          pBody.position.set(0, 0.74, 0);
+          pBody.castShadow = true;
+          const pHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.29, 1), pantherMat);
+          pHead.position.set(0, 0.94, 0.88);
+          const pSnout = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.16, 0.22), pantherMat);
+          pSnout.position.set(0, 0.86, 1.12);
+          [-0.14, 0.14].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 4), pantherMat);
+            ear.position.set(ex, 1.18, 0.82);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 7, 6), pantherEyeMat);
+            eye.position.set(ex * 0.85, 0.98, 1.12);
+            pg.add(ear, eye);
+          });
+          const pTail = new THREE.Group();
+          pTail.position.set(0, 0.8, -0.82);
+          const pTailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.035, 1.15, 6), pantherMat);
+          pTailMesh.rotation.x = -1.1;
+          pTailMesh.position.set(0, 0.22, -0.45);
+          pTail.add(pTailMesh);
+          const pLegs = [];
+          [[-0.24, 0.52], [0.24, 0.52], [-0.24, -0.52], [0.24, -0.52]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.68, 6), pantherMat);
+            leg.position.set(lx, 0.34, lz);
+            pg.add(leg);
+            pLegs.push(leg);
+          });
+          pg.add(pBody, pHead, pSnout, pTail);
+          pg.scale.setScalar(1.22);
+
+          const pLane = (pi * 2 + 1) % laneCount;
+          const px = activeLanes[pLane];
+          pg.position.set(px, getRoadHeight(pz), pz);
+          pg.rotation.y = 0; // Running uphill (+Z) straight towards the player!
+          streetGroup.add(pg);
+          state.junglePanthers.push({
+            group: pg,
+            legs: pLegs,
+            tail: pTail,
+            laneIdx: pLane,
+            x: px,
+            z: pz,
+            speed: 5.2 + (pi % 2) * 0.9,
+            phase: pi * 1.7
+          });
+        });
+
+        // ---- 1 GIANT 2-LANE SLITHERING JUNGLE PYTHON ----
+        const snakeMainMat = makeStylizedMat(0x15803d, 0.65, 0.1);
+        const snakeSpotMat = makeStylizedMat(0xeab308, 0.6, 0.1);
+        const snakeTongueMat = makeMat(0xef4444, 0.4);
+        [-470].forEach((sz, si) => {
+          const startLane = Math.floor(Math.random() * (laneCount - 1));
+          const sx = (activeLanes[startLane] + activeLanes[startLane + 1]) * 0.5;
+          const sy = getRoadHeight(sz);
+          const sg = new THREE.Group();
+          const segs = [];
+          const segCount = 10;
+          for (let k = 0; k < segCount; k++) {
+            const frac = k / (segCount - 1);
+            const r = k === 0 ? 0.42 : (0.38 - frac * 0.18);
+            const seg = new THREE.Mesh(
+              new THREE.SphereGeometry(r, 9, 8),
+              k % 2 === 0 ? snakeMainMat : snakeSpotMat
+            );
+            seg.scale.set(1.25, 0.78, 1.0);
+            const lx = -2.6 + frac * 5.2;
+            seg.position.set(lx, r * 0.72, 0);
+            sg.add(seg);
+            segs.push({ mesh: seg, baseX: lx, idx: k });
+          }
+          // Snake eyes & forked red tongue on head (segment 0 at x = -2.6)
+          [-0.16, 0.16].forEach(ez => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), pantherEyeMat);
+            eye.position.set(-2.92, 0.42, ez);
+            sg.add(eye);
+          });
+          const tongue = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.12), snakeTongueMat);
+          tongue.position.set(-3.18, 0.28, 0);
+          sg.add(tongue);
+
+          sg.position.set(sx, sy, sz);
+          streetGroup.add(sg);
+          state.jungleSnakes.push({
+            group: sg,
+            segs,
+            tongue,
+            x: sx,
+            z: sz,
+            halfW: 2.85,
+            lanes: [startLane, startLane + 1],
+            phase: si * 1.9
+          });
+        });
+
+        // ---- 1 JUNGLE ELEPHANT LUMBERING UPHILL TOWARDS THE PLAYER ----
+        const eleMat = makeStylizedMat(0x64748b, 0.85, 0.02);
+        const eleDark = makeStylizedMat(0x475569, 0.88, 0.02);
+        const tuskMat = makeMat(0xfef9c3, 0.35);
+        [-1035].forEach((ez, ei) => {
+          const eg = new THREE.Group();
+          const eBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.95, 1), eleMat);
+          eBody.scale.set(0.95, 0.92, 1.32);
+          eBody.position.set(0, 1.38, 0);
+          eBody.castShadow = true;
+          const eHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), eleMat);
+          eHead.position.set(0, 1.65, 1.05);
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.09, 1.15, 7), eleMat);
+          trunk.position.set(0, 1.12, 1.62);
+          trunk.rotation.x = 0.28;
+          const earL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.72, 0.62), eleDark);
+          earL.position.set(-0.62, 1.68, 0.88);
+          earL.rotation.y = 0.4;
+          const earR = earL.clone();
+          earR.position.x = 0.62;
+          earR.rotation.y = -0.4;
+          [-0.22, 0.22].forEach(tx => {
+            const tusk = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.45, 6), tuskMat);
+            tusk.rotation.x = Math.PI / 2 - 0.35;
+            tusk.position.set(tx, 1.35, 1.56);
+            eg.add(tusk);
+          });
+          const eLegs = [];
+          [[-0.48, 0.62], [0.48, 0.62], [-0.48, -0.62], [0.48, -0.62]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.92, 8), eleDark);
+            leg.position.set(lx, 0.46, lz);
+            eg.add(leg);
+            eLegs.push(leg);
+          });
+          eg.add(eBody, eHead, trunk, earL, earR);
+          eg.scale.setScalar(1.08);
+
+          const eLane = (ei * 3 + 2) % laneCount;
+          const ex = activeLanes[eLane];
+          eg.position.set(ex, getRoadHeight(ez), ez);
+          eg.rotation.y = 0; // Lumbering uphill (+Z) towards the player!
+          streetGroup.add(eg);
+          state.jungleElephants.push({
+            group: eg,
+            trunk,
+            earL,
+            earR,
+            legs: eLegs,
+            laneIdx: eLane,
+            x: ex,
+            z: ez,
+            speed: 2.8,
+            phase: ei * 2.3
+          });
+        });
+
+        // ---- 1 PROWLING JUNGLE TIGER IN THE FINAL SECTION NEAR THE END ----
+        const tigerOrangeMat = makeStylizedMat(0xf97316, 0.58, 0.08);
+        const tigerStripeMat = makeStylizedMat(0x111827, 0.65, 0.05);
+        const tigerBellyMat = makeStylizedMat(0xfef3c7, 0.7, 0.02);
+        [-1215].forEach((tzPos, ti) => {
+          const tg = new THREE.Group();
+          const tBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.48, 1), tigerOrangeMat);
+          tBody.scale.set(0.82, 0.76, 1.9);
+          tBody.position.set(0, 0.76, 0);
+          tBody.castShadow = true;
+          const tBelly = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.22, 1.25), tigerBellyMat);
+          tBelly.position.set(0, 0.48, 0);
+          // Bold black tiger stripes across the back
+          [-0.48, -0.18, 0.14, 0.44].forEach(sz => {
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.26, 0.12), tigerStripeMat);
+            stripe.position.set(0, 0.92, sz);
+            tg.add(stripe);
+          });
+          const tHead = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), tigerOrangeMat);
+          tHead.position.set(0, 0.96, 0.92);
+          const tSnout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.22), tigerBellyMat);
+          tSnout.position.set(0, 0.87, 1.18);
+          const tNose = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.08), tigerStripeMat);
+          tNose.position.set(0, 0.92, 1.29);
+          [-0.16, 0.16].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 4), tigerOrangeMat);
+            ear.position.set(ex, 1.2, 0.86);
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 7, 6), pantherEyeMat);
+            eye.position.set(ex * 0.85, 1.0, 1.16);
+            tg.add(ear, eye);
+          });
+          const tTail = new THREE.Group();
+          tTail.position.set(0, 0.82, -0.86);
+          const tTailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 1.18, 6), tigerOrangeMat);
+          tTailMesh.rotation.x = -1.05;
+          tTailMesh.position.set(0, 0.24, -0.46);
+          const tTailTip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), tigerStripeMat);
+          tTailTip.position.set(0, 0.48, -0.94);
+          tTail.add(tTailMesh, tTailTip);
+          const tLegs = [];
+          [[-0.26, 0.54], [0.26, 0.54], [-0.26, -0.54], [0.26, -0.54]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.72, 6), tigerOrangeMat);
+            leg.position.set(lx, 0.36, lz);
+            tg.add(leg);
+            tLegs.push(leg);
+          });
+          tg.add(tBody, tBelly, tHead, tSnout, tNose, tTail);
+          tg.scale.setScalar(1.26);
+
+          const tLane = 3;
+          const tx = activeLanes[tLane];
+          tg.position.set(tx, getRoadHeight(tzPos), tzPos);
+          tg.rotation.y = 0; // Prowling uphill (+Z) towards the player in the final stretch!
+          streetGroup.add(tg);
+          state.jungleTigers.push({
+            group: tg,
+            legs: tLegs,
+            tail: tTail,
+            laneIdx: tLane,
+            x: tx,
+            z: tzPos,
+            speed: 2.6,
+            phase: ti * 1.3
+          });
+        });
+
+        // ---- 1 BIG SILVERBACK GORILLA IN THE FINAL STRAIGHT (-1110 clearing): BEATS CHEST -> POINTS AT PLAYER -> SLOWLY MOVES INTO PLAYER'S LANE! ----
+        {
+          const gorFur = makeStylizedMat(0x1f2937, 0.85, 0.04);
+          const gorChestMat = makeStylizedMat(0x374151, 0.82, 0.04);
+          const gorSilver = makeStylizedMat(0x9ca3af, 0.78, 0.06);
+          const gorSkin = makeStylizedMat(0x111827, 0.65, 0.08);
+          const gorEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+          const gg = new THREE.Group();
+          // Massive muscular torso + silverback saddle
+          const gTorso = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72, 1), gorFur);
+          gTorso.scale.set(1.18, 1.12, 0.88);
+          gTorso.position.set(0, 1.25, 0);
+          gTorso.castShadow = true;
+          const gChest = new THREE.Mesh(new THREE.SphereGeometry(0.56, 10, 8), gorChestMat);
+          gChest.scale.set(1.15, 0.95, 0.6);
+          gChest.position.set(0, 1.28, 0.34);
+          const gSilverBack = new THREE.Mesh(new THREE.SphereGeometry(0.62, 10, 8), gorSilver);
+          gSilverBack.scale.set(1.05, 1.0, 0.55);
+          gSilverBack.position.set(0, 1.32, -0.32);
+
+          // Head with strong brow ridge & intense eyes
+          const gHead = new THREE.Group();
+          gHead.position.set(0, 2.08, 0.14);
+          const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), gorFur);
+          skull.scale.set(0.95, 1.05, 1.0);
+          const brow = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.32), gorFur);
+          brow.position.set(0, 0.1, 0.28);
+          const face = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.38, 0.28), gorSkin);
+          face.position.set(0, -0.08, 0.28);
+          [-0.14, 0.14].forEach(ex => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.052, 7, 6), gorEyeMat);
+            eye.position.set(ex, 0.02, 0.42);
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), gorSkin);
+            ear.position.set(ex * 3.0, 0.02, 0.02);
+            gHead.add(eye, ear);
+          });
+          gHead.add(skull, brow, face);
+
+          // Huge articulated arms (right arm has a pointing finger for when he spots the player!)
+          const gArmL = new THREE.Group();
+          gArmL.position.set(-0.88, 1.68, 0.04);
+          const aLMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 1.18, 8), gorFur);
+          aLMesh.position.y = -0.56;
+          const fistL = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), gorSkin);
+          fistL.position.y = -1.16;
+          gArmL.add(aLMesh, fistL);
+
+          const gArmR = new THREE.Group();
+          gArmR.position.set(0.88, 1.68, 0.04);
+          const aRMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 1.18, 8), gorFur);
+          aRMesh.position.y = -0.56;
+          const fistR = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), gorSkin);
+          fistR.position.y = -1.16;
+          const pointFinger = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.42, 6), gorSkin);
+          pointFinger.position.set(0, -1.42, 0.04);
+          pointFinger.visible = false;
+          gArmR.add(aRMesh, fistR, pointFinger);
+
+          // Sturdy muscular legs
+          const gLegs = [];
+          [-0.42, 0.42].forEach(lx => {
+            const legPiv = new THREE.Group();
+            legPiv.position.set(lx, 0.68, 0);
+            const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.72, 8), gorFur);
+            legMesh.position.y = -0.34;
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.48), gorSkin);
+            foot.position.set(0, -0.64, 0.1);
+            legPiv.add(legMesh, foot);
+            gg.add(legPiv);
+            gLegs.push(legPiv);
+          });
+
+          gg.add(gTorso, gChest, gSilverBack, gHead, gArmL, gArmR);
+          gg.scale.setScalar(1.42);
+
+          const gz = -1110;
+          const gx = activeLanes[2];
+          gg.position.set(gx, getRoadHeight(gz), gz);
+          gg.rotation.y = 0; // Facing uphill (+Z) toward the approaching player!
+          streetGroup.add(gg);
+          state.jungleGorilla = {
+            group: gg,
+            head: gHead,
+            armL: gArmL,
+            armR: gArmR,
+            pointFinger,
+            legs: gLegs,
+            x: gx,
+            z: gz,
+            warned: false
+          };
+        }
+
+        // 3. CROCODILE LAGOON JUMP (-824 -> -852, glowing emerald water + 5 SNAPPING CROCODILES!)
+        const lagoonCenterZ = -838;
+        const lagoonY = getRoadHeight(lagoonCenterZ);
+        const lagoonTex = getProceduralTexture('jungle_lagoon', 10, 2);
+        const lagoonMat = new THREE.MeshStandardMaterial({
+          map: lagoonTex,
+          color: 0x2dd4bf,
+          emissive: 0x0f766e,
+          emissiveIntensity: 0.35,
+          roughness: 0.14,
+          metalness: 0.2,
+          transparent: true,
+          opacity: 0.95
+        });
+        state.crossRiverMat = lagoonMat;
+        const lagoonMesh = new THREE.Mesh(new THREE.PlaneGeometry(260, 29), lagoonMat);
+        lagoonMesh.rotation.x = -Math.PI / 2;
+        lagoonMesh.position.set(0, lagoonY - 1.5, lagoonCenterZ);
+        streetGroup.add(lagoonMesh);
+
+        // 5 Stylized 3D Crocodiles swimming & snapping their jaws in the lagoon below!
+        const crocMat = makeStylizedMat(0x166534, 0.78, 0.05);
+        const crocLight = makeStylizedMat(0x4d7c0f, 0.8, 0.04);
+        const crocEyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        const toothMat = makeMat(0xffffff, 0.3);
+        for (let ci = 0; ci < 5; ci++) {
+          const cg = new THREE.Group();
+          const cBody = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.42, 2.8), crocMat);
+          cBody.position.y = 0.12;
+          const cTail = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.8, 5), crocMat);
+          cTail.rotation.x = -Math.PI / 2;
+          cTail.position.set(0, 0.1, -2.2);
+          // Ridge scales along back
+          [-0.8, -0.2, 0.4, 1.0].forEach(sz => {
+            const sc = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.32), crocLight);
+            sc.position.set(0, 0.36, sz);
+            cg.add(sc);
+          });
+          // Snapping upper & lower jaw!
+          const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.14, 1.25), crocLight);
+          lowerJaw.position.set(0, 0.05, 1.95);
+          const upperJawPivot = new THREE.Group();
+          upperJawPivot.position.set(0, 0.22, 1.35);
+          const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.18, 1.28), crocMat);
+          upperJaw.position.set(0, 0, 0.62);
+          [-0.22, 0.22].forEach(ex => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 6), crocEyeMat);
+            eye.position.set(ex, 0.14, 0.12);
+            const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.15, 4), toothMat);
+            tooth.rotation.x = Math.PI;
+            tooth.position.set(ex * 1.4, -0.1, 0.95);
+            upperJawPivot.add(eye, tooth);
+          });
+          upperJawPivot.add(upperJaw);
+          cg.add(cBody, cTail, lowerJaw, upperJawPivot);
+          cg.scale.setScalar(1.32);
+
+          const cx = -11 + ci * 5.5;
+          const cz = lagoonCenterZ + ((ci % 3) - 1) * 5.2;
+          const dir = ci % 2 === 0 ? 1 : -1;
+          cg.position.set(cx, lagoonY - 1.42, cz);
+          cg.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          streetGroup.add(cg);
+          state.jungleCrocs.push({
+            group: cg,
+            jaw: upperJawPivot,
+            x: cx,
+            y: lagoonY - 1.42,
+            z: cz,
+            dir,
+            speed: 2.2 + (ci % 3) * 0.6,
+            phase: ci * 1.4
+          });
+        }
+      } else {
+        streetGroup.add(buildHillRibbon(halfW * 2, zStart, zEnd, 0.0, dirtTrailMat, 0, trailSegs));
+        streetGroup.add(buildMountainBankRibbon(-1, -halfW, 115, 16.0, zStart, zEnd, trailSegs, alpineBankMat));
+        streetGroup.add(buildMountainBankRibbon( 1,  halfW, 115, 16.0, zStart, zEnd, trailSegs, alpineBankMat));
+      }
+
+      function createCactus3D(seed) {
+        const g = new THREE.Group();
+        const cMat = makeStylizedMat(seed % 2 === 0 ? 0x2e7d32 : 0x3f8f29, 0.85, 0.02);
+        const trunkH = 2.1 + (seed % 3) * 0.45;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, trunkH, 8), cMat);
+        trunk.position.y = trunkH / 2;
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 6), cMat);
+        cap.position.y = trunkH;
+        g.add(trunk, cap);
+        // Classic saguaro arms
+        [-1, 1].forEach((side, idx) => {
+          if (idx === 1 && seed % 3 === 0) return;
+          const armH = 0.8 + ((seed + idx) % 2) * 0.35;
+          const armY = trunkH * (0.46 + idx * 0.14);
+          const horiz = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.56, 7), cMat);
+          horiz.rotation.z = Math.PI / 2;
+          horiz.position.set(side * 0.36, armY, 0);
+          const vert = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, armH, 7), cMat);
+          vert.position.set(side * 0.62, armY + armH * 0.5, 0);
+          const aCap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 7, 6), cMat);
+          aCap.position.set(side * 0.62, armY + armH, 0);
+          g.add(horiz, vert, aCap);
+        });
+        g.rotation.y = (seed % 6) * 0.55;
+        return g;
+      }
+
+      function createDesertRock3D(seed, mat) {
+        const g = new THREE.Group();
+        const main = new THREE.Mesh(new THREE.DodecahedronGeometry(0.82 + (seed % 3) * 0.22, 0), mat);
+        main.scale.set(1.2, 0.78, 1.05);
+        main.position.y = 0.48;
+        const sub = new THREE.Mesh(new THREE.DodecahedronGeometry(0.48, 0), mat);
+        sub.position.set((seed % 2 === 0 ? 0.62 : -0.62), 0.28, 0.22);
+        g.add(main, sub);
+        g.rotation.y = seed * 0.7;
+        return g;
+      }
+
+      // Flicker-free stacked alpine peaks (or flat-topped Texas desert buttes before the jump!)
+      const rockMat = makeMat(isCanyon ? 0xa85520 : 0x57534e, 0.92, 0.04);
+      const snowCapMat = makeMat(isCanyon ? 0xd97706 : 0xf8fafc, 0.85, 0.02);
       for (let z = 14; z > finishZ - 36; z -= 44) {
+        if (isCanyon && z < -415) continue; // Lower canyon uses towering striated cliff walls instead!
+        if (isJungle) continue; // Jungle uses dense tropical palms & ancient temples instead of snow peaks!
         const y = getRoadHeight(z);
         [-1, 1].forEach((side, sIdx) => {
-          const seed = Math.abs(Math.floor(z)) + sIdx * 17;
-          const peakH = 30 + (seed % 20);
-          const peakR = 16 + (seed % 6);
-          const peak = createAlpinePeak3D(peakR, peakH, rockMat, snowCapMat);
-          peak.position.set(side * (40 + (seed % 9)), y - 1.5, z - sIdx * 18);
-          streetGroup.add(peak);
+          const seed = Math.abs(Math.floor(z)) + sIdx * 17 + (isRace ? 9 : 0);
+          if (isCanyon) {
+            // Distant flat-topped Texas desert mesas on the horizon
+            const mesaH = 12 + (seed % 10);
+            const mesaR = 14 + (seed % 8);
+            const mesa = new THREE.Mesh(new THREE.CylinderGeometry(mesaR * 0.65, mesaR, mesaH, 7), rockMat);
+            mesa.position.set(side * (halfW + 46 + (seed % 14)), y + mesaH * 0.45, z - sIdx * 16);
+            streetGroup.add(mesa);
+          } else {
+            const peakH = 30 + (seed % 20);
+            const peakR = 16 + (seed % 6);
+            const peak = createAlpinePeak3D(peakR, peakH, rockMat, snowCapMat);
+            peak.position.set(side * (halfW + 34 + (seed % 9)), y - 1.5, z - sIdx * 18);
+            streetGroup.add(peak);
+          }
         });
       }
 
-      // Wooden trail edge posts, bright trail pennants & mountainside pine forest outside the track
+      // Wooden trail edge posts, bright trail pennants & scenic desert cacti/rocks (or mountain pines)
       const postMat = makeMat(0x78350f, 0.88);
       const flagCols = [0xef4444, 0xfacc15, 0x38bdf8, 0xf97316];
       let flagIdx = 0;
       for (let z = 8; z >= finishZ + 14; z -= 11) {
+        if (isCanyon && ((z <= -418 && z >= -492) || (z <= -878 && z >= -908))) continue;
+        if (isJungle) continue; // Jungle already has its own dense multi-layered rainforest walls & vines!
         const y = getRoadHeight(z);
-        [-6.45, 6.45].forEach(sideX => {
+        [-(halfW + 0.35), halfW + 0.35].forEach(sideX => {
           const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.35, 8), postMat);
           post.position.set(sideX, y + 0.65, z);
           const pennant = new THREE.Mesh(
@@ -3924,40 +5647,186 @@
           flagIdx++;
         });
 
-        // Scenic pines & boulders bordering both sides of the mountain trail
+        // Scenic pines (Mountain) OR Texas desert cacti & rugged sandstone boulders (Grand Canyon)!
         [-1, 1].forEach((side, sIdx) => {
-          const seed = Math.abs(Math.floor(z)) + sIdx * 11;
-          const distOut = 9.4 + (seed % 6) * 2.1;
-          const bankRise = ((distOut - 6.1) / 115) * 16.0;
-          const tr = createTreeProp(seed, false, true);
-          tr.traverse(o => { if (o.isMesh) o.castShadow = false; });
-          tr.scale.setScalar(1.22 + (seed % 3) * 0.22);
-          tr.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
-          streetGroup.add(tr);
+          const seed = Math.abs(Math.floor(z)) + sIdx * 11 + (isRace ? 7 : 0);
+          if (isCanyon) {
+            const inUpperDesert = z > -418;
+            const distOut = halfW + 2.6 + (seed % 5) * (inUpperDesert ? 3.2 : 2.2);
+            const bankRise = inUpperDesert ? ((distOut - halfW) / 130) * 3.5 : ((distOut - halfW) / 120) * 12.0;
+            if (inUpperDesert) {
+              const cactus = createCactus3D(seed);
+              cactus.scale.setScalar(1.0 + (seed % 3) * 0.22);
+              cactus.position.set(side * distOut, y + bankRise, z - (seed % 5));
+              streetGroup.add(cactus);
+            }
+            // Extra desert sandstone boulders along upper desert & left canyon edges (keep right riverside grassy & tree-lined!)
+            if (!(side > 0 && z <= -870)) {
+              const bDist = halfW + 1.8 + (seed % 4) * (inUpperDesert ? 1.8 : 1.6);
+              const bRise = inUpperDesert ? ((bDist - halfW) / 130) * 3.5 : ((bDist - halfW) / 120) * 12.0;
+              const boulder = createDesertRock3D(seed, rockMat);
+              boulder.scale.setScalar(0.95 + (seed % 3) * 0.3);
+              boulder.position.set(side * bDist, y + bRise, z - 3);
+              streetGroup.add(boulder);
+            }
+          } else if (isJungle && state._createPalmTree3D) {
+            const distOut = halfW + 3.0 + (seed % 5) * 2.4;
+            const bankRise = ((distOut - halfW) / 110) * 17.0;
+            const palm = state._createPalmTree3D(seed, false);
+            palm.scale.setScalar(1.1 + (seed % 3) * 0.25);
+            palm.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
+            streetGroup.add(palm);
+          } else {
+            const distOut = halfW + 3.3 + (seed % 6) * 2.1;
+            const bankRise = ((distOut - halfW) / 115) * 16.0;
+            const tr = createTreeProp(seed, false, true);
+            tr.traverse(o => { if (o.isMesh) o.castShadow = false; });
+            tr.scale.setScalar(1.22 + (seed % 3) * 0.22);
+            tr.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
+            streetGroup.add(tr);
 
-          if (seed % 3 === 0) {
-            const bDist = 8.1 + (seed % 3) * 1.1;
-            const bRise = ((bDist - 6.1) / 115) * 16.0;
-            const boulder = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85 + (seed % 3) * 0.3, 0), rockMat);
-            boulder.scale.set(1.2, 0.78, 1.0);
-            boulder.position.set(side * bDist, y + bRise + 0.25, z - 4);
-            streetGroup.add(boulder);
+            if (seed % 3 === 0) {
+              const bDist = halfW + 2.0 + (seed % 3) * 1.1;
+              const bRise = ((bDist - halfW) / 115) * 16.0;
+              const boulder = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85 + (seed % 3) * 0.3, 0), rockMat);
+              boulder.scale.set(1.2, 0.78, 1.0);
+              boulder.position.set(side * bDist, y + bRise + 0.25, z - 4);
+              streetGroup.add(boulder);
+            }
           }
         });
       }
 
-      // ---- 27 DIRT JUMPS ACROSS THE 1260m MOUNTAIN DESCENT ----
+      // ---- DIRT JUMPS ACROSS THE 1260m MOUNTAIN DESCENT ----
       const dirtRampTex = getProceduralTexture('dirt_ramp', 1, 1);
       const rampDeckMat = new THREE.MeshStandardMaterial({ map: dirtRampTex, roughness: 0.85 });
       const dirtMoundMat = makeMat(0x78350f, 0.92);
       const sideLogMat = makeMat(0x5c361e, 0.9);
       const rampZones = [];
 
+      // ---- GRAND CANYON MEGA CLIFF JUMP: 6 RAMPS IN A ROW ACROSS EVERY LANE AT 1/3 (-416) ----
+      if (isCanyon) {
+        const cliffRampZ = -416;
+        const cliffRampY = getRoadHeight(cliffRampZ);
+        const megaDeckMat = new THREE.MeshStandardMaterial({
+          map: dirtRampTex,
+          color: 0xfef08a,
+          emissive: 0xf59e0b,
+          emissiveIntensity: 0.32,
+          roughness: 0.72
+        });
+        for (let l = 0; l < laneCount; l++) {
+          const rx = activeLanes[l];
+          const rampGrp = new THREE.Group();
+          const rampDeck = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.3, 5.4), megaDeckMat);
+          rampDeck.rotation.x = 0.34;
+          rampDeck.position.y = 0.85;
+          rampDeck.castShadow = true;
+          const dirtMound = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.25, 2.2), dirtMoundMat);
+          dirtMound.position.set(0, 0.58, -1.65);
+          rampGrp.add(rampDeck, dirtMound);
+          rampGrp.position.set(rx, cliffRampY, cliffRampZ);
+          rampGrp.rotation.x = getRoadSlope(cliffRampZ);
+          streetGroup.add(rampGrp);
+
+          state.ramps.push({ x: rx, z: cliffRampZ, laneIdx: l, used: false, isDirt: true, isMegaCliff: true });
+          rampZones.push({ z: cliffRampZ, laneIdx: l });
+        }
+
+        // ONLY ONE glowing jump ramp over the crossing river at z = -876 (miss it and you SPLASH!)
+        const riverRampZ = -876;
+        const riverRampY = getRoadHeight(riverRampZ);
+        const riverJumpLane = 2 + Math.floor(Math.random() * 2);
+        state.riverJumpLane = riverJumpLane;
+        const riverDeckMat = new THREE.MeshStandardMaterial({
+          map: dirtRampTex,
+          color: 0xbae6fd,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.42,
+          roughness: 0.65
+        });
+        {
+          const rx = activeLanes[riverJumpLane];
+          const rampGrp = new THREE.Group();
+          const rampDeck = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.28, 5.4), riverDeckMat);
+          rampDeck.rotation.x = 0.32;
+          rampDeck.position.y = 0.78;
+          rampDeck.castShadow = true;
+          const dirtMound = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.1, 2.0), dirtMoundMat);
+          dirtMound.position.set(0, 0.52, -1.58);
+          rampGrp.add(rampDeck, dirtMound);
+          rampGrp.position.set(rx, riverRampY, riverRampZ);
+          rampGrp.rotation.x = getRoadSlope(riverRampZ);
+          streetGroup.add(rampGrp);
+
+          state.ramps.push({ x: rx, z: riverRampZ, laneIdx: riverJumpLane, used: false, isDirt: true, isRiverJump: true });
+          rampZones.push({ z: riverRampZ, laneIdx: riverJumpLane });
+        }
+      }
+
+      if (isJungle) {
+        // Arched wooden plank BRIDGE spanning the Crocodile Lagoon across lanes 2 & 3 (with a crest launch for big air!)
+        const bridgeStartZ = -823;
+        const bridgeEndZ = -853;
+        const bridgeMidZ = -838;
+        const bridgeY = getRoadHeight(bridgeMidZ);
+        state.riverJumpLane = 2;
+        const bridgeDeckMat = new THREE.MeshStandardMaterial({
+          map: getProceduralTexture('jungle_bridge', 1, 4),
+          roughness: 0.82
+        });
+        const bridgePostMat = makeMat(0x78350f, 0.88);
+        const bridgeRopeMat = makeMat(0xd97706, 0.85);
+        const bridgeGrp = new THREE.Group();
+        const bridgeW = 6.2; // Covers center lanes 2 & 3 cleanly!
+
+        // Gentle upward entry ramp -> arched crest -> downward exit ramp across the 30m crocodile lagoon
+        const upDeck = new THREE.Mesh(new THREE.BoxGeometry(bridgeW, 0.32, 15.8), bridgeDeckMat);
+        upDeck.position.set(0, bridgeY + 1.05, -830.5);
+        upDeck.rotation.x = 0.14;
+        upDeck.castShadow = true;
+        const downDeck = new THREE.Mesh(new THREE.BoxGeometry(bridgeW, 0.32, 15.8), bridgeDeckMat);
+        downDeck.position.set(0, bridgeY + 1.05, -845.5);
+        downDeck.rotation.x = -0.14;
+        downDeck.castShadow = true;
+        bridgeGrp.add(upDeck, downDeck);
+
+        // Wooden side posts & rope rails along both edges of the arched lagoon bridge
+        for (let bz = bridgeStartZ; bz >= bridgeEndZ; bz -= 5) {
+          const archH = Math.sin(((bridgeStartZ - bz) / (bridgeStartZ - bridgeEndZ)) * Math.PI) * 2.15;
+          [-bridgeW * 0.5, bridgeW * 0.5].forEach(sx => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 1.45, 7), bridgePostMat);
+            post.position.set(sx, bridgeY + archH + 0.72, bz);
+            bridgeGrp.add(post);
+          });
+        }
+        [-bridgeW * 0.5, bridgeW * 0.5].forEach(sx => {
+          const rUp = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 15.8), bridgeRopeMat);
+          rUp.position.set(sx, bridgeY + 2.1, -830.5);
+          rUp.rotation.x = 0.14;
+          const rDown = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 15.8), bridgeRopeMat);
+          rDown.position.set(sx, bridgeY + 2.1, -845.5);
+          rDown.rotation.x = -0.14;
+          bridgeGrp.add(rUp, rDown);
+        });
+        streetGroup.add(bridgeGrp);
+
+        // Launch trigger at the top crest of the arched bridge so you ride UP tilted up, pop into the air, and tilt DOWN onto the exit ramp!
+        [2, 3].forEach(l => {
+          const rx = activeLanes[l];
+          state.ramps.push({ x: rx, z: -837.5, laneIdx: l, used: false, isDirt: true, isLagoonJump: true });
+          rampZones.push({ z: -837.5, laneIdx: l });
+        });
+      }
+
       for (let i = 0; i < cfg.rampCount; i++) {
-        const frac = (i + 0.55) / (cfg.rampCount + 0.35);
+        const frac = (i + (isRace ? 0.42 : 0.55)) / (cfg.rampCount + 0.35);
         const rz = -(26 + frac * (cfg.routeLength - 68));
-        const laneIdx = (i * 3 + 1) % 4;
-        const rx = LANES[laneIdx];
+        // Keep generous clear approach before mega cliff jump, river jump, and croc lagoon jump!
+        if (isCanyon && ((rz < -350 && rz > -565) || (rz < -755 && rz > -945))) continue;
+        if (isJungle && ((rz < -710 && rz > -890) || (rz < -1080 && rz > -1140))) continue;
+        const laneIdx = isRace ? ((i * 5 + 2) % laneCount) : ((i * 3 + 1) % laneCount);
+        const rx = activeLanes[laneIdx];
         const ry = getRoadHeight(rz);
 
         const rampGrp = new THREE.Group();
@@ -3985,16 +5854,9 @@
 
         state.ramps.push({ x: rx, z: rz, laneIdx, used: false, isDirt: true });
         rampZones.push({ z: rz, laneIdx });
-
-        const apexZ = rz - 13.5;
-        const apexY = getRoadHeight(apexZ) + 3.9;
-        const ringObj = createApexRing3D();
-        ringObj.group.position.set(rx, apexY, apexZ);
-        streetGroup.add(ringObj.group);
-        state.apexRings.push({ x: rx, y: apexY, z: apexZ, group: ringObj.group, star: ringObj.star, used: false });
       }
 
-      // ---- 72 OBSTACLE PINE TREES ON THE 4-LANE TRAIL ----
+      // ---- OBSTACLE PINE TREES ON THE TRAIL (distinct layout for Mountain Race!) ----
       const treeZones = [];
       const rootMat = new THREE.MeshStandardMaterial({
         color: 0x4d7c0f,
@@ -4005,38 +5867,70 @@
       });
 
       for (let i = 0; i < cfg.treeCount; i++) {
-        const frac = (i + 0.45) / (cfg.treeCount + 0.5);
-        let tz = -(24 + frac * (cfg.routeLength - 60));
-        let laneIdx = (i * 5 + 2) % 4;
+        const frac = (i + Math.random()) / (cfg.treeCount + 0.5);
+        let tz = -(24 + frac * (cfg.routeLength - 64));
+        if (isCanyon && ((tz < -392 && tz > -560) || (tz < -855 && tz > -936))) continue;
+        if (isJungle && ((tz < -795 && tz > -895) || (tz < -1090 && tz > -1130))) continue;
 
-        if (rampZones.some(r => Math.abs(r.z - tz) < 9.5 && r.laneIdx === laneIdx)) {
-          laneIdx = (laneIdx + 2) % 4;
+        let laneIdx = Math.floor(Math.random() * laneCount);
+        let placed = false;
+        for (let tries = 0; tries < laneCount; tries++) {
+          const cand = (laneIdx + tries) % laneCount;
+          // Never place a tree in the approach or full landing zone behind any jump ramp!
+          const nearRamp = rampZones.some(r =>
+            (r.laneIdx === cand && tz <= r.z + 10 && tz >= r.z - 44) ||
+            (Math.abs(r.laneIdx - cand) === 1 && tz <= r.z - 4 && tz >= r.z - 32)
+          );
+          const nearSame = treeZones.some(t => Math.abs(t.z - tz) < (isJungle ? 4.2 : 6.0) && t.laneIdx === cand);
+          const crowdedRow = treeZones.filter(t => Math.abs(t.z - tz) < 4.5).length >= (laneCount - 2);
+          if (!nearRamp && !nearSame && !crowdedRow) {
+            laneIdx = cand;
+            placed = true;
+            break;
+          }
         }
-        if (rampZones.some(r => Math.abs(r.z - tz) < 7.5 && r.laneIdx === laneIdx)) {
-          tz -= 5;
-        }
+        if (!placed) continue;
 
-        const tx = LANES[laneIdx];
+        const tx = activeLanes[laneIdx];
         const ty = getRoadHeight(tz);
-        const treeObj = createTreeProp(i + 3, false, true);
-        treeObj.scale.setScalar(1.05 + (i % 2) * 0.14);
-        treeObj.position.set(tx, ty - 0.04, tz);
+        if (isCanyon) {
+          // Random mix of rugged desert boulders & Saguaro Cacti (heavier on rocks inside the canyon!)
+          const isRock = Math.random() < (tz < -490 ? 0.78 : 0.58);
+          const obsObj = isRock ? createDesertRock3D(i + Math.floor(Math.random() * 20), rockMat) : createCactus3D(i + Math.floor(Math.random() * 20));
+          obsObj.scale.setScalar(isRock ? (0.9 + Math.random() * 0.3) : (0.92 + Math.random() * 0.24));
+          obsObj.position.set(tx, ty - 0.02, tz);
+          streetGroup.add(obsObj);
+          state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: isRock ? 'rock' : 'cactus' });
+        } else if (isJungle && state._createPalmTree3D) {
+          const seed = i + Math.floor(Math.random() * 25);
+          const useCanopy = state._createJungleCanopyTree3D && (Math.random() < 0.55);
+          const treeObj = useCanopy ? state._createJungleCanopyTree3D(seed) : state._createPalmTree3D(seed, true);
+          treeObj.scale.setScalar(0.95 + Math.random() * 0.25);
+          treeObj.position.set(tx, ty - 0.04, tz);
+          streetGroup.add(treeObj);
+          state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'palm' });
+        } else {
+          const treeObj = createTreeProp(i + Math.floor(Math.random() * 30), false, true);
+          treeObj.scale.setScalar(1.0 + Math.random() * 0.24);
+          treeObj.position.set(tx, ty - 0.04, tz);
 
-        const rootRing = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.84, 0.14, 10), rootMat);
-        rootRing.position.set(tx, ty + 0.06, tz);
-        streetGroup.add(rootRing, treeObj);
-
-        state.trailTrees.push({ x: tx, z: tz, laneIdx });
+          const rootRing = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.84, 0.14, 10), rootMat);
+          rootRing.position.set(tx, ty + 0.06, tz);
+          streetGroup.add(rootRing, treeObj);
+          state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'tree' });
+        }
         treeZones.push({ z: tz, laneIdx });
       }
 
-      // ---- 38 TREKKERS HIKING UPHILL WITH TREKKING POLES ----
+      // ---- TREKKERS HIKING UPHILL WITH TREKKING POLES (distinct layout for Mountain Race!) ----
       for (let i = 0; i < cfg.hikerCount; i++) {
-        const frac = (i + 0.35) / (cfg.hikerCount + 0.4);
+        const frac = (i + (isRace ? 0.58 : 0.35)) / (cfg.hikerCount + 0.4);
         let hz = -(34 + frac * (cfg.routeLength - 72));
-        let laneIdx = (i * 3) % 4;
-        for (let tries = 0; tries < 4; tries++) {
-          const cand = (laneIdx + tries) % 4;
+        if (isCanyon && hz < -392 && hz > -560) continue;
+        let laneIdx = isRace ? ((i * 5 + 4) % laneCount) : ((i * 3) % laneCount);
+        if (isCanyon && hz <= -925 && laneIdx < 2) laneIdx = 2 + (i % 4);
+        for (let tries = 0; tries < laneCount; tries++) {
+          const cand = (laneIdx + tries) % laneCount;
           const blocked =
             rampZones.some(r => r.laneIdx === cand && Math.abs(r.z - hz) < 8.5) ||
             treeZones.some(t => t.laneIdx === cand && Math.abs(t.z - hz) < 7.5);
@@ -4045,8 +5939,8 @@
             break;
           }
         }
-        const hx = LANES[laneIdx];
-        const hiker = createHiker3D(i);
+        const hx = activeLanes[laneIdx];
+        const hiker = createHiker3D(i + (isRace ? 11 : 0));
         hiker.group.position.set(hx, getRoadHeight(hz), hz);
         hiker.group.rotation.y = 0; // Facing uphill (+Z)
         streetGroup.add(hiker.group);
@@ -4062,11 +5956,123 @@
         });
       }
 
+      // ---- FALLEN TREES & HALFWAY CROSSING GRIZZLY BEAR (MOUNTAIN RACE) ----
+      if (isRace && !isCanyon && !isJungle) {
+        const logBarkMat = makeStylizedMat(0x5c361e, 0.9, 0.02);
+        const logEndMat = makeStylizedMat(0xd6b07c, 0.85, 0.02);
+        const mossMat = makeStylizedMat(0x4d7c0f, 0.88, 0.02);
+        const bearZ = -Math.round(cfg.routeLength * 0.5);
+
+        const fallenCount = 16;
+        for (let i = 0; i < fallenCount; i++) {
+          const frac = (i + 0.2 + Math.random() * 0.6) / (fallenCount + 0.6);
+          const lz = -(42 + frac * (cfg.routeLength - 96));
+          if (Math.abs(lz - bearZ) < 26) continue;
+          const startLane = Math.floor(Math.random() * (laneCount - 1));
+          const lanesBlocked = [startLane, startLane + 1];
+          if (rampZones.some(r => lanesBlocked.includes(r.laneIdx) && Math.abs(r.z - lz) < 12)) continue;
+
+          const lx = (activeLanes[startLane] + activeLanes[startLane + 1]) * 0.5;
+          const ly = getRoadHeight(lz);
+          const logLen = 5.4;
+
+          const logGrp = new THREE.Group();
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, logLen, 10), logBarkMat);
+          trunk.rotation.z = Math.PI / 2;
+          trunk.position.y = 0.44;
+          trunk.castShadow = true;
+          const cutL = new THREE.Mesh(new THREE.CircleGeometry(0.41, 10), logEndMat);
+          cutL.rotation.y = -Math.PI / 2;
+          cutL.position.set(-logLen / 2 - 0.01, 0.44, 0);
+          const cutR = new THREE.Mesh(new THREE.CircleGeometry(0.51, 10), logEndMat);
+          cutR.rotation.y = Math.PI / 2;
+          cutR.position.set(logLen / 2 + 0.01, 0.44, 0);
+          const stub1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 0.95, 7), logBarkMat);
+          stub1.position.set(-1.1, 0.82, 0.25);
+          stub1.rotation.set(0.45, 0, 0.4);
+          const stub2 = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.85, 7), logBarkMat);
+          stub2.position.set(1.25, 0.78, -0.22);
+          stub2.rotation.set(-0.4, 0, -0.35);
+          const moss = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.55), mossMat);
+          moss.position.set(-0.2, 0.86, 0.05);
+          logGrp.add(trunk, cutL, cutR, stub1, stub2, moss);
+          logGrp.position.set(lx, ly, lz);
+          logGrp.rotation.x = getRoadSlope(lz);
+          streetGroup.add(logGrp);
+
+          state.fallenLogs.push({ x: lx, z: lz, halfW: logLen * 0.5 + 0.25, lanes: lanesBlocked });
+        }
+
+        // Stylized 3D Grizzly Bear walking across the trail halfway down!
+        const bearGrp = new THREE.Group();
+        const bearFur = makeStylizedMat(0x5c3a21, 0.86, 0.02);
+        const bearDark = makeStylizedMat(0x3b2314, 0.88, 0.02);
+        const bearSnout = makeStylizedMat(0xa67c52, 0.82, 0.02);
+        const bearNoseMat = makeMat(0x0f172a, 0.25, 0.2);
+
+        const bBody = new THREE.Mesh(new THREE.IcosahedronGeometry(0.76, 1), bearFur);
+        bBody.scale.set(0.92, 0.88, 1.38);
+        bBody.position.set(0, 1.02, 0);
+        bBody.castShadow = true;
+
+        const bHump = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 1), bearFur);
+        bHump.position.set(0, 1.32, 0.38);
+
+        const bHead = new THREE.Group();
+        bHead.position.set(0, 1.28, 1.02);
+        const bSkull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.44, 1), bearFur);
+        bSkull.castShadow = true;
+        const bMuzzle = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.26, 0.34), bearSnout);
+        bMuzzle.position.set(0, -0.08, 0.36);
+        const bNose = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.08), bearNoseMat);
+        bNose.position.set(0, -0.02, 0.53);
+        [-0.26, 0.26].forEach(ex => {
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), bearDark);
+          ear.position.set(ex, 0.34, -0.05);
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), bearNoseMat);
+          eye.position.set(ex * 0.65, 0.08, 0.34);
+          bHead.add(ear, eye);
+        });
+        bHead.add(bSkull, bMuzzle, bNose);
+
+        const bTail = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), bearDark);
+        bTail.position.set(0, 1.04, -1.04);
+
+        const bLegs = [];
+        [[-0.38, 0.56], [0.38, 0.56], [-0.38, -0.56], [0.38, -0.56]].forEach(([bx, bz]) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.78, 8), bearDark);
+          leg.position.set(bx, 0.39, bz);
+          leg.castShadow = true;
+          bearGrp.add(leg);
+          bLegs.push(leg);
+        });
+
+        bearGrp.add(bBody, bHump, bHead, bTail);
+        bearGrp.scale.setScalar(1.18);
+        const bearLane = Math.floor(Math.random() * laneCount);
+        const bearX = activeLanes[bearLane];
+        const bearY = getRoadHeight(bearZ);
+        bearGrp.position.set(bearX, bearY, bearZ);
+        bearGrp.rotation.y = 0; // Facing uphill (+Z) walking directly towards the player!
+        streetGroup.add(bearGrp);
+
+        state.trailBear = {
+          group: bearGrp,
+          head: bHead,
+          legs: bLegs,
+          laneIdx: bearLane,
+          x: bearX,
+          z: bearZ,
+          speed: 2.6,
+          warned: false
+        };
+      }
+
       // ---- VALLEY FINISH LINE & BIG CHEERING CROWD AT THE BOTTOM! ----
       const finishY = getRoadHeight(finishZ);
 
       const finishMat = new THREE.Mesh(
-        new THREE.PlaneGeometry(12.2, 2.6),
+        new THREE.PlaneGeometry(halfW * 2, 2.6),
         new THREE.MeshBasicMaterial({
           map: getProceduralTexture('finish_banner', 1, 1),
           polygonOffset: true,
@@ -4079,34 +6085,154 @@
       streetGroup.add(finishMat);
 
       const archPoleMat = makeGlossyMat(0xdc2626, 0.35, 0.25);
-      [-6.8, 6.8].forEach(px => {
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 6.2, 12), archPoleMat);
-        pole.position.set(px, finishY + 3.1, finishZ);
-        pole.castShadow = true;
-        const finial = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), makeGlossyMat(0xfacc15, 0.2, 0.6));
-        finial.position.set(px, finishY + 6.3, finishZ);
-        streetGroup.add(pole, finial);
-      });
-      const bannerBoard = new THREE.Mesh(new THREE.BoxGeometry(14.0, 2.0, 0.38), makeMat(0x1e293b, 0.6));
-      bannerBoard.position.set(0, finishY + 5.2, finishZ);
-      const bannerFront = new THREE.Mesh(
-        new THREE.PlaneGeometry(13.6, 1.8),
-        new THREE.MeshBasicMaterial({
-          map: getProceduralTexture('finish_banner', 1, 1),
-          polygonOffset: true,
-          polygonOffsetFactor: -4,
-          polygonOffsetUnits: -4
-        })
-      );
-      bannerFront.position.set(0, finishY + 5.2, finishZ + 0.28);
-      streetGroup.add(bannerBoard, bannerFront);
+      const poleOffset = halfW + 0.7;
+      if (isJungle) {
+        // Grand Ancient Mossy Stone Temple Ruins Formation as the Jungle Finish Line!
+        const templeStone = makeStylizedMat(0x6b7280, 0.9, 0.04);
+        const templeMoss = makeStylizedMat(0x166534, 0.9, 0.02);
+        const templeVine = makeStylizedMat(0x14532d, 0.88, 0.02);
+        [-(halfW + 1.4), halfW + 1.4].forEach(px => {
+          const pillar = new THREE.Mesh(new THREE.BoxGeometry(3.0, 10.5, 3.0), templeStone);
+          pillar.position.set(px, finishY + 5.2, finishZ);
+          pillar.castShadow = true;
+          const cap = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.2, 3.6), templeMoss);
+          cap.position.set(px, finishY + 10.5, finishZ);
+          streetGroup.add(pillar, cap);
+        });
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 6.4, 2.4, 3.2), templeStone);
+        lintel.position.set(0, finishY + 11.4, finishZ);
+        lintel.castShadow = true;
+        const mossTop = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2 + 6.6, 0.65, 3.3), templeMoss);
+        mossTop.position.set(0, finishY + 12.75, finishZ);
+        streetGroup.add(lintel, mossTop);
+        [-6.5, -2.0, 2.5, 6.8].forEach((vx, vi) => {
+          const v = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.05, 2.4 + (vi % 2) * 1.1, 5), templeVine);
+          v.position.set(vx, finishY + 9.2, finishZ + 1.4);
+          streetGroup.add(v);
+        });
+        const bannerFront = new THREE.Mesh(
+          new THREE.PlaneGeometry(poleOffset * 1.85, 1.75),
+          new THREE.MeshBasicMaterial({
+            map: getProceduralTexture('finish_banner', 1, 1),
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4
+          })
+        );
+        bannerFront.position.set(0, finishY + 11.4, finishZ + 1.66);
+        streetGroup.add(bannerFront);
+
+        // ---- ANCIENT MAYAN TEMPLE RUINS & DENSE JUNGLE BACKDROP BEHIND THE FINISH LINE ----
+        const templeDarkStone = makeStylizedMat(0x4b5563, 0.92, 0.04);
+        // 1. Grand Stepped Mossy Stone Temple Pyramid rising behind the podium clearing
+        const pyrZ = finishZ - 46;
+        const pyrGrp = new THREE.Group();
+        const tiers = [
+          { w: 28, h: 4.2, d: 22, y: 2.1 },
+          { w: 22, h: 4.0, d: 17, y: 6.1 },
+          { w: 16, h: 3.8, d: 13, y: 9.9 },
+          { w: 10.5, h: 3.4, d: 9, y: 13.4 }
+        ];
+        tiers.forEach((tr, ti) => {
+          const blk = new THREE.Mesh(new THREE.BoxGeometry(tr.w, tr.h, tr.d), ti % 2 === 0 ? templeStone : templeDarkStone);
+          blk.position.y = tr.y;
+          blk.castShadow = true;
+          const mTrim = new THREE.Mesh(new THREE.BoxGeometry(tr.w + 0.3, 0.45, tr.d + 0.3), templeMoss);
+          mTrim.position.y = tr.y + tr.h * 0.5;
+          pyrGrp.add(blk, mTrim);
+        });
+        // Temple summit sanctuary & doorway
+        const sanctuary = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.4, 6.2), templeStone);
+        sanctuary.position.y = 17.3;
+        const sanctRoof = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.0, 7.0), templeMoss);
+        sanctRoof.position.y = 19.7;
+        const doorway = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.0, 0.4), makeMat(0x111827, 0.95));
+        doorway.position.set(0, 16.6, 3.05);
+        // Central stone staircase climbing up the front of the pyramid
+        const stairs = new THREE.Mesh(new THREE.BoxGeometry(5.2, 15.6, 1.6), templeDarkStone);
+        stairs.position.set(0, 7.2, 9.2);
+        stairs.rotation.x = -0.46;
+        pyrGrp.add(sanctuary, sanctRoof, doorway, stairs);
+        pyrGrp.position.set(0, finishY, pyrZ);
+        streetGroup.add(pyrGrp);
+
+        // 2. Flanking ruined stone columns, broken walls & mossy blocks behind the finish line
+        [
+          { x: -15.5, z: finishZ - 18, h: 7.2, tilt: 0.08 },
+          { x: 15.5,  z: finishZ - 19, h: 6.4, tilt: -0.1 },
+          { x: -22.0, z: finishZ - 28, h: 8.8, tilt: -0.05 },
+          { x: 22.0,  z: finishZ - 27, h: 8.2, tilt: 0.06 },
+          { x: -12.0, z: finishZ - 32, h: 5.5, tilt: 0.14 },
+          { x: 12.5,  z: finishZ - 33, h: 5.8, tilt: -0.12 }
+        ].forEach(ruin => {
+          const rCol = new THREE.Mesh(new THREE.BoxGeometry(2.4, ruin.h, 2.4), templeStone);
+          rCol.position.set(ruin.x, finishY + ruin.h * 0.5, ruin.z);
+          rCol.rotation.z = ruin.tilt;
+          rCol.castShadow = true;
+          const rCap = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), templeMoss);
+          rCap.position.set(ruin.x - Math.sin(ruin.tilt) * ruin.h * 0.5, finishY + ruin.h, ruin.z);
+          rCap.rotation.z = ruin.tilt;
+          streetGroup.add(rCol, rCap);
+        });
+        // Broken low stone walls flanking the courtyard
+        [-18.5, 18.5].forEach(wx => {
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.2, 1.8), templeDarkStone);
+          wall.position.set(wx, finishY + 1.6, finishZ - 23);
+          wall.rotation.y = wx < 0 ? 0.25 : -0.25;
+          const wallMoss = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.5, 2.0), templeMoss);
+          wallMoss.position.set(wx, finishY + 3.35, finishZ - 23);
+          wallMoss.rotation.y = wx < 0 ? 0.25 : -0.25;
+          streetGroup.add(wall, wallMoss);
+        });
+
+        // 3. Dense towering rainforest backdrop surrounding & framing the ruins behind the finish line!
+        if (state._createJungleCanopyTree3D && state._createPalmTree3D) {
+          for (let bi = 0; bi < 44; bi++) {
+            const bx = -46 + (bi % 11) * 9.2 + ((bi * 7) % 5) - 2;
+            const row = Math.floor(bi / 11);
+            const bz = finishZ - 17 - row * 12.5 - ((bi * 3) % 5);
+            // Keep the immediate podium clearing open in front of the temple
+            if (Math.abs(bx) < 12.5 && bz > finishZ - 32) continue;
+            // Keep the front face of the central pyramid visible
+            if (Math.abs(bx) < 15.5 && bz <= finishZ - 32 && bz >= finishZ - 54) continue;
+            const bTree = (bi % 3 === 0)
+              ? state._createPalmTree3D(bi + 41, true)
+              : state._createJungleCanopyTree3D(bi + 19);
+            bTree.scale.setScalar(1.05 + (bi % 4) * 0.22);
+            bTree.position.set(bx, finishY - 0.3, bz);
+            streetGroup.add(bTree);
+          }
+        }
+      } else {
+        [-poleOffset, poleOffset].forEach(px => {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 6.2, 12), archPoleMat);
+          pole.position.set(px, finishY + 3.1, finishZ);
+          pole.castShadow = true;
+          const finial = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), makeGlossyMat(0xfacc15, 0.2, 0.6));
+          finial.position.set(px, finishY + 6.3, finishZ);
+          streetGroup.add(pole, finial);
+        });
+        const bannerBoard = new THREE.Mesh(new THREE.BoxGeometry(poleOffset * 2 + 0.4, 2.0, 0.38), makeMat(0x1e293b, 0.6));
+        bannerBoard.position.set(0, finishY + 5.2, finishZ);
+        const bannerFront = new THREE.Mesh(
+          new THREE.PlaneGeometry(poleOffset * 2, 1.8),
+          new THREE.MeshBasicMaterial({
+            map: getProceduralTexture('finish_banner', 1, 1),
+            polygonOffset: true,
+            polygonOffsetFactor: -4,
+            polygonOffsetUnits: -4
+          })
+        );
+        bannerFront.position.set(0, finishY + 5.2, finishZ + 0.28);
+        streetGroup.add(bannerBoard, bannerFront);
+      }
 
       const star = createUprightGoldStar();
       star.position.set(0, finishY + 2.55, finishZ - 1.2);
       streetGroup.add(star);
       state.schoolStar = star;
 
-      [-7.4, 7.4].forEach(bx => {
+      [-(halfW + 1.3), halfW + 1.3].forEach(bx => {
         for (let bz = finishZ + 14; bz >= finishZ - 12; bz -= 4.5) {
           const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.9, 4.2), makeMat(0xf8fafc, 0.65));
           rail.position.set(bx, finishY + 0.65, bz);
@@ -4119,14 +6245,15 @@
       const crowdShirts = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xec4899, 0x06b6d4, 0xf97316];
 
       const crowdSpots = [];
+      const crowdSideX = halfW + 2.2;
       for (let i = 0; i < 6; i++) {
-        crowdSpots.push({ x: -8.3 - (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: 1.25 });
+        crowdSpots.push({ x: -crowdSideX - (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: 1.25 });
       }
       for (let i = 0; i < 6; i++) {
-        crowdSpots.push({ x: 8.3 + (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: -1.25 });
+        crowdSpots.push({ x: crowdSideX + (i % 2) * 1.1, z: finishZ + 11 - i * 4.1, rot: -1.25 });
       }
       [-4.2, -1.5, 1.5, 4.2].forEach((cx, idx) => {
-        crowdSpots.push({ x: cx, z: finishZ - 9.5 - (idx % 2) * 1.4, rot: 0 });
+        crowdSpots.push({ x: cx, z: finishZ - 11.5 - (idx % 2) * 1.4, rot: 0 });
       });
 
       crowdSpots.forEach((sp, idx) => {
@@ -4138,13 +6265,107 @@
         fan.shirtMat.color.setHex(crowdShirts[idx % crowdShirts.length]);
         fan.pantsMat.color.setHex(idx % 2 === 0 ? 0x1e293b : 0x334155);
         fan.group.scale.setScalar(0.96 + (idx % 3) * 0.08);
-        const bankRise = Math.abs(sp.x) > 6.1 ? ((Math.abs(sp.x) - 6.1) / 115) * 16.0 : 0;
+        const bankRise = Math.abs(sp.x) > halfW ? ((Math.abs(sp.x) - halfW) / 115) * 16.0 : 0;
         const by = getRoadHeight(sp.z) + bankRise;
         fan.group.position.set(sp.x, by, sp.z);
         fan.group.rotation.y = sp.rot;
         streetGroup.add(fan.group);
         state.schoolFriends.push({ char: fan, baseY: by, phase: idx * 0.85 });
       });
+
+      // ---- 3 AI MOUNTAIN BIKE COMPETITORS (Distinct bikes & looks that never match the player!) ----
+      if (isRace) {
+        const playerHair = getEquippedHair();
+        const altHairPool = [
+          { style: 'spiky', color: 0xfacc15 },
+          { style: 'ponytail', color: 0x9a3412 },
+          { style: 'buns', color: 0x1e293b },
+          { style: 'bob', color: 0xec4899 },
+          { style: 'curly', color: 0x7c2d12 }
+        ].filter(h => h.style !== playerHair.style || h.color !== playerHair.color);
+
+        const aiSpecs = [
+          {
+            name: 'Alex (Expert)',
+            difficulty: 'expert',
+            targetTime: isCanyon ? 38.0 : 40.0,
+            laneIdx: 3,
+            bikeColor: 0x10b981,
+            bikeAccent: 0xfacc15,
+            shirtColor: 0x10b981,
+            pantsColor: 0x064e3b,
+            hair: altHairPool[0] || { style: 'spiky', color: 0xfacc15 },
+            bagColor: 0xfacc15,
+            helmet: { color: 0x10b981, stripe: 0xfef08a }
+          },
+          {
+            name: 'Maya (Medium)',
+            difficulty: 'medium',
+            targetTime: isCanyon ? 45.0 : 47.0,
+            laneIdx: 1,
+            bikeColor: 0xf97316,
+            bikeAccent: 0xffffff,
+            shirtColor: 0xf97316,
+            pantsColor: 0xf1f5f9,
+            hair: altHairPool[1] || { style: 'ponytail', color: 0x9a3412 },
+            bagColor: 0xef4444,
+            helmet: { color: 0xf97316, stripe: 0xffffff }
+          },
+          {
+            name: 'Sam (Medium)',
+            difficulty: 'medium',
+            targetTime: isCanyon ? 41.5 : 43.5,
+            laneIdx: 4,
+            bikeColor: 0x9333ea,
+            bikeAccent: 0xf472b6,
+            shirtColor: 0x9333ea,
+            pantsColor: 0x312e81,
+            hair: altHairPool[2] || { style: 'bob', color: 0xec4899 },
+            bagColor: 0xec4899,
+            helmet: { color: 0x9333ea, stripe: 0xf472b6 }
+          }
+        ];
+        aiSpecs.forEach((sp, idx) => {
+          const aiRigGrp = new THREE.Group();
+          const aiBikeSpec = { id: 'mountain_pro', color: sp.bikeColor, accent: sp.bikeAccent, isMountain: true };
+          const aiBike = createBicycle3D(aiBikeSpec);
+          const aiRider = createStudentCharacter(true, true, sp.hair, sp.bagColor, sp.bikeAccent, sp.helmet);
+          aiRider.shirtMat.color.setHex(sp.shirtColor);
+          if (sp.pantsColor && aiRider.pantsMat) aiRider.pantsMat.color.setHex(sp.pantsColor);
+          poseRiderOnBike(aiRider, aiBikeSpec);
+          aiRigGrp.add(aiBike.group, aiRider.group);
+          const startX = activeLanes[sp.laneIdx];
+          const startZ = 4;
+          const startY = getRoadHeight(startZ);
+          aiRigGrp.position.set(startX, startY, startZ);
+          streetGroup.add(aiRigGrp);
+          state.aiRacers.push({
+            name: sp.name,
+            difficulty: sp.difficulty,
+            targetTime: sp.targetTime,
+            baseSpeed: cfg.routeLength / sp.targetTime,
+            speed: 14.0,
+            laneIdx: sp.laneIdx,
+            x: startX,
+            y: startY,
+            z: startZ,
+            velY: 0,
+            airborne: false,
+            rotX: 0,
+            rotY: 0,
+            rotZ: 0,
+            stunTimer: 0,
+            invulnTimer: 0,
+            laneCooldown: 0,
+            phase: idx * 2.1,
+            finished: false,
+            finishTime: null,
+            usedRamps: new Set(),
+            spec: sp,
+            rig: { group: aiRigGrp, bike: aiBike, rider: aiRider }
+          });
+        });
+      }
 
       // ---- PLAYER MOUNTAIN BIKE RIG AT THE 165m SUMMIT ----
       const rigGroup = new THREE.Group();
@@ -4153,15 +6374,15 @@
       const eqBag = getEquippedBag();
       const rider = createStudentCharacter(true, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
       poseRiderOnBike(rider, mtbSpec);
+      const backpackPup = createBackpackPuppy3D(false, isJungle);
+      rider.backpack.add(backpackPup.group);
       rigGroup.add(bike.group, rider.group);
       streetGroup.add(rigGroup);
-      state.bikeRig = { group: rigGroup, bike, rider };
-
-      state.bikeShadow = createBikeShadow3D();
-      streetGroup.add(state.bikeShadow.group);
+      state.bikeRig = { group: rigGroup, bike, rider, backpackPup };
+      state.bikeShadow = null;
 
       state.bikeLane = 2;
-      state.bikeX = LANES[2];
+      state.bikeX = activeLanes[state.bikeLane];
       state.bikeZ = 4;
       state.bikeY = getRoadHeight(state.bikeZ);
       state.bikeVelY = 0;
@@ -4174,6 +6395,81 @@
       state.invulnTimer = 0;
       state.slowTimer = 0;
       state.pedalBoostTimer = 0;
+    }
+
+    function buildRacePodium3D(finishY, finishZ, standings) {
+      const podiumGroup = new THREE.Group();
+      const pZ = finishZ - 6.0;
+      podiumGroup.position.set(0, finishY, pZ);
+
+      // Podium base platform
+      const baseDeck = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.22, 3.6), makeMat(0x1e293b, 0.6, 0.15));
+      baseDeck.position.y = 0.11;
+      podiumGroup.add(baseDeck);
+
+      const stepConfigs = [
+        { place: 1, x:  0.0, h: 1.55, col: 0xfacc15, trim: 0xfef08a },
+        { place: 2, x: -2.25, h: 1.08, col: 0xcbd5e1, trim: 0xf8fafc },
+        { place: 3, x:  2.25, h: 0.74, col: 0xd97706, trim: 0xfdba74 }
+      ];
+
+      const podiumRiders = [];
+      stepConfigs.forEach((sc, idx) => {
+        const block = new THREE.Mesh(
+          new THREE.BoxGeometry(2.05, sc.h, 2.0),
+          makeGlossyMat(sc.col, 0.3, 0.45)
+        );
+        block.position.set(sc.x, 0.22 + sc.h / 2, 0);
+        block.castShadow = true;
+        const topTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(2.14, 0.12, 2.08),
+          makeGlossyMat(sc.trim, 0.22, 0.55)
+        );
+        topTrim.position.set(sc.x, 0.22 + sc.h + 0.04, 0);
+        podiumGroup.add(block, topTrim);
+
+        const entry = standings[idx];
+        if (entry) {
+          let charObj;
+          if (entry.isPlayer) {
+            const eqBag = getEquippedBag();
+            // Helmets off on the podium so everyone's unique hairstyle & outfit stand out clearly!
+            charObj = createStudentCharacter(false, false, getEquippedHair(), eqBag.color, eqBag.accent, null);
+          } else {
+            const sp = entry.spec;
+            charObj = createStudentCharacter(false, false, sp.hair, sp.bagColor, sp.bikeAccent, null);
+            charObj.shirtMat.color.setHex(sp.shirtColor);
+            if (sp.pantsColor && charObj.pantsMat) charObj.pantsMat.color.setHex(sp.pantsColor);
+          }
+          // Add a gleaming Gold / Silver / Bronze medal on their chest!
+          const medalMat = makeGlossyMat(sc.col, 0.2, 0.75);
+          const medalDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 12), medalMat);
+          medalDisc.rotation.x = Math.PI / 2;
+          medalDisc.position.set(0, 0.94, 0.22);
+          charObj.group.add(medalDisc);
+
+          const standY = 0.22 + sc.h + 0.1;
+          charObj.group.position.set(sc.x, standY, 0);
+          charObj.group.rotation.y = 0; // Facing camera (+Z)
+          podiumGroup.add(charObj.group);
+          podiumRiders.push({ char: charObj, baseY: standY, phase: idx * 1.4, isPlayer: entry.isPlayer });
+        }
+      });
+
+      // Cute golden puppy excitedly running around the podium!
+      const podiumPup = createCutePuppy3D();
+      podiumPup.group.position.set(0, 0.05, 3.1);
+      podiumGroup.add(podiumPup.group);
+
+      streetGroup.add(podiumGroup);
+      state.podiumScene = {
+        group: podiumGroup,
+        centerX: 0,
+        centerY: finishY,
+        centerZ: pZ,
+        riders: podiumRiders,
+        puppy: podiumPup
+      };
     }
 
     // =========================================================================
@@ -4209,7 +6505,8 @@
 
     function shiftBikeLane(delta) {
       if (state.mode !== 'street' || state.stunTimer > 0) return;
-      state.bikeLane = Math.max(0, Math.min(3, state.bikeLane + delta));
+      const maxLane = getActiveLanes().length - 1;
+      state.bikeLane = Math.max(0, Math.min(maxLane, state.bikeLane + delta));
     }
 
     ui.joystickZone.addEventListener('pointerdown', e => {
@@ -4401,7 +6698,8 @@
 
       LEVELS.forEach((lv, idx) => {
         const cleared = saveData.clearedLevels.includes(lv.id);
-        const isLocked = !!(lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike));
+        const isLocked = isLevelLocked(lv);
+        const needsBike = !!(lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike));
         const btn = document.createElement('button');
         btn.className =
           'level-btn' +
@@ -4411,11 +6709,21 @@
           (isLocked ? ' locked' : '');
 
         const best = saveData.bestTimes ? saveData.bestTimes[lv.id] : undefined;
-        const prefix = lv.isMountain ? '🏔️ BONUS: ' : (lv.isSnow ? `❄️ Lv ${lv.id}: ` : `Lv ${lv.id}: `);
+        const prefix = lv.isJungle ? '🌴 BONUS: ' : (lv.isCanyon ? '🏜️ BONUS: ' : (lv.isMountainRace ? '🏁 BONUS: ' : (lv.isMountain ? '🏔️ BONUS: ' : (lv.isSnow ? `❄️ Lv ${lv.id}: ` : `Lv ${lv.id}: `))));
+        const medalIcon = lv.isMountainRace && saveData.raceBestMedal
+          ? (saveData.raceBestMedal === 1 ? '🥇' : (saveData.raceBestMedal === 2 ? '🥈' : '🥉'))
+          : '';
+        const reqBike = lv.requiresBike ? BIKE_CATALOG.find(b => b.id === lv.requiresBike) : null;
+        const lockSub = needsBike && reqBike
+          ? `Buy ${reqBike.name} (${reqBike.cost}⭐)`
+          : `Beat ${lv.requiresTimeTrialUnder}s in Time Trial`;
+        const lockDesc = needsBike && reqBike
+          ? `Unlock by buying the ${reqBike.name} in the Shop!`
+          : `Finish Mountain Time Trial under ${lv.requiresTimeTrialUnder}s to unlock!`;
         const rightHtml = isLocked
-          ? `<div class="level-reward">🔒 Locked</div><div class="level-time" style="color:#fde047;">Buy Mountain Bike (50⭐)</div>`
+          ? `<div class="level-reward">🔒 Locked</div><div class="level-time" style="color:#fde047;">${lockSub}</div>`
           : lv.isMountain
-            ? `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : '⏱ Time Trial'}</div>`
+            ? `<div class="level-reward">${medalIcon ? `${medalIcon} ` : ''}+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : (lv.isMountainRace ? '🏁 4-Rider Race' : '⏱ Time Trial')}</div>`
             : `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">⏱ ${lv.timeLimit}s</div>`;
 
         btn.innerHTML = `
@@ -4424,7 +6732,7 @@
               <span>${prefix}${lv.name}</span>
               ${cleared && !isLocked ? '<span style="color:#4ade80;">✓</span>' : ''}
             </div>
-            <div class="level-desc">${isLocked ? 'Unlock by buying the Mountain Bike in the Shop!' : lv.desc}</div>
+            <div class="level-desc">${isLocked ? lockDesc : lv.desc}</div>
           </div>
           <div class="level-right">${rightHtml}</div>
         `;
@@ -4432,9 +6740,13 @@
           audio.unlock();
           if (isLocked) {
             audio.crash();
-            currentShopTab = 'bikes';
-            renderShop();
-            ui.shopOverlay.classList.remove('hidden');
+            if (needsBike) {
+              currentShopTab = 'bikes';
+              renderShop();
+              ui.shopOverlay.classList.remove('hidden');
+            } else {
+              showToast(`Finish Mountain Time Trial under ${lv.requiresTimeTrialUnder}s to unlock!`, 2200);
+            }
             return;
           }
           startLevel(idx);
@@ -4455,12 +6767,20 @@
           (lv.isMountain ? ' mountain-row' : '') +
           (hasRec ? ' has-record' : '');
 
-        const title = lv.isMountain
-          ? `🏔️ BONUS: ${lv.name}`
-          : `${lv.isSnow ? '❄️ ' : ''}Lv ${lv.id}: ${lv.name}`;
-        const sub = lv.isMountain
-          ? `Epic Downhill Time Trial · ${lv.routeLength}m`
-          : `Limit: ${lv.timeLimit}s · ${lv.routeLength}m`;
+        const title = lv.isJungle
+          ? `🌴 BONUS: ${lv.name}`
+          : (lv.isCanyon
+            ? `🏜️ BONUS: ${lv.name}`
+            : (lv.isMountainRace
+              ? `🏁 BONUS: ${lv.name}`
+              : (lv.isMountain ? `🏔️ BONUS: ${lv.name}` : `${lv.isSnow ? '❄️ ' : ''}Lv ${lv.id}: ${lv.name}`)));
+        const sub = lv.isJungle
+          ? `6-Lane Jungle Race · ${lv.routeLength}m`
+          : (lv.isCanyon
+            ? `6-Lane Grand Canyon Race · ${lv.routeLength}m`
+            : (lv.isMountainRace
+              ? `6-Lane Mountain Race · ${lv.routeLength}m`
+              : (lv.isMountain ? `Epic Downhill Time Trial · ${lv.routeLength}m` : `Limit: ${lv.timeLimit}s · ${lv.routeLength}m`)));
 
         row.innerHTML = `
           <div class="hof-level-info">
@@ -4559,6 +6879,7 @@
       state.fireworksActive = false;
       clearFireworks();
       ui.resultOverlay.classList.remove('fireworks-mode');
+      ui.resultOverlay.classList.remove('podium-mode');
     }
 
     function startLevel(idx) {
@@ -4566,6 +6887,12 @@
       state.levelIndex = idx;
       const cfg = LEVELS[idx];
       state.isMountain = !!cfg.isMountain;
+      state.isMountainRace = !!cfg.isMountainRace;
+      state.isCanyon = !!cfg.isCanyon;
+      state.isJungle = !!cfg.isJungle;
+      state.cliffLaunched = false;
+      state.riverLaunched = false;
+      state.pupFloatT = 0;
       state.routeLength = cfg.routeLength;
       state.hillAmp = cfg.hillAmp;
       state.timeLeft = cfg.timeLimit;
@@ -4585,18 +6912,18 @@
 
       if (cfg.isMountain) {
         state.mode = 'street';
-        applyWeatherTheme('mountain');
+        applyWeatherTheme(cfg.isJungle ? 'jungle' : (cfg.isCanyon ? 'canyon' : 'mountain'));
         snowParticles.visible = false;
 
         buildMountainWorld(cfg);
         houseGroup.visible = false;
         streetGroup.visible = true;
 
-        ui.hudLevel.textContent = '🏔️ Mtn';
+        ui.hudLevel.textContent = cfg.isJungle ? '🌴 1st/4' : (cfg.isCanyon ? '🏜️ 1st/4' : (cfg.isMountainRace ? '🏁 1st/4' : '🏔️ Mtn'));
         ui.hudTimer.textContent = formatStopwatch(0);
         ui.hudTimer.classList.remove('urgent');
 
-        ui.progStartIcon.textContent = '🏔️';
+        ui.progStartIcon.textContent = cfg.isJungle ? '🌴' : (cfg.isCanyon ? '🏜️' : (cfg.isMountainRace ? '🏁' : '🏔️'));
         ui.progEndIcon.textContent = '🏁';
         ui.streetProgFill.style.width = '0%';
         ui.streetDistLabel.textContent = `${cfg.routeLength}m`;
@@ -4612,7 +6939,16 @@
         skyGroup.position.set(0, state.bikeY, state.bikeZ);
 
         audio.startMusic('mountain');
-        showToast('🏔️ Epic 1260m Downhill! Hit dirt jumps & dodge trees & trekkers!', 2600);
+        showToast(
+          cfg.isJungle
+            ? '🌴 Jungle Race! Dodge panthers, giant snakes, elephants, monkeys & crocs!'
+            : (cfg.isCanyon
+              ? '🏜️ Grand Canyon Race! Dodge cacti & rocks — mega cliff jump ahead!'
+              : (cfg.isMountainRace
+                ? '🏁 Mountain Race! Beat the 3 AI riders to the valley podium!'
+                : '🏔️ Mountain Time Trial! Finish under 50s to unlock Mountain Race!')),
+          2700
+        );
         return;
       }
 
@@ -4685,6 +7021,7 @@
 
     function finishLevel(won) {
       state.mode = 'result';
+      state.lastRunWon = !!won;
       state.pedaling = false;
       ui.btnPedal.classList.remove('active');
 
@@ -4695,9 +7032,52 @@
 
       let earned = 0;
       let isNewRecord = false;
+      let racePlace = 1;
+      let unlockedRaceNow = false;
 
       if (won) {
-        earned = cfg.rewardStars;
+        const prevTTBest = saveData.bestTimes ? saveData.bestTimes[11] : undefined;
+        const hadRaceUnlocked = typeof prevTTBest === 'number' && prevTTBest < 50;
+
+        if (cfg.isMountainRace) {
+          // Build final race standings (player + 3 AI competitors)
+          const entries = [
+            { name: 'You', isPlayer: true, time: elapsedSec, z: state.bikeZ }
+          ];
+          for (let i = 0; i < state.aiRacers.length; i++) {
+            const ai = state.aiRacers[i];
+            const estTime = ai.finished
+              ? ai.finishTime
+              : elapsedSec + Math.max(0.1, (ai.z - (-cfg.routeLength)) / Math.max(10, ai.baseSpeed));
+            entries.push({ name: ai.name, isPlayer: false, time: estTime, z: ai.z, spec: ai.spec });
+          }
+          entries.sort((a, b) => a.time - b.time);
+          racePlace = entries.findIndex(e => e.isPlayer) + 1;
+
+          earned = cfg.rewardStars;
+          if (racePlace <= 3) {
+            if (!saveData.raceBestMedal || racePlace < saveData.raceBestMedal) {
+              saveData.raceBestMedal = racePlace;
+            }
+          }
+
+          // Hide bike rigs at finish & build the 3D Podium with cheering crowd & running puppy!
+          if (state.bikeRig) state.bikeRig.group.visible = false;
+          if (state.bikeShadow) state.bikeShadow.group.visible = false;
+          state.aiRacers.forEach(ai => { ai.rig.group.visible = false; });
+
+          const finishZ = -cfg.routeLength;
+          const finishY = getRoadHeight(finishZ);
+          if (racePlace <= 3) {
+            buildRacePodium3D(finishY, finishZ, entries);
+            ui.resultOverlay.classList.add('podium-mode');
+            camera.position.set(0, finishY + 4.6, finishZ + 5.6);
+            camera.lookAt(0, finishY + 3.6, finishZ - 6.0);
+          }
+        } else {
+          earned = cfg.rewardStars;
+        }
+
         saveData.stars += earned;
         if (!saveData.clearedLevels.includes(cfg.id)) {
           saveData.clearedLevels.push(cfg.id);
@@ -4708,20 +7088,47 @@
           saveData.bestTimes[cfg.id] = Number(elapsedSec.toFixed(1));
           isNewRecord = true;
         }
+        if (cfg.id === 11 && !hadRaceUnlocked && elapsedSec < 50) {
+          unlockedRaceNow = true;
+        }
         persistSave();
         audio.win();
 
-        if (cfg.isMountain) {
-          ui.resultEmoji.textContent = isNewRecord ? '🎆' : '🏔️';
-          ui.resultTitle.textContent = isNewRecord ? 'New Mountain Record!' : 'Mountain Track Complete!';
-          ui.resultMsg.textContent = 'The crowd went wild as you flew across the valley finish line!';
+        if (cfg.isMountainRace) {
+          if (racePlace === 1) {
+            ui.resultEmoji.textContent = '🥇';
+            ui.resultTitle.textContent = '1st Place — Gold Medal!';
+            ui.resultMsg.textContent = 'Champion of the mountain! The crowd and your puppy are going wild!';
+          } else if (racePlace === 2) {
+            ui.resultEmoji.textContent = '🥈';
+            ui.resultTitle.textContent = '2nd Place — Silver Medal!';
+            ui.resultMsg.textContent = 'Awesome podium finish! Your puppy is celebrating with the crowd!';
+          } else if (racePlace === 3) {
+            ui.resultEmoji.textContent = '🥉';
+            ui.resultTitle.textContent = '3rd Place — Bronze Medal!';
+            ui.resultMsg.textContent = 'You made the podium! The crowd and your puppy cheered you on!';
+          } else {
+            ui.resultEmoji.textContent = '🏁';
+            ui.resultTitle.textContent = '4th Place — Nice Try!';
+            ui.resultMsg.textContent = 'So close to a medal! Hit those dirt jumps to beat the AI riders!';
+          }
+        } else if (cfg.isMountain) {
+          ui.resultEmoji.textContent = unlockedRaceNow ? '🏁' : (isNewRecord ? '🎆' : '🏔️');
+          ui.resultTitle.textContent = unlockedRaceNow
+            ? 'Mountain Race Unlocked!'
+            : (isNewRecord ? 'New Time Trial Record!' : 'Mountain Time Trial Complete!');
+          ui.resultMsg.textContent = unlockedRaceNow
+            ? 'You beat 50 seconds and unlocked the 6-lane Mountain Race!'
+            : (elapsedSec < 50
+              ? 'Blazing fast under 50s! Try the Mountain Race next!'
+              : 'Great ride! Finish under 50s to unlock the Mountain Race!');
         } else {
           ui.resultEmoji.textContent = isNewRecord ? '🎆' : '🏆';
           ui.resultTitle.textContent = 'Made It On Time!';
           ui.resultMsg.textContent = 'Your friends cheered as you arrived at Sunnyvale School!';
         }
 
-        if (isNewRecord) {
+        if (isNewRecord || unlockedRaceNow || (cfg.isMountainRace && racePlace <= 3)) {
           state.fireworksActive = true;
           state.fireworkSpawnTimer = 0.25;
           ui.resultOverlay.classList.add('fireworks-mode');
@@ -4744,7 +7151,12 @@
         triggerHaptic('success');
       }
 
-      ui.resNewRecord.classList.toggle('hidden', !isNewRecord);
+      ui.resNewRecord.classList.toggle('hidden', !isNewRecord && !unlockedRaceNow);
+      if (unlockedRaceNow) {
+        ui.resNewRecord.textContent = '🏁 Mountain Race Unlocked!';
+      } else {
+        ui.resNewRecord.textContent = '🎆 New Course Record!';
+      }
       ui.resRunTime.textContent = formatRunDuration(elapsedSec);
       if (cfg.isMountain) {
         ui.resTimeWrap.classList.add('hidden');
@@ -4757,7 +7169,7 @@
 
       const nextIdx = state.levelIndex + 1;
       const nextLv = LEVELS[nextIdx];
-      const nextLocked = nextLv && nextLv.requiresBike && !saveData.ownedBikes.includes(nextLv.requiresBike);
+      const nextLocked = nextLv && isLevelLocked(nextLv);
       const showNext = won && !!nextLv && !nextLocked;
       ui.btnResNext.classList.toggle('hidden', !showNext);
 
@@ -4827,8 +7239,9 @@
       if (e && e.target && e.target.closest && e.target.closest('#btn-music-toggle, #btn-pause-music')) return;
       audio.unlock();
     }
-    document.addEventListener('touchstart', handleGestureUnlock, { passive: true });
-    document.addEventListener('pointerdown', handleGestureUnlock, { passive: true });
+    document.addEventListener('touchstart', handleGestureUnlock, { capture: true, passive: true });
+    document.addEventListener('pointerdown', handleGestureUnlock, { capture: true, passive: true });
+    document.addEventListener('click', handleGestureUnlock, { capture: true, passive: true });
     document.addEventListener('keydown', handleGestureUnlock);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
@@ -4902,6 +7315,12 @@
     ui.btnCloseShop.addEventListener('click', () => {
       ui.shopOverlay.classList.add('hidden');
       renderMenuLevels();
+      if (state.mode === 'result') {
+        const nextIdx = state.levelIndex + 1;
+        const nextLv = LEVELS[nextIdx];
+        const nextLocked = nextLv && isLevelLocked(nextLv);
+        ui.btnResNext.classList.toggle('hidden', !(state.lastRunWon && !!nextLv && !nextLocked));
+      }
     });
 
     ui.tabBikes.addEventListener('click', () => { currentShopTab = 'bikes'; renderShop(); });
@@ -4981,10 +7400,9 @@
     // =========================================================================
     // 11. HOUSE PHASE UPDATE LOOP
     // =========================================================================
-    function isCollidingHouse(nx, nz) {
-      const r = 0.36;
-      if (nx < -5.65 || nx > 5.65 || nz < -5.65) return true;
-      if (nz > 5.55 && Math.abs(nx) > 1.05) return true;
+    function isCollidingHouse(nx, nz, r = 0.36) {
+      if (nx < -6.0 + 0.15 + r || nx > 6.0 - 0.15 - r || nz < -6.0 + 0.15 + r) return true;
+      if (nz > 6.0 - 0.15 - r && Math.abs(nx) > 1.05) return true;
       if (nz > 6.2) return true;
       for (let i = 0; i < state.houseColliders.length; i++) {
         const c = state.houseColliders[i];
@@ -5061,48 +7479,68 @@
         const ps = state.puppyState;
         state.puppy.tailPivot.rotation.z = Math.sin(t * (ps.stealing ? 22 : 14)) * (ps.stealing ? 0.65 : 0.45);
         if (ps.stealing) {
-          let wp = HOUSE_WAYPOINTS[ps.wpIdx] || HOUSE_WAYPOINTS[0];
-          const distToWp = Math.hypot(wp.x - ps.x, wp.z - ps.z);
-          const distPlayerToWp = Math.hypot(wp.x - state.playerX, wp.z - state.playerZ);
+          ps.replanTimer = Math.max(0, (ps.replanTimer || 0) - dt);
+          const curNodeId = findNearestHouseNode(ps.x, ps.z);
+          const curNode = HOUSE_NAV_NODES[curNodeId];
+          const playerNode = HOUSE_NAV_NODES[findNearestHouseNode(state.playerX, state.playerZ)];
           const distToPlayer = Math.hypot(state.playerX - ps.x, state.playerZ - ps.z);
 
-          if (distToWp < 0.75 || (distToPlayer < 2.6 && distPlayerToWp < distToWp) || ps.stuckTimer > 0.45) {
-            let bestIdx = (ps.wpIdx + 1) % HOUSE_WAYPOINTS.length;
+          let needReplan = !Array.isArray(ps.path) || ps.path.length === 0;
+          if (!needReplan && distToPlayer < 2.8 && ps.replanTimer <= 0) {
+            const nextWp = HOUSE_NAV_NODES[ps.path[0]];
+            if (nextWp && Math.hypot(nextWp.x - state.playerX, nextWp.z - state.playerZ) < distToPlayer) {
+              needReplan = true;
+            }
+          }
+
+          if (needReplan) {
+            // Choose a fun escape target: loop around the living room table, or dash to a room far from the player!
+            let bestGoal = 4;
             let bestScore = -1e9;
-            for (let w = 0; w < HOUSE_WAYPOINTS.length; w++) {
-              if (w === ps.wpIdx) continue;
-              const cand = HOUSE_WAYPOINTS[w];
-              const dPlayer = Math.hypot(cand.x - state.playerX, cand.z - state.playerZ);
-              const dPup = Math.hypot(cand.x - ps.x, cand.z - ps.z);
-              const score = dPlayer + Math.min(dPup, 4.0) * 0.25 + Math.random() * 1.1;
+            for (let i = 0; i < HOUSE_NAV_NODES.length; i++) {
+              const cand = HOUSE_NAV_NODES[i];
+              if (cand.id === curNodeId || cand.room === 'hall') continue;
+              const dFromPlayer = Math.hypot(cand.x - state.playerX, cand.z - state.playerZ);
+              const dFromPup = Math.hypot(cand.x - ps.x, cand.z - ps.z);
+              const diffRoomBonus = cand.room !== playerNode.room ? 2.6 : 0;
+              const livingLoopBonus = (curNode.room === 'living' && cand.room === 'living' && dFromPlayer > 2.4) ? 1.4 : 0;
+              const score = dFromPlayer * 1.35 + diffRoomBonus + livingLoopBonus + Math.min(dFromPup, 5.0) * 0.18 + Math.random() * 1.4;
               if (score > bestScore) {
                 bestScore = score;
-                bestIdx = w;
+                bestGoal = cand.id;
               }
             }
-            ps.wpIdx = bestIdx;
-            ps.stuckTimer = 0;
-            wp = HOUSE_WAYPOINTS[ps.wpIdx];
+            ps.path = computeHousePath(curNodeId, bestGoal, state.playerX, state.playerZ);
+            ps.replanTimer = 0.55;
           }
 
-          const dx = wp.x - ps.x;
-          const dz = wp.z - ps.z;
-          const d = Math.max(0.001, Math.hypot(dx, dz));
-          const pSpd = 4.1 * dt;
-          const nx = ps.x + (dx / d) * pSpd;
-          const nz = ps.z + (dz / d) * pSpd;
-          const prevX = ps.x;
-          const prevZ = ps.z;
-          if (!isCollidingHouse(nx, ps.z)) ps.x = nx;
-          if (!isCollidingHouse(ps.x, nz)) ps.z = nz;
-          if (Math.hypot(ps.x - prevX, ps.z - prevZ) < pSpd * 0.25) {
-            ps.stuckTimer += dt;
+          const targetNode = HOUSE_NAV_NODES[ps.path[0]] || HOUSE_NAV_NODES[0];
+          const dx = targetNode.x - ps.x;
+          const dz = targetNode.z - ps.z;
+          const d = Math.hypot(dx, dz);
+          if (d < 0.35) {
+            ps.nodeId = targetNode.id;
+            ps.path.shift();
           } else {
-            ps.stuckTimer = 0;
+            const curCfg = LEVELS[state.levelIndex];
+            let pupBaseSpd = 4.15;
+            if (curCfg && curCfg.id >= 8 && curCfg.id <= 10) pupBaseSpd = 4.15 * 1.1 * 1.1;
+            else if (curCfg && curCfg.id >= 6 && curCfg.id <= 7) pupBaseSpd = 4.15 * 1.1;
+            const pSpd = Math.min(d, pupBaseSpd * dt);
+            const nx = ps.x + (dx / d) * pSpd;
+            const nz = ps.z + (dz / d) * pSpd;
+            // Use tight wall-safe radius so puppy & carried prop never clip into walls/furniture
+            const pupR = 0.34;
+            if (!isCollidingHouse(nx, ps.z, pupR)) ps.x = nx;
+            if (!isCollidingHouse(ps.x, nz, pupR)) ps.z = nz;
+            const targetRot = Math.atan2(dx, dz);
+            let rDiff = targetRot - ps.rot;
+            while (rDiff > Math.PI) rDiff -= Math.PI * 2;
+            while (rDiff < -Math.PI) rDiff += Math.PI * 2;
+            ps.rot += rDiff * Math.min(1, dt * 12);
           }
 
-          ps.y = Math.abs(Math.sin(t * 14)) * 0.14;
-          ps.rot = Math.atan2(dx, dz);
+          ps.y = Math.abs(Math.sin(t * 14)) * 0.13;
           state.puppy.legs.forEach((leg, i) => {
             leg.rotation.x = Math.sin(t * 18 + (i % 2 === 0 ? 0 : Math.PI)) * 0.62;
           });
@@ -5137,8 +7575,8 @@
             const pSpd = Math.min(4.6, (dist - 1.0) * 2.8) * dt;
             const nx = ps.x + (dx / dist) * pSpd;
             const nz = ps.z + (dz / dist) * pSpd;
-            if (!isCollidingHouse(nx, ps.z)) ps.x = nx;
-            if (!isCollidingHouse(ps.x, nz)) ps.z = nz;
+            if (!isCollidingHouse(nx, ps.z, 0.44)) ps.x = nx;
+            if (!isCollidingHouse(ps.x, nz, 0.44)) ps.z = nz;
             ps.rot = Math.atan2(dx, dz);
             state.puppy.legs.forEach((leg, i) => {
               leg.rotation.x = Math.sin(t * 15 + (i % 2 === 0 ? 0 : Math.PI)) * 0.5;
@@ -5247,6 +7685,18 @@
     let camShakeTimer = 0;
     let camShakeMag = 0;
     const speedLinesEl = document.getElementById('speed-lines');
+    const splashOverlayEl = document.getElementById('splash-overlay');
+    let splashOverlayTimer = null;
+    function triggerSplashScreen() {
+      if (!splashOverlayEl) return;
+      splashOverlayEl.classList.remove('active');
+      void splashOverlayEl.offsetWidth;
+      splashOverlayEl.classList.add('active');
+      if (splashOverlayTimer) clearTimeout(splashOverlayTimer);
+      splashOverlayTimer = setTimeout(() => {
+        splashOverlayEl.classList.remove('active');
+      }, 2750);
+    }
     const hudSpeedEl = document.getElementById('hud-speed');
 
     function triggerCrash(msg) {
@@ -5309,14 +7759,17 @@
 
       state.bikeZ -= state.bikeSpeed * dt;
 
-      // Smooth lane steering
-      const targetX = LANES[state.bikeLane];
+      // Smooth lane steering (supports 4-lane street/time-trial & 6-lane Mountain Race)
+      const activeLanes = getActiveLanes();
+      const targetX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, state.bikeLane))];
       const steerDelta = targetX - state.bikeX;
       state.bikeX += steerDelta * Math.min(1, dt * 12.5);
 
-      // Ground height (pavement is +0.14 on outer lanes 0 & 3 in regular/snow street levels)
+      // Ground height (pavement is +0.14 on outer lanes 0 & 3 in regular/snow street levels; arched bridge deck on Jungle Race)
       const isPavement = !state.isMountain && (state.bikeLane === 0 || state.bikeLane === 3);
-      const groundY = getRoadHeight(state.bikeZ) + (isPavement ? 0.14 : 0.0);
+      const bridgeInfo = getJungleBridgeInfo(state.bikeX, state.bikeZ);
+      const groundY = getRoadHeight(state.bikeZ) + (isPavement ? 0.14 : 0.0) + bridgeInfo.height;
+      const effectiveSlope = bridgeInfo.onBridge ? bridgeInfo.slope : slope;
 
       if (state.bikeY > groundY || state.bikeVelY > 0) {
         state.bikeVelY -= 24.0 * dt;
@@ -5350,6 +7803,8 @@
 
       // Projected circular landing shadow directly on the road beneath the bike
       if (state.bikeShadow) {
+        const overGap = state.isCanyon && ((state.bikeZ < -419 && state.bikeZ > -490) || (state.bikeZ < -880 && state.bikeZ > -906));
+        state.bikeShadow.group.visible = !overGap;
         state.bikeShadow.group.position.set(state.bikeX, groundY + 0.06, state.bikeZ);
         state.bikeShadow.group.rotation.x = slope;
         const shScale = Math.max(0.55, 1.05 - airborneHeight * 0.085);
@@ -5362,13 +7817,16 @@
         }
       }
 
-      // Update bike & rider 3D transform + animations
+      // Update bike & rider 3D transform + animations (including steering yaw into lane changes!)
       if (state.bikeRig) {
         state.bikeRig.group.position.set(state.bikeX, state.bikeY, state.bikeZ);
         state.bikeRig.group.rotation.z = Math.max(-0.35, Math.min(0.35, -steerDelta * 0.16));
-        state.bikeRig.group.rotation.x = airborneHeight > 0.15
-          ? Math.max(-0.4, Math.min(0.45, state.bikeVelY * 0.04))
-          : slope;
+        const targetBikeYaw = Math.max(-0.36, Math.min(0.36, -steerDelta * 0.16));
+        state.bikeRig.group.rotation.y += (targetBikeYaw - state.bikeRig.group.rotation.y) * Math.min(1, dt * 14);
+        const targetBikePitch = airborneHeight > 0.15
+          ? Math.max(-0.42, Math.min(0.45, state.bikeVelY * 0.04))
+          : effectiveSlope;
+        state.bikeRig.group.rotation.x += (targetBikePitch - state.bikeRig.group.rotation.x) * Math.min(1, dt * 12);
 
         // Blink gently during brief invulnerability after crash
         state.bikeRig.group.visible = state.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
@@ -5380,6 +7838,45 @@
         const pedPhase = t * (isPedaling ? 13 : 6.5);
         state.bikeRig.rider.legL.rotation.x = Math.sin(pedPhase) * 0.55;
         state.bikeRig.rider.legR.rotation.x = -Math.sin(pedPhase) * 0.55;
+
+        // Animate the cute puppy peeking out of the backpack (and full body floating UP with wagging paws for 2.5s on the big canyon drop!)
+        if (state.bikeRig.backpackPup) {
+          const bp = state.bikeRig.backpackPup;
+          if (state.pupFloatT > 0) {
+            state.pupFloatT += dt;
+            if (state.pupFloatT >= 0.25 && state.pupFloatT <= 2.75) {
+              const u = (state.pupFloatT - 0.25) / 2.5; // Full 2.5-second zero-G float!
+              const arc = Math.sin(u * Math.PI);
+              bp.fullBody.visible = true;
+              bp.staticPaws.visible = false;
+              bp.group.position.set(0, 1.24 + arc * 1.15, -0.25 - arc * 0.22);
+              bp.head.position.y = 0;
+              bp.head.rotation.z = Math.sin(u * Math.PI * 5.0) * 0.28;
+              bp.tongue.rotation.x = 0.28 + Math.sin(t * 22) * 0.2;
+              bp.ears[0].rotation.z = -2.75 - arc * 0.75;
+              bp.ears[1].rotation.z =  2.75 + arc * 0.75;
+              bp.tailPivot.rotation.z = Math.sin(t * 28) * 0.75;
+              bp.legs.forEach((leg, li) => {
+                leg.rotation.x = Math.sin(t * 24 + li * 1.55) * 0.88;
+                leg.rotation.z = Math.cos(t * 18 + li) * 0.22;
+              });
+            } else if (state.pupFloatT > 2.75) {
+              state.pupFloatT = 0;
+              bp.fullBody.visible = false;
+              bp.staticPaws.visible = true;
+              bp.group.position.set(0, 1.24, -0.25);
+            }
+          } else {
+            bp.fullBody.visible = false;
+            bp.staticPaws.visible = true;
+            bp.group.position.set(0, 1.24, -0.25);
+            bp.head.position.y = Math.sin(t * 9.5) * 0.018;
+            bp.head.rotation.z = Math.sin(t * 4.5) * 0.12;
+            bp.tongue.rotation.x = 0.22 + Math.sin(t * 14) * 0.14;
+            bp.ears[0].rotation.z = -2.75 + Math.sin(t * 11) * 0.16;
+            bp.ears[1].rotation.z = 2.75 - Math.sin(t * 11) * 0.16;
+          }
+        }
       }
 
       // ---- RAMPS / DIRT JUMPS ----
@@ -5403,41 +7900,398 @@
             r.mat.emissiveIntensity = 0;
           }
         }
-        if (!r.used && Math.abs(state.bikeX - r.x) < 1.35 && Math.abs(state.bikeZ - r.z) < 2.2) {
+        if (!r.used && Math.abs(state.bikeX - r.x) < 1.55 && Math.abs(state.bikeZ - r.z) < 2.6) {
           r.used = true;
-          state.bikeVelY = r.isDirt ? 13.4 : 12.8;
-          state.bikeSpeed += r.isDirt ? 5.2 : 3.4;
-          state.fromRampJump = true;
-          state.landingGraceTimer = 0;
-          camShakeTimer = 0.22;
-          camShakeMag = 0.16;
-          spawnFxBurst(state.bikeX, state.bikeY + 0.4, state.bikeZ, r.isDirt ? [0xfef08a, 0xd97706, 0xf97316] : [0xfef08a, 0x38bdf8, 0x4ade80], 16, 5.6, 4.6, 0.6, 1.15);
-          audio.ramp();
-          triggerHaptic('medium');
-          showToast(r.isDirt ? '🦅 BIG AIR!' : '🚀 RAMP BOOST!', 1100);
+          if (r.isMegaCliff) {
+            state.cliffLaunched = true;
+            state.pupFloatT = 0.001;
+            state.bikeVelY = 18.5;
+            state.bikeSpeed = Math.max(state.bikeSpeed + 5.5, 30.0);
+            state.fromRampJump = true;
+            state.landingGraceTimer = 0;
+            camShakeTimer = 0.28;
+            camShakeMag = 0.22;
+            spawnFxBurst(state.bikeX, state.bikeY + 0.6, state.bikeZ, [0xfef08a, 0xf97316, 0xffffff], 24, 7.2, 6.0, 0.75, 1.35);
+            audio.ramp();
+            triggerHaptic('heavy');
+            showToast('🦅 MEGA CANYON JUMP! Soaring through the clouds!', 2400);
+          } else if (r.isRiverJump || r.isLagoonJump) {
+            state.riverLaunched = true;
+            state.bikeVelY = r.isLagoonJump ? 10.6 : 15.2;
+            state.bikeSpeed = Math.max(state.bikeSpeed + 4.8, 30.0);
+            state.fromRampJump = true;
+            state.landingGraceTimer = 0;
+            camShakeTimer = 0.24;
+            camShakeMag = 0.18;
+            spawnFxBurst(state.bikeX, state.bikeY + 0.5, state.bikeZ, r.isLagoonJump ? [0x2dd4bf, 0x4ade80, 0xfef08a, 0xffffff] : [0x38bdf8, 0xbae6fd, 0xfef08a, 0xffffff], 20, 6.5, 5.2, 0.68, 1.25);
+            audio.ramp();
+            triggerHaptic('medium');
+            showToast(r.isLagoonJump ? '🐊 BRIDGE AIR! Flying over the crocs!' : '🌊 RIVER CANYON JUMP! Soaring over the rapids!', 2000);
+          } else {
+            state.bikeVelY = r.isDirt ? 13.4 : 12.8;
+            state.bikeSpeed += r.isDirt ? 5.2 : 3.4;
+            state.fromRampJump = true;
+            state.landingGraceTimer = 0;
+            camShakeTimer = 0.22;
+            camShakeMag = 0.16;
+            spawnFxBurst(state.bikeX, state.bikeY + 0.4, state.bikeZ, r.isDirt ? [0xfef08a, 0xd97706, 0xf97316] : [0xfef08a, 0x38bdf8, 0x4ade80], 16, 5.6, 4.6, 0.6, 1.15);
+            audio.ramp();
+            triggerHaptic('medium');
+            showToast(r.isDirt ? '🦅 BIG AIR!' : '🚀 RAMP BOOST!', 1100);
+          }
         }
       }
 
-      // ---- APEX SPEED RINGS / BONUS STARS ----
-      for (let i = 0; i < state.apexRings.length; i++) {
-        const ar = state.apexRings[i];
-        if (ar.used) continue;
-        ar.star.rotation.y = t * 3.2 + i;
-        ar.group.scale.setScalar(1.0 + Math.sin(t * 5 + i) * 0.06);
-        if (
-          Math.abs(state.bikeX - ar.x) < 1.85 &&
-          Math.abs(state.bikeZ - ar.z) < 2.3 &&
-          Math.abs((state.bikeY + 0.9) - ar.y) < 2.1
-        ) {
-          ar.used = true;
-          ar.group.visible = false;
-          state.bikeSpeed += 2.6;
-          saveData.stars += 1;
-          persistSave();
-          spawnFxBurst(ar.x, ar.y, ar.z, [0xfef08a, 0xfacc15, 0x38bdf8, 0xffffff], 20, 6.0, 5.2, 0.7, 1.2);
-          audio.pickup();
-          triggerHaptic('medium');
-          showToast('⭐ Apex Boost Ring! +1 ⭐', 1200);
+      // Grand Canyon cliff launch safety net + river miss SPLASH respawn + soaring birds + flowing river!
+      if (state.isCanyon) {
+        if (!state.cliffLaunched && state.bikeZ <= -416) {
+          state.cliffLaunched = true;
+          state.pupFloatT = 0.001;
+          state.bikeVelY = 18.5;
+          state.bikeSpeed = Math.max(state.bikeSpeed + 5.5, 30.0);
+          state.fromRampJump = true;
+          audio.ramp();
+          showToast('🦅 MEGA CANYON JUMP! Soaring through the clouds!', 2400);
+        }
+        // If player misses the single river jump and lands in the river (-881 -> -905), SPLASH for an extra second & respawn slowed down on far side!
+        if (!state.riverLaunched && state.bikeZ <= -881 && state.bikeZ >= -905 && airborneHeight < 0.85) {
+          state.riverLaunched = true;
+          state.bikeZ = -909;
+          state.bikeY = getRoadHeight(-909);
+          state.bikeVelY = 0;
+          state.fromRampJump = false;
+          state.bikeSpeed = 2.0;
+          state.stunTimer = 2.05;
+          state.slowTimer = 2.25;
+          state.invulnTimer = 2.85;
+          camShakeTimer = 0.35;
+          camShakeMag = 0.32;
+          spawnFxBurst(state.bikeX, state.bikeY + 0.8, -893, [0x38bdf8, 0x0284c7, 0xbae6fd, 0xffffff], 28, 7.2, 6.4, 0.8, 1.35);
+          audio.splash();
+          triggerHaptic('heavy');
+          triggerSplashScreen();
+        }
+        if (state.crossRiverMat && state.crossRiverMat.map) {
+          state.crossRiverMat.map.offset.x -= dt * 0.9;
+        }
+        // Animate white-water chevrons smoothly following the curved river spline!
+        if (state.riverCurve) {
+          for (let i = 0; i < state.riverRipples.length; i++) {
+            const rp = state.riverRipples[i];
+            rp.u = (rp.u + rp.speed * dt) % 1;
+            const pt = state.riverCurve.getPointAt(rp.u);
+            const tan = state.riverCurve.getTangentAt(rp.u).normalize();
+            const nx = -tan.z;
+            const nz = tan.x;
+            rp.group.position.set(pt.x + nx * rp.lateral, pt.y + 0.14, pt.z + nz * rp.lateral);
+            rp.group.rotation.y = Math.atan2(-tan.z, tan.x);
+          }
+        }
+        if (state.fishermanBobber) {
+          state.fishermanBobber.group.position.y = state.fishermanBobber.baseY + Math.sin(t * 4.2) * 0.09;
+        }
+
+        // Animate soaring birds gliding underneath the cliff jump chasm
+        for (let i = 0; i < state.canyonBirds.length; i++) {
+          const b = state.canyonBirds[i];
+          b.x += b.dir * b.speed * dt;
+          if (b.x > 19) { b.x = 19; b.dir = -1; }
+          if (b.x < -19) { b.x = -19; b.dir = 1; }
+          const flap = Math.sin(t * 7.5 + b.phase) * 0.55;
+          b.wingL.rotation.z = flap;
+          b.wingR.rotation.z = -flap;
+          b.group.position.set(b.x, b.y + Math.sin(t * 2.2 + b.phase) * 0.9, b.z);
+          b.group.rotation.y = b.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
+      }
+
+      // ---- JUNGLE RACE ANIMATIONS: PARROTS, TEMPLE BOULDERS, MONKEYS, SNAPPING CROCS & WATERFALL ----
+      if (state.isJungle) {
+        // Animate colorful tropical parrots/toucans
+        for (let i = 0; i < state.canyonBirds.length; i++) {
+          const b = state.canyonBirds[i];
+          b.x += b.dir * b.speed * dt;
+          if (b.x > 19) { b.x = 19; b.dir = -1; }
+          if (b.x < -19) { b.x = -19; b.dir = 1; }
+          const flap = Math.sin(t * 9.0 + b.phase) * 0.58;
+          b.wingL.rotation.z = flap;
+          b.wingR.rotation.z = -flap;
+          b.group.position.set(b.x, b.y + Math.sin(t * 2.6 + b.phase) * 0.8, b.z);
+          b.group.rotation.y = b.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
+
+        // Rolling stone temple boulders: enter from the right (+17) and roll continuously off the left (-17) in a loop!
+        for (let i = 0; i < state.jungleBoulders.length; i++) {
+          const b = state.jungleBoulders[i];
+          b.x -= b.speed * dt;
+          if (b.x < -17.5) b.x = 17.5;
+          b.mesh.position.set(b.x, getRoadHeight(b.z) + 1.15, b.z);
+          b.mesh.rotation.z += b.speed * dt * 0.9;
+          if (airborneHeight < 2.0 && Math.abs(state.bikeX - b.x) < 1.35 && Math.abs(state.bikeZ - b.z) < 1.35) {
+            triggerCrash('🪨 Watch out for the rolling temple boulder!');
+          }
+        }
+
+        // Helper: check if a jungle lane ahead is blocked by a palm tree, ramp, or giant snake so animals walk AROUND them!
+        function isJungleLaneBlocked(laneIdx, zPos) {
+          for (let j = 0; j < state.trailTrees.length; j++) {
+            if (state.trailTrees[j].laneIdx === laneIdx && Math.abs(state.trailTrees[j].z - zPos) < 4.5) return true;
+          }
+          for (let j = 0; j < state.ramps.length; j++) {
+            if (state.ramps[j].laneIdx === laneIdx && Math.abs(state.ramps[j].z - zPos) < 5.5) return true;
+          }
+          for (let j = 0; j < state.jungleSnakes.length; j++) {
+            if (state.jungleSnakes[j].lanes.includes(laneIdx) && Math.abs(state.jungleSnakes[j].z - zPos) < 3.5) return true;
+          }
+          return false;
+        }
+
+        // Playful bounding jungle monkeys (bounce around any tree trunk instead of clipping through!)
+        for (let i = 0; i < state.jungleMonkeys.length; i++) {
+          const m = state.jungleMonkeys[i];
+          const nextMX = m.x + m.dir * m.speed * dt;
+          let hitTree = false;
+          for (let j = 0; j < state.trailTrees.length; j++) {
+            const tr = state.trailTrees[j];
+            if (Math.abs(tr.z - m.z) < 2.2 && Math.abs(tr.x - nextMX) < 1.55) { hitTree = true; break; }
+          }
+          if (nextMX > 8.2 || nextMX < -8.2 || hitTree) {
+            m.dir = -m.dir;
+          } else {
+            m.x = nextMX;
+          }
+          const hop = Math.abs(Math.sin(t * 7.5 + m.phase)) * 0.72;
+          m.group.position.set(m.x, getRoadHeight(m.z) + hop, m.z);
+          m.group.rotation.y = m.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          if (m.arms && m.legs) {
+            const mSwing = Math.sin(t * 14 + m.phase) * 0.85;
+            m.arms[0].rotation.x = mSwing;
+            m.arms[1].rotation.x = -mSwing;
+            m.legs[0].rotation.x = -mSwing * 0.9;
+            m.legs[1].rotation.x = mSwing * 0.9;
+          }
+          if (airborneHeight < 1.5 && Math.abs(state.bikeX - m.x) < 0.95 && Math.abs(state.bikeZ - m.z) < 0.95) {
+            triggerCrash('🐒 Cheeky monkey! Watch out!');
+          }
+        }
+
+        // Prowling Black Panthers running uphill (+Z) towards the player, weaving cleanly AROUND trees & obstacles!
+        for (let i = 0; i < state.junglePanthers.length; i++) {
+          const p = state.junglePanthers[i];
+          if (isJungleLaneBlocked(p.laneIdx, p.z + 5.5) || isJungleLaneBlocked(p.laneIdx, p.z + 2.5)) {
+            const cands = [p.laneIdx - 1, p.laneIdx + 1, p.laneIdx - 2, p.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], p.z + 2.5) && !isJungleLaneBlocked(cands[c], p.z + 6.5)) {
+                p.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          p.z += p.speed * dt;
+          if (p.z > -855 && p.z < -818) p.z = -818;
+          if (p.z > -18) {
+            p.z = -state.routeLength + 70;
+            p.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetPX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, p.laneIdx))];
+          const pDx = targetPX - p.x;
+          p.x += pDx * Math.min(1, dt * 4.5);
+          p.group.position.set(p.x, getRoadHeight(p.z) + Math.abs(Math.sin(t * 10 + p.phase)) * 0.12, p.z);
+          p.group.rotation.y = Math.max(-0.55, Math.min(0.55, pDx * 0.28));
+          p.group.rotation.x = getRoadSlope(p.z);
+          p.tail.rotation.z = Math.sin(t * 9 + p.phase) * 0.35;
+          p.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 11 + p.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.55;
+          });
+          if (airborneHeight < 1.6 && Math.abs(state.bikeX - p.x) < 1.25 && Math.abs(state.bikeZ - p.z) < 1.05) {
+            triggerCrash('🐆 Whoa! Watch out for the black panther!');
+          }
+        }
+
+        // Giant 2-Lane Jungle Python slithering continuously across the track (right to left in a loop!)
+        for (let i = 0; i < state.jungleSnakes.length; i++) {
+          const sn = state.jungleSnakes[i];
+          sn.x -= (sn.speed || 3.4) * dt;
+          if (sn.x < -14.5) sn.x = 14.5;
+          sn.group.position.x = sn.x;
+          // Keep active lane coverage updated for AI & animal avoidance
+          const coveredLanes = [];
+          for (let li = 0; li < activeLanes.length; li++) {
+            if (Math.abs(activeLanes[li] - sn.x) < sn.halfW + 0.5) coveredLanes.push(li);
+          }
+          sn.lanes = coveredLanes;
+          for (let k = 0; k < sn.segs.length; k++) {
+            const sg = sn.segs[k];
+            sg.mesh.position.z = Math.sin(t * 6.5 + sn.phase + k * 0.7) * 0.45;
+          }
+          sn.tongue.scale.x = 0.6 + Math.abs(Math.sin(t * 10 + sn.phase)) * 0.8;
+          if (airborneHeight < 1.15 && Math.abs(state.bikeX - sn.x) < sn.halfW && Math.abs(state.bikeZ - sn.z) < 0.95) {
+            triggerCrash('🐍 Sss! Watch out for the giant python!');
+          }
+        }
+
+        // Lumbering Jungle Elephants walking uphill (+Z) towards the player, steering cleanly AROUND trees & obstacles!
+        for (let i = 0; i < state.jungleElephants.length; i++) {
+          const el = state.jungleElephants[i];
+          if (isJungleLaneBlocked(el.laneIdx, el.z + 6.5) || isJungleLaneBlocked(el.laneIdx, el.z + 3.0)) {
+            const cands = [el.laneIdx - 1, el.laneIdx + 1, el.laneIdx - 2, el.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], el.z + 3.0) && !isJungleLaneBlocked(cands[c], el.z + 7.5)) {
+                el.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          el.z += el.speed * dt;
+          if (el.z > -855 && el.z < -818) el.z = -818;
+          if (el.z > -18) {
+            el.z = -state.routeLength + 90;
+            el.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetEX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, el.laneIdx))];
+          const elDx = targetEX - el.x;
+          el.x += elDx * Math.min(1, dt * 3.2);
+          el.group.position.set(el.x, getRoadHeight(el.z) + Math.abs(Math.sin(t * 4.4 + el.phase)) * 0.08, el.z);
+          el.group.rotation.y = Math.max(-0.48, Math.min(0.48, elDx * 0.24));
+          el.group.rotation.x = getRoadSlope(el.z);
+          el.trunk.rotation.x = 0.28 + Math.sin(t * 3.5 + el.phase) * 0.22;
+          el.earL.rotation.y = 0.4 + Math.sin(t * 4.8 + el.phase) * 0.25;
+          el.earR.rotation.y = -0.4 - Math.sin(t * 4.8 + el.phase) * 0.25;
+          el.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 4.4 + el.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
+          });
+          if (airborneHeight < 2.2 && Math.abs(state.bikeX - el.x) < 1.45 && Math.abs(state.bikeZ - el.z) < 1.2) {
+            triggerCrash('🐘 Trumpet! Dodge the jungle elephant!');
+          }
+        }
+
+        // Prowling Jungle Tiger in the final stretch before the temple finish line (weaving cleanly AROUND trees!)
+        for (let i = 0; i < state.jungleTigers.length; i++) {
+          const tg = state.jungleTigers[i];
+          if (isJungleLaneBlocked(tg.laneIdx, tg.z + 5.5) || isJungleLaneBlocked(tg.laneIdx, tg.z + 2.5)) {
+            const cands = [tg.laneIdx - 1, tg.laneIdx + 1, tg.laneIdx - 2, tg.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isJungleLaneBlocked(cands[c], tg.z + 2.5) && !isJungleLaneBlocked(cands[c], tg.z + 6.5)) {
+                tg.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          tg.z += tg.speed * dt;
+          if (tg.z > -935) {
+            tg.z = -1220;
+            tg.laneIdx = Math.floor(Math.random() * activeLanes.length);
+          }
+          const targetTX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, tg.laneIdx))];
+          const tgDx = targetTX - tg.x;
+          tg.x += tgDx * Math.min(1, dt * 4.2);
+          tg.group.position.set(tg.x, getRoadHeight(tg.z) + Math.abs(Math.sin(t * 9.5 + tg.phase)) * 0.11, tg.z);
+          tg.group.rotation.y = Math.max(-0.55, Math.min(0.55, tgDx * 0.28));
+          tg.group.rotation.x = getRoadSlope(tg.z);
+          tg.tail.rotation.z = Math.sin(t * 8.5 + tg.phase) * 0.35;
+          tg.legs.forEach((leg, li) => {
+            leg.rotation.x = Math.sin(t * 10.5 + tg.phase + (li % 2 === 0 ? 0 : Math.PI)) * 0.55;
+          });
+          if (airborneHeight < 1.6 && Math.abs(state.bikeX - tg.x) < 1.25 && Math.abs(state.bikeZ - tg.z) < 1.05) {
+            triggerCrash('🐯 Roar! Watch out for the jungle tiger!');
+          }
+        }
+
+        // Big Silverback Gorilla in the final straight: beats chest -> points at player -> slowly moves into player's lane (dodgeable!)
+        if (state.jungleGorilla) {
+          const gor = state.jungleGorilla;
+          const distToPlayer = state.bikeZ - gor.z; // Positive while player is approaching from +Z
+          const dxPlayer = state.bikeX - gor.x;
+          const baseY = getRoadHeight(gor.z);
+
+          if (distToPlayer > 0 && distToPlayer <= 72) {
+            if (!gor.warned) {
+              gor.warned = true;
+              showToast('🦍 Watch out! The Silverback Gorilla spotted you!', 2200);
+            }
+            // Turn head & body slightly toward the player
+            const aimYaw = Math.max(-0.55, Math.min(0.55, dxPlayer * 0.08));
+            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 6);
+            gor.head.rotation.y = aimYaw * 0.5;
+
+            // Point right arm straight forward at the player!
+            gor.pointFinger.visible = true;
+            gor.armR.rotation.x += (-1.52 - gor.armR.rotation.x) * Math.min(1, dt * 10);
+            gor.armR.rotation.z += (0.06 - gor.armR.rotation.z) * Math.min(1, dt * 10);
+
+            if (distToPlayer <= 44) {
+              // Slowly lumber sideways toward the player's lane (2.4 m/s — easily dodgeable if player switches lanes!)
+              const moveStep = Math.max(-2.4 * dt, Math.min(2.4 * dt, dxPlayer));
+              const nextGX = Math.max(-7.6, Math.min(7.6, gor.x + moveStep));
+              gor.x = nextGX;
+              const stomp = Math.sin(t * 9.5);
+              gor.group.position.set(gor.x, baseY + Math.abs(stomp) * 0.16, gor.z);
+              gor.legs[0].rotation.x = stomp * 0.52;
+              gor.legs[1].rotation.x = -stomp * 0.52;
+              gor.armL.rotation.x = -0.45 + stomp * 0.45;
+              gor.armL.rotation.z = -0.22;
+            } else {
+              // Pointing while giving a warning chest thump with left arm
+              const thump = Math.sin(t * 14);
+              gor.group.position.set(gor.x, baseY + Math.abs(thump) * 0.06, gor.z);
+              gor.armL.rotation.x = -1.05 + thump * 0.38;
+              gor.armL.rotation.z = -0.58;
+              gor.legs[0].rotation.x *= 0.85;
+              gor.legs[1].rotation.x *= 0.85;
+            }
+          } else {
+            // Far away (or already passed): Classic alternating chest-beating!
+            gor.pointFinger.visible = false;
+            const beat = Math.sin(t * 14.5);
+            gor.group.position.set(gor.x, baseY + Math.abs(beat) * 0.08, gor.z);
+            gor.group.rotation.y *= 0.92;
+            gor.head.rotation.y = Math.sin(t * 3.5) * 0.14;
+            gor.armL.rotation.x = -1.08 + beat * 0.42;
+            gor.armL.rotation.z = -0.58;
+            gor.armR.rotation.x = -1.08 - beat * 0.42;
+            gor.armR.rotation.z = 0.58;
+            gor.legs[0].rotation.x *= 0.85;
+            gor.legs[1].rotation.x *= 0.85;
+          }
+
+          if (airborneHeight < 2.2 && Math.abs(state.bikeX - gor.x) < 1.35 && Math.abs(state.bikeZ - gor.z) < 1.15) {
+            triggerCrash('🦍 Ooh-ooh! Dodge the Silverback Gorilla!');
+          }
+        }
+
+        // Snapping Crocodiles swimming in the lagoon + Croc Lagoon miss SPLASH respawn!
+        if (state.crossRiverMat && state.crossRiverMat.map) {
+          state.crossRiverMat.map.offset.x -= dt * 0.35;
+        }
+        for (let i = 0; i < state.jungleCrocs.length; i++) {
+          const cr = state.jungleCrocs[i];
+          cr.x += cr.dir * cr.speed * dt;
+          if (cr.x > 13) { cr.x = 13; cr.dir = -1; }
+          if (cr.x < -13) { cr.x = -13; cr.dir = 1; }
+          cr.group.position.set(cr.x, cr.y + Math.sin(t * 3.0 + cr.phase) * 0.08, cr.z);
+          cr.group.rotation.y = cr.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+          cr.jaw.rotation.x = -Math.max(0, Math.sin(t * 3.8 + cr.phase)) * 0.58;
+        }
+        // If player goes off the sides of the bridge into the Crocodile Lagoon (-825 -> -850), SPLASH & respawn slowed down on far bank!
+        if (!state.riverLaunched && state.bikeZ <= -825 && state.bikeZ >= -850 && Math.abs(state.bikeX) > 3.4 && airborneHeight < 0.85) {
+          state.riverLaunched = true;
+          state.bikeZ = -856;
+          state.bikeY = getRoadHeight(-856);
+          state.bikeVelY = 0;
+          state.fromRampJump = false;
+          state.bikeSpeed = 2.0;
+          state.stunTimer = 2.05;
+          state.slowTimer = 2.25;
+          state.invulnTimer = 2.85;
+          camShakeTimer = 0.35;
+          camShakeMag = 0.32;
+          spawnFxBurst(state.bikeX, state.bikeY + 0.8, -838, [0x2dd4bf, 0x0d9488, 0xccfbf1, 0xffffff], 28, 7.2, 6.4, 0.8, 1.35);
+          audio.splash();
+          triggerHaptic('heavy');
+          triggerSplashScreen();
         }
       }
 
@@ -5614,8 +8468,56 @@
 
         for (let i = 0; i < state.trailTrees.length; i++) {
           const tr = state.trailTrees[i];
-          if (airborneHeight < 2.2 && Math.abs(state.bikeX - tr.x) < 1.05 && Math.abs(state.bikeZ - tr.z) < 1.05) {
-            triggerCrash('🌲 Bonk! Dodge the pine trees!');
+          const hitH = tr.kind === 'rock' ? 1.35 : 2.2;
+          if (airborneHeight < hitH && Math.abs(state.bikeX - tr.x) < 1.05 && Math.abs(state.bikeZ - tr.z) < 1.05) {
+            triggerCrash(
+              tr.kind === 'cactus'
+                ? '🌵 Ouch! Dodge the cacti!'
+                : (tr.kind === 'rock' ? '🪨 Bump! Watch out for the boulders!' : (tr.kind === 'palm' ? '🌴 Bonk! Dodge the palm trees!' : '🌲 Bonk! Dodge the pine trees!'))
+            );
+          }
+        }
+
+        // ---- FALLEN TREES (MOUNTAIN RACE — steer around or jump over!) ----
+        for (let i = 0; i < state.fallenLogs.length; i++) {
+          const lg = state.fallenLogs[i];
+          if (airborneHeight < 1.15 && Math.abs(state.bikeX - lg.x) < lg.halfW && Math.abs(state.bikeZ - lg.z) < 0.85) {
+            triggerCrash('🪵 Watch out for the fallen tree!');
+          }
+        }
+
+        // ---- GRIZZLY BEAR WALKING UPHILL TOWARDS THE PLAYER ON MOUNTAIN RACE ----
+        if (state.trailBear) {
+          const br = state.trailBear;
+          // Sidestep around trees or ramps while lumbering uphill (+Z) towards the player
+          if (isTrailLaneBlocked(br.laneIdx, br.z + 4.5)) {
+            const cands = [br.laneIdx - 1, br.laneIdx + 1, br.laneIdx - 2, br.laneIdx + 2]
+              .filter(l => l >= 0 && l < activeLanes.length);
+            for (let c = 0; c < cands.length; c++) {
+              if (!isTrailLaneBlocked(cands[c], br.z) && !isTrailLaneBlocked(cands[c], br.z + 4.5)) {
+                br.laneIdx = cands[c];
+                break;
+              }
+            }
+          }
+          const targetBrX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, br.laneIdx))];
+          br.x += (targetBrX - br.x) * Math.min(1, dt * 3.0);
+          br.z += br.speed * dt;
+          if (br.z > -14) br.z = -state.routeLength + 50;
+          const brY = getRoadHeight(br.z);
+          br.group.position.set(br.x, brY + Math.abs(Math.sin(t * 5.2)) * 0.08, br.z);
+          br.group.rotation.y = 0; // Facing uphill (+Z) toward the player
+          br.group.rotation.x = getRoadSlope(br.z);
+          br.head.rotation.y = Math.sin(t * 2.5) * 0.16;
+          br.legs.forEach((leg, idx) => {
+            leg.rotation.x = Math.sin(t * 5.2 + (idx % 2 === 0 ? 0 : Math.PI)) * 0.45;
+          });
+          if (!br.warned && state.bikeZ < br.z + 75 && state.bikeZ > br.z) {
+            br.warned = true;
+            showToast('🐻 Watch out! Grizzly bear walking up the trail ahead!', 2200);
+          }
+          if (airborneHeight < 1.85 && Math.abs(state.bikeX - br.x) < 1.35 && Math.abs(state.bikeZ - br.z) < 1.15) {
+            triggerCrash('🐻 Watch out for the grizzly bear!');
           }
         }
 
@@ -5626,7 +8528,7 @@
           const lookFarZ = hk.z + 8.0;
           if (isTrailLaneBlocked(hk.laneIdx, lookMidZ) || isTrailLaneBlocked(hk.laneIdx, lookFarZ)) {
             const cands = [hk.laneIdx - 1, hk.laneIdx + 1, hk.laneIdx - 2, hk.laneIdx + 2]
-              .filter(l => l >= 0 && l <= 3);
+              .filter(l => l >= 0 && l < activeLanes.length);
             for (let c = 0; c < cands.length; c++) {
               if (!isTrailLaneBlocked(cands[c], hk.z) && !isTrailLaneBlocked(cands[c], lookMidZ) && !isTrailLaneBlocked(cands[c], lookFarZ)) {
                 hk.laneIdx = cands[c];
@@ -5634,7 +8536,7 @@
               }
             }
           }
-          const targetHkX = LANES[hk.laneIdx];
+          const targetHkX = activeLanes[Math.max(0, Math.min(activeLanes.length - 1, hk.laneIdx))];
           const dxLane = targetHkX - hk.x;
           const maxStep = 1.35 * dt;
           let targetRotY = 0;
@@ -5660,6 +8562,210 @@
           if (airborneHeight < 1.4 && Math.abs(state.bikeX - hk.x) < 0.92 && Math.abs(state.bikeZ - hk.z) < 1.05) {
             triggerCrash('🥾 Excuse me! Dodge the trekkers!');
           }
+        }
+
+        // ---- 3 AI MOUNTAIN RACE COMPETITORS (smooth downhill & lane changes) ----
+        if (state.isMountainRace && state.aiRacers.length > 0) {
+          function isAiLaneBlocked(laneIdx, zPos, lookAhead) {
+            for (let j = 0; j < state.trailTrees.length; j++) {
+              const tr = state.trailTrees[j];
+              if (tr.laneIdx === laneIdx && tr.z < zPos + 1.2 && tr.z > zPos - lookAhead) return true;
+            }
+            for (let j = 0; j < state.hikers.length; j++) {
+              const hk = state.hikers[j];
+              if (hk.laneIdx === laneIdx && hk.z < zPos + 1.2 && hk.z > zPos - (lookAhead * 0.85)) return true;
+            }
+            for (let j = 0; j < state.fallenLogs.length; j++) {
+              const lg = state.fallenLogs[j];
+              if (lg.lanes.includes(laneIdx) && lg.z < zPos + 1.5 && lg.z > zPos - lookAhead) return true;
+            }
+            for (let j = 0; j < state.jungleSnakes.length; j++) {
+              const sn = state.jungleSnakes[j];
+              if (sn.lanes.includes(laneIdx) && sn.z < zPos + 1.5 && sn.z > zPos - lookAhead) return true;
+            }
+            if (state.trailBear) {
+              const br = state.trailBear;
+              if (br.z < zPos + 1.5 && br.z > zPos - lookAhead && Math.abs(activeLanes[laneIdx] - br.x) < 2.2) return true;
+            }
+            return false;
+          }
+
+          let aheadCount = 0;
+          for (let i = 0; i < state.aiRacers.length; i++) {
+            const ai = state.aiRacers[i];
+            if (!ai.finished) {
+              ai.laneCooldown = Math.max(0, (ai.laneCooldown || 0) - dt);
+              ai.stunTimer = Math.max(0, (ai.stunTimer || 0) - dt);
+              ai.invulnTimer = Math.max(0, (ai.invulnTimer || 0) - dt);
+
+              // Guide AI racers cleanly onto the river jump ramp / Jungle wooden bridge!
+              if (state.isCanyon && !ai.airborne && ai.z < -830 && ai.z > -876 && ai.laneIdx !== state.riverJumpLane && ai.laneCooldown <= 0) {
+                ai.laneIdx += Math.sign(state.riverJumpLane - ai.laneIdx);
+                ai.laneCooldown = 0.45;
+              }
+              const onJungleBridgeApproach = state.isJungle && ai.z < -755 && ai.z > -855;
+              if (onJungleBridgeApproach && !ai.airborne && (ai.laneIdx < 2 || ai.laneIdx > 3) && ai.laneCooldown <= 0) {
+                ai.laneIdx += ai.laneIdx < 2 ? 1 : -1;
+                ai.laneCooldown = 0.22;
+              }
+
+              // Look ahead for obstacles (only change lanes when grounded, not stunned, and not crossing the Jungle bridge!)
+              const lookDist = ai.difficulty === 'expert' ? 19.5 : 14.5;
+              if (!onJungleBridgeApproach && !ai.airborne && ai.stunTimer <= 0 && ai.laneCooldown <= 0 && isAiLaneBlocked(ai.laneIdx, ai.z, lookDist)) {
+                const cands = [ai.laneIdx - 1, ai.laneIdx + 1, ai.laneIdx - 2, ai.laneIdx + 2]
+                  .filter(l => l >= 0 && l < activeLanes.length);
+                for (let c = 0; c < cands.length; c++) {
+                  if (!isAiLaneBlocked(cands[c], ai.z, lookDist)) {
+                    ai.laneIdx = cands[c];
+                    ai.laneCooldown = 0.7;
+                    break;
+                  }
+                }
+              }
+
+              // Organic pace calibrated to finish around targetTime (42s Expert, 45.6s & 49.5s Mediums)
+              const paceWave = 1.0 + Math.sin(t * 0.9 + ai.phase) * 0.035;
+              const targetSpd = ai.stunTimer > 0 ? 3.5 : (ai.baseSpeed * paceWave);
+              ai.speed += (targetSpd - ai.speed) * Math.min(1, dt * 3.5);
+              ai.z -= ai.speed * dt;
+
+              // Dirt ramp jumps for AI racers (including Mega Canyon Cliff Jump!)
+              for (let rIdx = 0; rIdx < state.ramps.length; rIdx++) {
+                const r = state.ramps[rIdx];
+                if (!ai.usedRamps.has(rIdx) && Math.abs(ai.x - r.x) < 1.55 && Math.abs(ai.z - r.z) < 2.6) {
+                  ai.usedRamps.add(rIdx);
+                  if (r.isMegaCliff) {
+                    ai.velY = 18.5;
+                    ai.speed = Math.max(ai.speed, 30.0);
+                    ai.airborne = true;
+                  } else if (r.isRiverJump || r.isLagoonJump) {
+                    ai.riverJumped = true;
+                    ai.velY = r.isLagoonJump ? 10.6 : 15.2;
+                    ai.speed = Math.max(ai.speed, 30.0);
+                    ai.airborne = true;
+                  } else {
+                    ai.velY = 12.6;
+                    ai.airborne = true;
+                  }
+                }
+              }
+              if (state.isCanyon && !ai.cliffJumped && ai.z <= -416) {
+                ai.cliffJumped = true;
+                ai.velY = 18.5;
+                ai.speed = Math.max(ai.speed, 30.0);
+                ai.airborne = true;
+              }
+              if (state.isCanyon && !ai.riverJumped && ai.z <= -881 && ai.z >= -905 && !ai.airborne) {
+                ai.riverJumped = true;
+                ai.z = -909;
+                ai.y = getRoadHeight(-909);
+                ai.velY = 0;
+                ai.speed = 2.5;
+                ai.stunTimer = 1.0;
+                ai.invulnTimer = 1.8;
+              }
+              if (state.isJungle && !ai.riverJumped && ai.z <= -825 && ai.z >= -850 && Math.abs(ai.x) > 3.4 && !ai.airborne) {
+                ai.riverJumped = true;
+                ai.z = -856;
+                ai.y = getRoadHeight(-856);
+                ai.velY = 0;
+                ai.speed = 2.5;
+                ai.stunTimer = 1.6;
+                ai.invulnTimer = 2.2;
+              }
+
+              // Slower, buttery-smooth lane transitions
+              const aiTargetX = activeLanes[ai.laneIdx];
+              const aiDx = aiTargetX - ai.x;
+              const maxLatStep = 4.2 * dt;
+              const latStep = Math.max(-maxLatStep, Math.min(maxLatStep, aiDx * Math.min(1, dt * 3.8)));
+              ai.x += latStep;
+
+              // Smooth ground hugging (including arched Jungle bridge deck, zero downhill micro-bouncing!)
+              const aiBridgeInfo = getJungleBridgeInfo(ai.x, ai.z);
+              const aiGroundY = getRoadHeight(ai.z) + aiBridgeInfo.height;
+              if (ai.airborne) {
+                ai.velY -= 24.0 * dt;
+                ai.y += ai.velY * dt;
+                if (ai.y <= aiGroundY) {
+                  ai.y = aiGroundY;
+                  ai.velY = 0;
+                  ai.airborne = false;
+                }
+              } else {
+                ai.y = aiGroundY;
+                ai.velY = 0;
+              }
+
+              // AI crash detection against pine trees, fallen logs, trekkers, and bear!
+              const aiAirH = Math.max(0, ai.y - aiGroundY);
+              if (ai.invulnTimer <= 0) {
+                let aiHit = false;
+                if (aiAirH < 2.0) {
+                  for (let j = 0; j < state.trailTrees.length; j++) {
+                    const tr = state.trailTrees[j];
+                    if (Math.abs(ai.x - tr.x) < 0.95 && Math.abs(ai.z - tr.z) < 0.95) { aiHit = true; break; }
+                  }
+                }
+                if (!aiHit && aiAirH < 1.15) {
+                  for (let j = 0; j < state.fallenLogs.length; j++) {
+                    const lg = state.fallenLogs[j];
+                    if (Math.abs(ai.x - lg.x) < lg.halfW && Math.abs(ai.z - lg.z) < 0.85) { aiHit = true; break; }
+                  }
+                }
+                if (!aiHit && aiAirH < 1.35) {
+                  for (let j = 0; j < state.hikers.length; j++) {
+                    const hk = state.hikers[j];
+                    if (Math.abs(ai.x - hk.x) < 0.9 && Math.abs(ai.z - hk.z) < 0.95) { aiHit = true; break; }
+                  }
+                }
+                if (!aiHit && state.trailBear && aiAirH < 1.8) {
+                  const br = state.trailBear;
+                  if (Math.abs(ai.x - br.x) < 1.3 && Math.abs(ai.z - br.z) < 1.1) aiHit = true;
+                }
+                if (aiHit) {
+                  ai.stunTimer = 0.85;
+                  ai.invulnTimer = 1.7;
+                  ai.speed = 4.0;
+                  if (Math.abs(state.bikeZ - ai.z) < 60) {
+                    spawnFxBurst(ai.x, ai.y + 1.0, ai.z, [0xfef08a, 0xf97316, 0xffffff], 10, 4.5, 4.2, 0.5, 1.0);
+                  }
+                }
+              }
+
+              const aiSlope = aiBridgeInfo.onBridge ? aiBridgeInfo.slope : getRoadSlope(ai.z);
+              const targetRotZ = Math.max(-0.24, Math.min(0.24, -aiDx * 0.085));
+              const targetRotY = Math.max(-0.34, Math.min(0.34, -aiDx * 0.14));
+              const targetRotX = ai.airborne
+                ? Math.max(-0.35, Math.min(0.38, ai.velY * 0.035))
+                : aiSlope;
+              ai.rotZ += (targetRotZ - ai.rotZ) * Math.min(1, dt * 7);
+              ai.rotY += (targetRotY - (ai.rotY || 0)) * Math.min(1, dt * 10);
+              ai.rotX += (targetRotX - ai.rotX) * Math.min(1, dt * 8);
+
+              ai.rig.group.position.set(ai.x, ai.y, ai.z);
+              ai.rig.group.rotation.z = ai.rotZ;
+              ai.rig.group.rotation.y = ai.rotY;
+              ai.rig.group.rotation.x = ai.rotX;
+              ai.rig.group.visible = ai.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
+
+              const wSpin = ai.speed * dt * 2.5;
+              ai.rig.bike.frontWheel.rotation.x -= wSpin;
+              ai.rig.bike.backWheel.rotation.x -= wSpin;
+              const pPh = t * 12 + ai.phase;
+              ai.rig.rider.legL.rotation.x = Math.sin(pPh) * 0.55;
+              ai.rig.rider.legR.rotation.x = -Math.sin(pPh) * 0.55;
+
+              if (ai.z <= -state.routeLength) {
+                ai.finished = true;
+                ai.finishTime = state.elapsedTime;
+              }
+            }
+            if (ai.finished || ai.z < state.bikeZ) aheadCount++;
+          }
+          const place = aheadCount + 1;
+          const placeStr = place === 1 ? '🥇 1st/4' : (place === 2 ? '🥈 2nd/4' : (place === 3 ? '🥉 3rd/4' : '🏁 4th/4'));
+          ui.hudLevel.textContent = placeStr;
         }
       }
 
@@ -5687,8 +8793,7 @@
         hudSpeedEl.classList.toggle('fast', kmh >= 34);
       }
       if (speedLinesEl) {
-        const lineAlpha = Math.max(0, Math.min(0.65, (state.bikeSpeed - 12.5) / 14));
-        speedLinesEl.style.opacity = lineAlpha.toFixed(2);
+        speedLinesEl.style.opacity = '0';
       }
 
       // ---- CAMERA, DYNAMIC SPEED FOV, SHAKE, LIGHTING & SKY FOLLOW ----
@@ -5754,6 +8859,38 @@
         for (let i = 0; i < state.schoolFriends.length; i++) {
           const fr = state.schoolFriends[i];
           fr.char.group.position.y = fr.baseY + Math.abs(Math.sin(t * 6 + fr.phase)) * 0.4;
+          fr.char.armL.rotation.z = -2.35 + Math.sin(t * 9.5 + fr.phase) * 0.4;
+          fr.char.armR.rotation.z = 2.35 - Math.sin(t * 9.5 + fr.phase) * 0.4;
+        }
+        // Animate 3D Mountain Race Podium riders & cute puppy running around the podium!
+        if (state.podiumScene) {
+          const ps = state.podiumScene;
+          for (let i = 0; i < ps.riders.length; i++) {
+            const pr = ps.riders[i];
+            const cheerHop = Math.abs(Math.sin(t * 5.6 + pr.phase)) * (pr.isPlayer ? 0.28 : 0.16);
+            pr.char.group.position.y = pr.baseY + cheerHop;
+            pr.char.armL.rotation.z = -2.45 + Math.sin(t * 10 + pr.phase) * 0.35;
+            pr.char.armR.rotation.z = 2.45 - Math.sin(t * 10 + pr.phase) * 0.35;
+          }
+          if (ps.puppy) {
+            const angle = t * 1.9;
+            const rx = 4.2;
+            const rz = 2.55;
+            const px = Math.cos(angle) * rx;
+            const pz = Math.sin(angle) * rz;
+            const tx = -Math.sin(angle) * rx;
+            const tz = Math.cos(angle) * rz;
+            ps.puppy.group.position.set(px, 0.05 + Math.abs(Math.sin(t * 15)) * 0.16, pz);
+            ps.puppy.group.rotation.y = Math.atan2(tx, tz);
+            ps.puppy.tailPivot.rotation.z = Math.sin(t * 22) * 0.6;
+            ps.puppy.legs.forEach((leg, idx) => {
+              leg.rotation.x = Math.sin(t * 18 + (idx % 2 === 0 ? 0 : Math.PI)) * 0.6;
+            });
+          }
+          camera.position.x = ps.centerX + Math.sin(t * 0.35) * 3.4;
+          camera.position.y = ps.centerY + 4.6;
+          camera.position.z = ps.centerZ + 11.6;
+          camera.lookAt(ps.centerX, ps.centerY + 3.65, ps.centerZ);
         }
         if (state.fireworksActive) {
           state.fireworkSpawnTimer -= dt;

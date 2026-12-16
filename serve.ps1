@@ -18,6 +18,8 @@ $MimeTypes = @{
   '.jpg'  = 'image/jpeg'
   '.ico'  = 'image/x-icon'
   '.mp3'  = 'audio/mpeg'
+  '.glb'  = 'model/gltf-binary'
+  '.gltf' = 'model/gltf+json'
 }
 
 try {

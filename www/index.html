@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/GLTFLoader.js"></script>
 </head>
 <body>
   <div id="game-container"></div>
@@ -37,7 +38,6 @@
     </div>
 
     <div id="house-tasks">
-      <div class="task-chip" data-task="uniform">👕 Uniform</div>
       <div class="task-chip" data-task="teeth">🪥 Teeth</div>
       <div class="task-chip" data-task="bag">🎒 Bag</div>
       <div class="task-chip" data-task="breakfast">🥣 Breakfast</div>
@@ -87,7 +87,59 @@
         <button class="btn btn-shop home-sub-btn" id="btn-open-shop">🛍️ Shop</button>
         <button class="btn btn-hof home-sub-btn" id="btn-open-hof">🏆 Hall of Fame</button>
       </div>
-      <div class="home-tip">🏠 Grab all 4 morning items · 🚲 Steer &amp; hold PEDAL to beat the bell!</div>
+      <div class="home-tip">🏠 Grab all 3 morning items · 🚲 Steer &amp; hold PEDAL to beat the bell!</div>
+    </div>
+  </div>
+
+  <!-- ==================== CHARACTER SELECT OVERLAY ==================== -->
+  <div id="character-overlay" class="overlay menu-bg hidden">
+    <div class="card char-card-wrap">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:24px;">🎒 Choose Your Character</h2>
+        <div class="star-pill">⭐ <span id="char-stars">50</span></div>
+      </div>
+      <p class="subtitle" style="margin-top:-6px;">Pick who you want to play as — the other 3 will race &amp; cheer you on!</p>
+      <div class="char-select-grid" id="char-select-grid"></div>
+      <button class="btn btn-success" style="width:100%;font-size:17px;" id="btn-char-continue">▶ Level Select</button>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-char">← Back to Home</button>
+    </div>
+  </div>
+
+  <!-- ==================== PICK MODE OVERLAY ==================== -->
+  <div id="difficulty-overlay" class="overlay menu-bg hidden">
+    <div class="card">
+      <div class="menu-top-row">
+        <h2 style="margin:0;font-size:24px;">🎯 Select Mode</h2>
+        <div class="star-pill">⭐ <span id="diff-stars">50</span></div>
+      </div>
+      <p class="subtitle" style="margin-top:-6px;">Choose your mode to see the levels!</p>
+      <div class="diff-list">
+        <button class="diff-btn diff-easy" id="btn-diff-easy">
+          <div class="diff-thumb"><img src="./art/diff-easy.jpg" alt="Easy School Run" /></div>
+          <div class="diff-info">
+            <div class="diff-title">☀️ Easy School Run</div>
+            <div class="diff-sub">Levels 1–5 · Sunny neighbourhood runs</div>
+          </div>
+          <div class="diff-arrow">›</div>
+        </button>
+        <button class="diff-btn diff-hard" id="btn-diff-hard">
+          <div class="diff-thumb"><img src="./art/diff-hard.jpg" alt="Late School Run" /></div>
+          <div class="diff-info">
+            <div class="diff-title">❄️ Late School Run</div>
+            <div class="diff-sub">Levels 6–10 · Busy traffic &amp; winter snow</div>
+          </div>
+          <div class="diff-arrow">›</div>
+        </button>
+        <button class="diff-btn diff-race" id="btn-diff-race">
+          <div class="diff-thumb"><img src="./art/diff-race.jpg" alt="Race" /></div>
+          <div class="diff-info">
+            <div class="diff-title">🏁 Race</div>
+            <div class="diff-sub">Mountain, Grand Canyon &amp; Jungle tracks</div>
+          </div>
+          <div class="diff-arrow">›</div>
+        </button>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-diff">← Change Character</button>
     </div>
   </div>
 
@@ -95,12 +147,12 @@
   <div id="levels-overlay" class="overlay menu-bg hidden">
     <div class="card">
       <div class="menu-top-row">
-        <h2 style="margin:0;font-size:24px;">🗺️ Select Level</h2>
+        <h2 style="margin:0;font-size:24px;" id="levels-title">🗺️ Select Level</h2>
         <div class="star-pill">⭐ <span id="levels-stars">50</span></div>
       </div>
       <p class="subtitle" style="margin-top:-6px;">Select a level to start your School Run!</p>
       <div class="level-list" id="level-list"></div>
-      <button class="btn btn-secondary" style="width:100%;" id="btn-close-levels">← Back to Home</button>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-levels">← Back to Mode</button>
     </div>
   </div>
 
@@ -140,7 +192,7 @@
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:22px;">⚙️ Settings &amp; Privacy</h2>
-        <div class="star-pill" style="font-size:12px;">v8 · Offline</div>
+        <div class="star-pill" style="font-size:12px;">v10 · Offline</div>
       </div>
       <div class="privacy-box">
         <strong>Privacy Notice:</strong> School Run! is a completely offline game. It collects <strong>zero personal data</strong>, uses no third-party analytics or ads, and stores your stars, gear, and Hall of Fame times strictly on your own device.

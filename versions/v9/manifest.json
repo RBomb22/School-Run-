@@ -1,0 +1,18 @@
+{
+  "name": "School Run!",
+  "short_name": "School Run!",
+  "description": "Get ready in the house, hop on your bike, and beat the school bell across sunny streets, snowy hills, and the epic mountain downhill!",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
