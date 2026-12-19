@@ -19,6 +19,8 @@
       joystickZone: document.getElementById('joystick-zone'),
       joystickKnob: document.getElementById('joystick-knob'),
       houseHint: document.getElementById('house-hint'),
+      houseFingerHint: document.getElementById('house-finger-hint'),
+      roadFingerHint: document.getElementById('road-finger-hint'),
       streetControls: document.getElementById('street-controls'),
       btnLeft: document.getElementById('btn-left'),
       btnRight: document.getElementById('btn-right'),
@@ -58,7 +60,8 @@
       resStars: document.getElementById('res-stars'),
       btnResRetry: document.getElementById('btn-res-retry'),
       btnResNext: document.getElementById('btn-res-next'),
-      btnResMenu: document.getElementById('btn-res-menu')
+      btnResMenu: document.getElementById('btn-res-menu'),
+      btnResShop: document.getElementById('btn-res-shop')
     };
 
     const LEVELS = [
@@ -96,7 +99,8 @@
         stunDuration: 0.75,
         rewardStars: 2,
         isSnow: false,
-        isMountain: false
+        isMountain: false,
+        requiresPrevLevel: 1
       },
       {
         id: 3,
@@ -114,7 +118,8 @@
         stunDuration: 0.85,
         rewardStars: 3,
         isSnow: false,
-        isMountain: false
+        isMountain: false,
+        requiresPrevLevel: 2
       },
       {
         id: 4,
@@ -132,7 +137,8 @@
         stunDuration: 0.9,
         rewardStars: 4,
         isSnow: false,
-        isMountain: false
+        isMountain: false,
+        requiresPrevLevel: 3
       },
       {
         id: 5,
@@ -150,7 +156,8 @@
         stunDuration: 0.95,
         rewardStars: 5,
         isSnow: false,
-        isMountain: false
+        isMountain: false,
+        requiresPrevLevel: 4
       },
       {
         id: 6,
@@ -169,8 +176,7 @@
         stunDuration: 0.85,
         rewardStars: 8,
         isSnow: true,
-        isMountain: false,
-        requiresBike: 'snow_bike'
+        isMountain: false
       },
       {
         id: 7,
@@ -190,7 +196,7 @@
         rewardStars: 9,
         isSnow: true,
         isMountain: false,
-        requiresBike: 'snow_bike'
+        requiresPrevLevel: 6
       },
       {
         id: 8,
@@ -210,7 +216,7 @@
         rewardStars: 10,
         isSnow: true,
         isMountain: false,
-        requiresBike: 'snow_bike'
+        requiresPrevLevel: 7
       },
       {
         id: 9,
@@ -230,7 +236,7 @@
         rewardStars: 11,
         isSnow: true,
         isMountain: false,
-        requiresBike: 'snow_bike'
+        requiresPrevLevel: 8
       },
       {
         id: 10,
@@ -250,7 +256,7 @@
         rewardStars: 12,
         isSnow: true,
         isMountain: false,
-        requiresBike: 'snow_bike'
+        requiresPrevLevel: 9
       },
       {
         id: 11,
@@ -267,8 +273,7 @@
         rewardStars: 12,
         isSnow: false,
         isMountain: true,
-        isMountainRace: false,
-        requiresBike: 'mountain_pro'
+        isMountainRace: false
       },
       {
         id: 12,
@@ -285,7 +290,8 @@
         rewardStars: 12,
         isSnow: false,
         isMountain: true,
-        isMountainRace: true
+        isMountainRace: true,
+        requiresPrevLevel: 11
       },
       {
         id: 13,
@@ -304,7 +310,7 @@
         isMountain: true,
         isMountainRace: true,
         isCanyon: true,
-        requiresBike: 'mountain_pro'
+        requiresPrevLevel: 11
       },
       {
         id: 14,
@@ -324,14 +330,15 @@
         isMountainRace: true,
         isCanyon: false,
         isJungle: true,
+        hiddenInSelection: true,
         requiresBike: 'mountain_pro'
       }
     ];
 
     const BIKE_CATALOG = [
-      { id: 'red_cruiser', name: 'Silver Cruiser', color: 0x94a3b8, accent: 0x475569, speedMult: 1.30, stat: 'Base Speed ⚡', cost: 0 },
-      { id: 'snow_bike', name: 'Snow Bike', color: 0x38bdf8, accent: 0xf8fafc, speedMult: 1.365, stat: '+5% · Unlocks ❄️ Winter', cost: 15, isSnowBike: true },
-      { id: 'mountain_pro', name: 'Mountain Bike', color: 0x16a34a, accent: 0xf97316, speedMult: 1.70, stat: '+30% · Unlocks 🏔️ Track', cost: 50, isMountain: true }
+      { id: 'red_cruiser', name: 'Road Bike', color: 0x94a3b8, accent: 0x475569, speedMult: 1.30, stat: 'Base Speed ⚡', cost: 0 },
+      { id: 'snow_bike', name: 'Racing Bike', color: 0x38bdf8, accent: 0xf8fafc, speedMult: 1.43, stat: '+10% Speed ⚡', cost: 15, isSnowBike: true },
+      { id: 'mountain_pro', name: 'Mountain Bike', color: 0x16a34a, accent: 0xf97316, speedMult: 1.70, stat: '+30% Speed ⚡', cost: 50, isMountain: true }
     ];
 
     const HAIR_CATALOG = [
@@ -981,7 +988,7 @@
     }
 
     // ---- DROP-IN .GLB 3D MODEL MANAGER (add model names here as you drop .glb files into www/models/) ----
-    const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, puppy: true, backpack: true, helmet: true, 'road-bike': true, Gorilla: true, monkey: true, 'pyramid ruins': true, house1: true, house2: true, house3: true, house_new: true };
+    const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, jungletree1: true, puppy: true, backpack: true, helmet: true, 'road-bike': true, Gorilla: true, monkey: true, toothbrush: true, bowl: true, 'pyramid ruins': true, house1: true, house2: true, house3: true, house_new: true };
     const sharedLawnTexCache = {};
     function getSharedLawnTexture(rx, ry, anisotropy = 4) {
       const key = `${rx}x${ry}`;
@@ -1078,7 +1085,7 @@
       const center = new THREE.Vector3();
       box.getSize(size);
       box.getCenter(center);
-      const isTree = (modelName === 'tree2' || modelName === 'evergreen');
+      const isTree = (modelName === 'tree2' || modelName === 'evergreen' || modelName === 'jungletree1');
       // Normalize materials ONCE on the cached source scene so every clone shares the exact same GPU material & texture!
       root.traverse(obj => {
         if (obj.isMesh) {
@@ -3068,6 +3075,7 @@
 
     function isLevelLocked(lv) {
       if (!lv) return false;
+      if (lv.requiresPrevLevel && !saveData.clearedLevels.includes(lv.requiresPrevLevel)) return true;
       if (lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike)) return true;
       if (lv.requiresTimeTrialUnder) {
         const bestTT = saveData.bestTimes ? saveData.bestTimes[11] : undefined;
@@ -5855,14 +5863,30 @@
 
       addTask('teeth', 3.4, -4.15, 0x22c55e, () => {
         const g = new THREE.Group();
-        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.68, 10), makeGlossyMat(0x06b6d4, 0.25));
+        const redHandleMat = makeGlossyMat(0xef4444, 0.22, 0.12);
+        const gripMat = makeMat(0xf8fafc, 0.72, 0.04);
+        const bristleMat = makeMat(0xffffff, 0.55);
+        const tailCap = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), redHandleMat);
+        tailCap.position.set(0.18, -0.26, 0);
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.056, 0.54, 12), redHandleMat);
         handle.rotation.z = 0.55;
-        const bristles = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.09), makeMat(0xffffff, 0.7));
-        bristles.position.set(-0.22, 0.26, 0); bristles.rotation.z = 0.55;
-        const paste = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), makeGlossyMat(0x34d399, 0.2));
-        paste.scale.set(1.3, 0.7, 0.8);
-        paste.position.set(-0.26, 0.32, 0);
-        g.add(handle, bristles, paste);
+        const gripBand = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.057, 0.18, 12), gripMat);
+        gripBand.position.set(0.07, -0.10, 0);
+        gripBand.rotation.z = 0.55;
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.044, 0.24, 10), redHandleMat);
+        neck.position.set(-0.18, 0.24, 0);
+        neck.rotation.z = 0.42;
+        const headPad = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.11), redHandleMat);
+        headPad.position.set(-0.27, 0.35, 0);
+        headPad.rotation.z = 0.42;
+        const bristles = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.11, 0.095), bristleMat);
+        bristles.position.set(-0.30, 0.41, 0);
+        bristles.rotation.z = 0.42;
+        const paste = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), makeGlossyMat(0x22c55e, 0.18));
+        paste.scale.set(1.45, 0.72, 0.85);
+        paste.position.set(-0.33, 0.47, 0);
+        g.add(tailCap, handle, gripBand, neck, headPad, bristles, paste);
+        tryAttachGlb(g, 'toothbrush', 0.92, 0, -0.45);
         return g;
       });
 
@@ -5885,6 +5909,7 @@
         const spoon = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), makeGlossyMat(0xcbd5e1, 0.2, 0.8));
         spoon.position.set(0.14, 0.14, 0); spoon.rotation.z = -0.5;
         g.add(b, milk, spoon);
+        tryAttachGlb(g, 'bowl', 0.46, 0, -0.22);
         return g;
       });
 
@@ -7829,49 +7854,24 @@
         }
         state._createPalmTree3D = createPalmTree3D;
 
-        // Helper: Towering broad-canopy rainforest tree with high branches & layered dark-green foliage!
-        function createJungleCanopyTree3D(seed) {
+        // Helper: Jungle tree using sculpted tree2.glb!
+        function createJungleCanopyTree3D(seed, targetHeight = 7.2) {
           const g = new THREE.Group();
-          const h = 9.5 + (seed % 5) * 2.2;
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.82, h, 7), darkTrunkMat);
-          trunk.position.y = h * 0.5;
+          const h = targetHeight;
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.55, h * 0.72, 7), darkTrunkMat);
+          trunk.position.y = h * 0.36;
           g.add(trunk);
           const cMat1 = canopyMats[seed % canopyMats.length];
-          const cMat2 = canopyMats[(seed + 1) % canopyMats.length];
-
-          // 3-4 sturdy dark-wood branches sprouting up high (well above the rider) into the canopy
-          const branchCount = 3 + (seed % 2);
-          for (let b = 0; b < branchCount; b++) {
-            const ang = (b / branchCount) * Math.PI * 2 + (seed * 0.6);
-            const bLen = 2.4 + ((seed + b) % 3) * 0.65;
-            const bBaseY = h * (0.64 + (b % 3) * 0.08);
-            const bGrp = new THREE.Group();
-            bGrp.position.set(0, bBaseY, 0);
-            bGrp.rotation.y = ang;
-            const bMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.28, bLen, 6), darkTrunkMat);
-            bMesh.rotation.z = -0.78;
-            bMesh.position.set(bLen * 0.36, bLen * 0.34, 0);
-            bGrp.add(bMesh);
-            // Leafy sub-cluster perched at the tip of the high branch
-            const subLeaf = new THREE.Mesh(new THREE.IcosahedronGeometry(1.55 + (b % 2) * 0.35, 1), b % 2 === 0 ? cMat2 : cMat1);
-            subLeaf.scale.set(1.25, 0.72, 1.18);
-            subLeaf.position.set(bLen * 0.72, bLen * 0.72, 0);
-            bGrp.add(subLeaf);
-            g.add(bGrp);
-          }
-
-          const crown1 = new THREE.Mesh(new THREE.IcosahedronGeometry(3.8 + (seed % 3) * 0.8, 1), cMat1);
-          crown1.scale.set(1.35, 0.68, 1.25);
-          crown1.position.y = h + 0.6;
-          const crown2 = new THREE.Mesh(new THREE.IcosahedronGeometry(2.8 + (seed % 2) * 0.6, 1), cMat2);
-          crown2.scale.set(1.25, 0.65, 1.2);
-          crown2.position.set((seed % 2 === 0 ? 1.8 : -1.8), h - 0.8, 1.1);
-          g.add(crown1, crown2);
+          const crown1 = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.28, 1), cMat1);
+          crown1.scale.set(1.2, 0.72, 1.15);
+          crown1.position.y = h * 0.78;
+          g.add(crown1);
+          tryAttachGlb(g, 'tree2', h, (seed * 1.37) % (Math.PI * 2), -0.06);
           return g;
         }
         state._createJungleCanopyTree3D = createJungleCanopyTree3D;
 
-        // MULTI-LAYERED RAINFOREST WALLS ALONG THE 1260m TRACK (40% fewer side trees + distance-culled for 60 FPS!)
+        // MULTI-LAYERED RAINFOREST WALLS ALONG THE 1260m TRACK (distance-culled for 60 FPS!)
         for (let jz = 16; jz >= finishZ - 24; jz -= 12.5) {
           if (jz <= -822 && jz >= -854) continue; // Keep Crocodile Lagoon open!
           const jy = getRoadHeight(jz);
@@ -7879,22 +7879,20 @@
 
           [-1, 1].forEach((side, sIdx) => {
             const s = seed + sIdx * 13;
-            // Layer 1: Dark-emerald palms & broad-canopy rainforest trees right along the trail!
-            const nearDist = halfW + 3.2 + (s % 4) * 1.4;
+            // Layer 1: Sculpted jungletree1.glb rainforest trees along the trail edges
+            const nearDist = halfW + 3.4 + (s % 4) * 1.4;
             const nearRise = ((nearDist - halfW) / 115) * 20.0;
-            const nearTree = (s % 3 === 0) ? createPalmTree3D(s, true) : createJungleCanopyTree3D(s);
-            nearTree.scale.setScalar(0.95 + (s % 3) * 0.2);
-            nearTree.position.set(side * nearDist, jy + nearRise - 0.3, jz - (s % 4));
+            const nearTree = createJungleCanopyTree3D(s, 6.6 + (s % 4) * 0.72);
+            nearTree.position.set(side * nearDist, jy + nearRise - 0.55, jz - (s % 4));
             streetGroup.add(nearTree);
             if (state.cullableTrees) state.cullableTrees.push(nearTree);
 
             // Layer 2: Deep background rainforest wall (every other row)
             if (seed % 2 === 0) {
-              const farDist = halfW + 11.5 + (s % 5) * 2.8;
+              const farDist = halfW + 11.8 + (s % 5) * 2.8;
               const farRise = ((farDist - halfW) / 115) * 20.0;
-              const farTree = createJungleCanopyTree3D(s + 5);
-              farTree.scale.setScalar(1.35 + (s % 3) * 0.28);
-              farTree.position.set(side * farDist, jy + farRise - 0.5, jz - 3);
+              const farTree = createJungleCanopyTree3D(s + 5, 8.2 + (s % 4) * 0.9);
+              farTree.position.set(side * farDist, jy + farRise - 0.75, jz - 3);
               streetGroup.add(farTree);
               if (state.cullableTrees) state.cullableTrees.push(farTree);
             }
@@ -8014,15 +8012,15 @@
         const stoneMat = makeStylizedMat(0x6b7280, 0.9, 0.04);
         const mossStoneMat = makeStylizedMat(0x166534, 0.9, 0.02);
 
-        // 4 DISTINCT JUNGLE MONKEYS: 1 boxing, 1 jumping, 1 diving into another lane, & 1 fleeing up the track!
+        // 4 JUNGLE MONKEYS TOGETHER: clustered in a stationary dancing troupe!
         const monkeyFur = makeStylizedMat(0x7c2d12, 0.84, 0.02);
         const monkeyFace = makeStylizedMat(0xfed7aa, 0.82, 0.02);
         const mEyeMat = makeMat(0x0f172a, 0.2);
         const monkeySpecs = [
-          { role: 'boxing',  z: -242, laneIdx: 1, targetLane: 1 },
-          { role: 'jumping', z: -298, laneIdx: 4, targetLane: 4 },
-          { role: 'diving',  z: -502, laneIdx: 0, targetLane: 2 },
-          { role: 'fleeing', z: -558, laneIdx: 3, targetLane: 3 }
+          { role: 'dancing', z: -310.0, x: -7.2 },
+          { role: 'dancing', z: -313.5, x: -5.8 },
+          { role: 'dancing', z: -311.5, x: -4.4 },
+          { role: 'dancing', z: -314.8, x: -4.9 }
         ];
         monkeySpecs.forEach((ms, mi) => {
           const mg = new THREE.Group();
@@ -8074,9 +8072,9 @@
           mg.add(mBody, mHead, mSnout, mTail);
           mg.scale.setScalar(1.24);
 
-          const mx = activeLanes[ms.laneIdx];
+          const mx = typeof ms.x === 'number' ? ms.x : activeLanes[ms.laneIdx || 0];
           mg.position.set(mx, getRoadHeight(ms.z), ms.z);
-          mg.rotation.y = ms.role === 'fleeing' ? Math.PI : 0;
+          mg.rotation.y = 0;
           streetGroup.add(mg);
           const mEntry = {
             group: mg,
@@ -8086,8 +8084,8 @@
             x: mx,
             z: ms.z,
             startX: mx,
-            targetX: activeLanes[ms.targetLane],
-            laneIdx: ms.laneIdx,
+            targetX: mx,
+            laneIdx: ms.laneIdx || 0,
             diveT: 0,
             fleeing: false,
             phase: mi * 1.4,
@@ -8109,7 +8107,7 @@
               const center = new THREE.Vector3();
               box.getSize(size);
               box.getCenter(center);
-              const scale = 1.25 / Math.max(0.001, size.y);
+              const scale = 1.28 / Math.max(0.001, size.y);
               mModel.scale.setScalar(scale);
               mModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
               normalizeCharacterGlbMaterials(mModel);
@@ -8118,40 +8116,18 @@
               mg.add(mModel);
               if (gltf.animations && gltf.animations.length > 0) {
                 const mixer = new THREE.AnimationMixer(mModel);
-                const pickClip = re => gltf.animations.find(a => re.test(a.name)) || gltf.animations[0];
-                const makeAction = rawClip => {
-                  const clip = rawClip.clone();
-                  clip.tracks.forEach(tr => {
-                    if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
-                      const v = tr.values, bx = v[0], bz = v[2];
-                      for (let k = 0; k < v.length; k += 3) { v[k] = bx; v[k + 2] = bz; }
-                    }
-                  });
-                  return mixer.clipAction(clip);
-                };
-                const actions = {
-                  idle: makeAction(pickClip(/dance|idle/i)),
-                  box: makeAction(pickClip(/box|punch|fight|hit|angry/i)),
-                  jump: makeAction(pickClip(/jump|leap/i)),
-                  dive: makeAction(pickClip(/dive|roll|dash/i)),
-                  flee: makeAction(pickClip(/run|flee|walk/i))
-                };
-                actions.dive.setLoop(THREE.LoopOnce, 1);
-                actions.dive.clampWhenFinished = true;
-                const initKey = ms.role === 'boxing' ? 'box'
-                  : (ms.role === 'jumping' ? 'jump' : 'idle');
-                actions[initKey].time = (mi * 0.35) % Math.max(0.4, actions[initKey].getClip().duration || 1);
-                actions[initKey].play();
+                const rawDance = gltf.animations.find(a => /dance|idle/i.test(a.name)) || gltf.animations[0];
+                const clip = rawDance.clone();
+                clip.tracks.forEach(tr => {
+                  if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                    const v = tr.values, bx = v[0], bz = v[2];
+                    for (let k = 0; k < v.length; k += 3) { v[k] = bx; v[k + 2] = bz; }
+                  }
+                });
+                const act = mixer.clipAction(clip);
+                act.time = (mi * 0.42) % Math.max(0.4, clip.duration || 1);
+                act.play();
                 mEntry.glbMixer = mixer;
-                mEntry.glbCurAnim = initKey;
-                mEntry.setGlbAnim = (nextKey, fade = 0.16) => {
-                  if (!actions[nextKey] || mEntry.glbCurAnim === nextKey) return;
-                  const prev = actions[mEntry.glbCurAnim];
-                  const next = actions[nextKey];
-                  next.reset().fadeIn(fade).play();
-                  if (prev) prev.fadeOut(fade);
-                  mEntry.glbCurAnim = nextKey;
-                };
               }
             });
           }
@@ -8388,7 +8364,7 @@
           });
 
           gg.add(gTorso, gChest, gSilverBack, gHead, gArmL, gArmR);
-          gg.scale.setScalar(1.42);
+          gg.scale.setScalar(1.85);
 
           const gz = -1110;
           const gx = activeLanes[2];
@@ -8426,7 +8402,7 @@
               const center = new THREE.Vector3();
               box.getSize(size);
               box.getCenter(center);
-              const scale = 2.65 / Math.max(0.001, size.y);
+              const scale = 3.55 / Math.max(0.001, size.y);
               gModel.scale.setScalar(scale);
               gModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
               normalizeCharacterGlbMaterials(gModel);
@@ -8650,16 +8626,15 @@
               streetGroup.add(boulder);
               if (state.cullableTrees) state.cullableTrees.push(boulder);
             }
-          } else if (isJungle && state._createPalmTree3D) {
-            // Reduced side palms by 40% & distance-culled for silky-smooth Jungle Race performance!
+          } else if (isJungle && state._createJungleCanopyTree3D) {
+            // Reduced side jungle trees by 40% & distance-culled for silky-smooth Jungle Race performance!
             if (seed % 5 >= 2) {
-              const distOut = halfW + 3.0 + (seed % 5) * 2.4;
+              const distOut = halfW + 3.2 + (seed % 5) * 2.4;
               const bankRise = ((distOut - halfW) / 110) * 17.0;
-              const palm = state._createPalmTree3D(seed, false);
-              palm.scale.setScalar(1.1 + (seed % 3) * 0.25);
-              palm.position.set(side * distOut, y + bankRise - 0.15, z - (seed % 5));
-              streetGroup.add(palm);
-              if (state.cullableTrees) state.cullableTrees.push(palm);
+              const jTree = state._createJungleCanopyTree3D(seed, 7.4 + (seed % 3) * 0.9);
+              jTree.position.set(side * distOut, y + bankRise - 0.55, z - (seed % 5));
+              streetGroup.add(jTree);
+              if (state.cullableTrees) state.cullableTrees.push(jTree);
             }
           } else {
             const distOut = halfW + 3.3 + (seed % 6) * 2.1;
@@ -8888,12 +8863,10 @@
           streetGroup.add(obsObj);
           if (state.cullableTrees) state.cullableTrees.push(obsObj);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: isRock ? 'rock' : 'cactus' });
-        } else if (isJungle && state._createPalmTree3D) {
+        } else if (isJungle && state._createJungleCanopyTree3D) {
           const seed = i + Math.floor(Math.random() * 25);
-          const useCanopy = state._createJungleCanopyTree3D && (Math.random() < 0.55);
-          const treeObj = useCanopy ? state._createJungleCanopyTree3D(seed) : state._createPalmTree3D(seed, true);
-          treeObj.scale.setScalar(0.95 + Math.random() * 0.25);
-          treeObj.position.set(tx, ty - 0.04, tz);
+          const treeObj = state._createJungleCanopyTree3D(seed, 4.7 + (seed % 3) * 0.5);
+          treeObj.position.set(tx, ty - 0.08, tz);
           streetGroup.add(treeObj);
           if (state.cullableTrees) state.cullableTrees.push(treeObj);
           state.trailTrees.push({ x: tx, z: tz, laneIdx, kind: 'palm' });
@@ -9154,10 +9127,7 @@
             if (Math.abs(bx) < 12.5 && bz > finishZ - 26) continue;
             // Keep the sculpted pyramid ruins footprint clear of clipping trees
             if (Math.abs(bx) < 21.5 && bz <= finishZ - 22 && bz >= finishZ - 62) continue;
-            const bTree = (bi % 3 === 0)
-              ? state._createPalmTree3D(bi + 41, true)
-              : state._createJungleCanopyTree3D(bi + 19);
-            bTree.scale.setScalar(1.05 + (bi % 4) * 0.22);
+            const bTree = state._createJungleCanopyTree3D(bi + 19, 7.4 + (bi % 4) * 0.9);
             bTree.position.set(bx, finishY - 0.3, bz);
             streetGroup.add(bTree);
           }
@@ -9562,6 +9532,7 @@
 
     function shiftBikeLane(delta) {
       if (state.mode !== 'street' || state.stunTimer > 0) return;
+      hideFingerHints('road');
       const maxLane = getActiveLanes().length - 1;
       state.bikeLane = Math.max(0, Math.min(maxLane, state.bikeLane + delta));
     }
@@ -9569,6 +9540,7 @@
     ui.joystickZone.addEventListener('pointerdown', e => {
       e.stopPropagation();
       audio.unlock();
+      hideFingerHints('house');
       joy.active = true;
       joy.pointerId = e.pointerId;
       ui.joystickZone.setPointerCapture(e.pointerId);
@@ -9612,6 +9584,7 @@
     const houseFloorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     const houseHitPt = new THREE.Vector3();
     function setHouseWalkTargetFromPointer(clientX, clientY) {
+      hideFingerHints('house');
       const rect = renderer.domElement.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const ndc = new THREE.Vector2(
@@ -9799,11 +9772,12 @@
           selectedDifficulty === 'easy' ? (lv.id >= 1 && lv.id <= 5)
           : selectedDifficulty === 'hard' ? (lv.id >= 6 && lv.id <= 10)
           : !!lv.isMountain;
-        if (!inBucket) return;
+        if (!inBucket || lv.hiddenInSelection) return;
 
         const cleared = saveData.clearedLevels.includes(lv.id);
         const isLocked = isLevelLocked(lv);
-        const needsBike = !!(lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike));
+        const needsPrev = !!(lv.requiresPrevLevel && !saveData.clearedLevels.includes(lv.requiresPrevLevel));
+        const needsBike = !needsPrev && !!(lv.requiresBike && !saveData.ownedBikes.includes(lv.requiresBike));
         const btn = document.createElement('button');
         btn.className =
           'level-btn' +
@@ -9818,12 +9792,16 @@
           ? (saveData.raceBestMedal === 1 ? '🥇' : (saveData.raceBestMedal === 2 ? '🥈' : '🥉'))
           : '';
         const reqBike = lv.requiresBike ? BIKE_CATALOG.find(b => b.id === lv.requiresBike) : null;
-        const lockSub = needsBike && reqBike
-          ? `Buy ${reqBike.name} (${reqBike.cost}⭐)`
-          : `Beat ${lv.requiresTimeTrialUnder}s in Time Trial`;
-        const lockDesc = needsBike && reqBike
-          ? `Unlock by buying the ${reqBike.name} in the Shop!`
-          : `Finish Mountain Time Trial under ${lv.requiresTimeTrialUnder}s to unlock!`;
+        const lockSub = needsPrev
+          ? (lv.requiresPrevLevel === 11 ? 'Complete Time Trial' : `Complete Lv ${lv.requiresPrevLevel}`)
+          : (needsBike && reqBike
+            ? `Buy ${reqBike.name} (${reqBike.cost}⭐)`
+            : `Beat ${lv.requiresTimeTrialUnder}s in Time Trial`);
+        const lockDesc = needsPrev
+          ? `Complete Level ${lv.requiresPrevLevel} to unlock!`
+          : (needsBike && reqBike
+            ? `Unlock by buying the ${reqBike.name} in the Shop!`
+            : `Finish Mountain Time Trial under ${lv.requiresTimeTrialUnder}s to unlock!`);
         const rightHtml = isLocked
           ? `<div class="level-reward">🔒 Locked</div><div class="level-time" style="color:#fde047;">${lockSub}</div>`
           : lv.isMountain
@@ -9836,7 +9814,6 @@
               <span>${prefix}${lv.name}</span>
               ${cleared && !isLocked ? '<span style="color:#4ade80;">✓</span>' : ''}
             </div>
-            <div class="level-desc">${isLocked ? lockDesc : lv.desc}</div>
           </div>
           <div class="level-right">${rightHtml}</div>
         `;
@@ -9844,7 +9821,9 @@
           audio.unlock();
           if (isLocked) {
             audio.crash();
-            if (needsBike) {
+            if (needsPrev) {
+              showToast(`Complete Level ${lv.requiresPrevLevel} first!`, 2200);
+            } else if (needsBike) {
               currentShopTab = 'bikes';
               renderShop();
               ui.shopOverlay.classList.remove('hidden');
@@ -9862,6 +9841,7 @@
     function renderHallOfFame() {
       ui.hofList.innerHTML = '';
       LEVELS.forEach(lv => {
+        if (lv.hiddenInSelection) return;
         const best = saveData.bestTimes ? saveData.bestTimes[lv.id] : undefined;
         const hasRec = typeof best === 'number' && isFinite(best);
         const row = document.createElement('div');
@@ -9903,7 +9883,7 @@
     function renderShop() {
       ui.shopStars.textContent = saveData.stars;
       ui.tabBikes.className = 'btn ' + (currentShopTab === 'bikes' ? 'btn-primary' : 'btn-secondary');
-      ui.tabHair.className = 'btn ' + (currentShopTab === 'hair' ? 'btn-primary' : 'btn-secondary');
+      if (ui.tabHair) ui.tabHair.className = 'btn ' + (currentShopTab === 'hair' ? 'btn-primary' : 'btn-secondary');
       ui.tabBags.className = 'btn ' + (currentShopTab === 'bags' ? 'btn-primary' : 'btn-secondary');
       ui.tabHelmets.className = 'btn ' + (currentShopTab === 'helmets' ? 'btn-primary' : 'btn-secondary');
       ui.shopGrid.innerHTML = '';
@@ -9969,7 +9949,7 @@
             renderMenuLevels();
             renderShop();
             if (item.isMountain) {
-              showToast('🏔️ Mountain Bike Bought! 1260m Mountain Track Unlocked!', 2600);
+              showToast('🏔️ Mountain Bike Bought! +30% Speed!', 2400);
             }
           } else {
             audio.crash();
@@ -9977,6 +9957,33 @@
         });
         ui.shopGrid.appendChild(card);
       });
+    }
+
+    let houseFingerTimer = null;
+    let roadFingerTimer = null;
+    function hideFingerHints(which = 'both') {
+      if (which === 'both' || which === 'house') {
+        if (houseFingerTimer) { clearTimeout(houseFingerTimer); houseFingerTimer = null; }
+        if (ui.houseFingerHint) ui.houseFingerHint.classList.add('hidden');
+      }
+      if (which === 'both' || which === 'road') {
+        if (roadFingerTimer) { clearTimeout(roadFingerTimer); roadFingerTimer = null; }
+        if (ui.roadFingerHint) ui.roadFingerHint.classList.add('hidden');
+      }
+    }
+    function showHouseFingerHint() {
+      hideFingerHints('both');
+      if (ui.houseFingerHint) {
+        ui.houseFingerHint.classList.remove('hidden');
+        houseFingerTimer = setTimeout(() => hideFingerHints('house'), 7500);
+      }
+    }
+    function showRoadFingerHint() {
+      hideFingerHints('both');
+      if (ui.roadFingerHint) {
+        ui.roadFingerHint.classList.remove('hidden');
+        roadFingerTimer = setTimeout(() => hideFingerHints('road'), 6500);
+      }
     }
 
     function stopCelebrationEffects() {
@@ -9988,6 +9995,7 @@
 
     function startLevel(idx) {
       stopCelebrationEffects();
+      hideFingerHints('both');
       resetAllInputState();
       if (splashOverlayTimer) { clearTimeout(splashOverlayTimer); splashOverlayTimer = null; }
       if (splashOverlayEl) splashOverlayEl.classList.remove('active');
@@ -10064,7 +10072,7 @@
         audio.startMusic('mountain');
         showToast(
           cfg.isJungle
-            ? '🌴 Jungle Race! Dodge panthers, giant snakes, elephants, monkeys & crocs!'
+            ? '🌴 Jungle Race! Dodge dancing monkeys, giant angry gorilla & crocs!'
             : (cfg.isCanyon
               ? '🏜️ Grand Canyon Race! Dodge cacti & rocks — mega cliff jump ahead!'
               : (cfg.isMountainRace
@@ -10106,6 +10114,9 @@
         return;
       }
 
+      if (cfg.id === 1 && !cfg.isMountain) {
+        showHouseFingerHint();
+      }
       audio.startMusic('house');
       if (state.puppyStolenKind) {
         const stolenWord = state.puppyStolenKind === 'shoe' ? 'shoe' : 'backpack';
@@ -10130,6 +10141,9 @@
       ui.streetProgWrap.classList.remove('hidden');
       ui.streetControls.classList.remove('hidden');
 
+      if (cfg.id === 1 && !cfg.isMountain) {
+        showRoadFingerHint();
+      }
       audio.doorOpen();
       audio.startMusic('road');
       showToast(cfg.isSnow ? '❄️ Watch out for Snow Ploughs & Snowmen!' : '🚲 Pedal & Swipe to Sunnyvale School!', 2200);
@@ -10220,6 +10234,7 @@
     }
 
     function finishLevel(won) {
+      hideFingerHints('both');
       resetAllInputState();
       state.mode = 'result';
       state.lastRunWon = !!won;
@@ -10237,8 +10252,7 @@
       let unlockedRaceNow = false;
 
       if (won) {
-        const prevTTBest = saveData.bestTimes ? saveData.bestTimes[11] : undefined;
-        const hadRaceUnlocked = typeof prevTTBest === 'number' && prevTTBest < 50;
+        const hadRaceUnlocked = saveData.clearedLevels.includes(11);
 
         if (cfg.isMountainRace) {
           // Build final race standings (player + 3 AI competitors)
@@ -10289,7 +10303,7 @@
           saveData.bestTimes[cfg.id] = Number(elapsedSec.toFixed(1));
           isNewRecord = true;
         }
-        if (cfg.id === 11 && !hadRaceUnlocked && elapsedSec < 50) {
+        if (cfg.id === 11 && !hadRaceUnlocked) {
           unlockedRaceNow = true;
         }
         persistSave();
@@ -10316,17 +10330,15 @@
         } else if (cfg.isMountain) {
           ui.resultEmoji.textContent = unlockedRaceNow ? '🏁' : (isNewRecord ? '🎆' : '🏔️');
           ui.resultTitle.textContent = unlockedRaceNow
-            ? 'Mountain Race Unlocked!'
+            ? 'Races Unlocked!'
             : (isNewRecord ? 'New Time Trial Record!' : 'Mountain Time Trial Complete!');
           ui.resultMsg.textContent = unlockedRaceNow
-            ? 'You beat 50 seconds and unlocked the 6-lane Mountain Race!'
-            : (elapsedSec < 50
-              ? 'Blazing fast under 50s! Try the Mountain Race next!'
-              : 'Great ride! Finish under 50s to unlock the Mountain Race!');
+            ? 'Mountain Race & Grand Canyon Race are now unlocked!'
+            : 'Great ride! Try Mountain Race or Grand Canyon Race next!';
         } else {
           ui.resultEmoji.textContent = isNewRecord ? '🎆' : '🏆';
           ui.resultTitle.textContent = 'Made It On Time!';
-          ui.resultMsg.textContent = 'Your friends cheered as you arrived at Sunnyvale School!';
+          ui.resultMsg.textContent = '';
         }
 
         if (isNewRecord || unlockedRaceNow || (cfg.isMountainRace && racePlace <= 3)) {
@@ -10339,12 +10351,17 @@
           spawnFireworkBurst(5, baseY + 13.0, baseZ - 5);
           spawnFireworkBurst(0, baseY + 14.5, baseZ - 3);
         }
+        if (ui.btnResShop) ui.btnResShop.classList.add('hidden');
       } else {
         audio.lose();
 
+        const hasMountainBike = saveData.ownedBikes && saveData.ownedBikes.includes('mountain_pro');
         ui.resultEmoji.textContent = '⏰';
         ui.resultTitle.textContent = 'The School Bell Rang!';
-        ui.resultMsg.textContent = 'So close! Try again to beat the bell.';
+        ui.resultMsg.textContent = hasMountainBike
+          ? 'So close! Try again to beat the bell.'
+          : 'So close! Try a faster bike from the Shop to beat the bell.';
+        if (ui.btnResShop) ui.btnResShop.classList.toggle('hidden', !!hasMountainBike);
         triggerHaptic('warning');
       }
 
@@ -10371,9 +10388,10 @@
       const nextIdx = state.levelIndex + 1;
       const nextLv = LEVELS[nextIdx];
       const nextLocked = nextLv && isLevelLocked(nextLv);
-      const showNext = won && !!nextLv && !nextLocked;
+      const showNext = won && !!nextLv && !nextLv.hiddenInSelection && !nextLocked;
       ui.btnResNext.classList.toggle('hidden', !showNext);
 
+      ui.resultMsg.classList.toggle('hidden', !ui.resultMsg.textContent);
       ui.resultOverlay.classList.remove('hidden');
       renderMenuLevels();
     }
@@ -10475,6 +10493,7 @@
 
     function returnToMenu() {
       stopCelebrationEffects();
+      hideFingerHints('both');
       resetAllInputState();
       state.podiumScene = null;
       state.mode = 'menu';
@@ -10519,17 +10538,32 @@
       ui.shopOverlay.classList.add('hidden');
       renderMenuLevels();
       if (state.mode === 'result') {
+        ui.resultOverlay.classList.remove('hidden');
         const nextIdx = state.levelIndex + 1;
         const nextLv = LEVELS[nextIdx];
         const nextLocked = nextLv && isLevelLocked(nextLv);
-        ui.btnResNext.classList.toggle('hidden', !(state.lastRunWon && !!nextLv && !nextLocked));
+        ui.btnResNext.classList.toggle('hidden', !(state.lastRunWon && !!nextLv && !nextLv.hiddenInSelection && !nextLocked));
+        if (!state.lastRunWon && ui.btnResShop) {
+          const hasMtb = saveData.ownedBikes && saveData.ownedBikes.includes('mountain_pro');
+          ui.btnResShop.classList.toggle('hidden', !!hasMtb);
+          ui.resultMsg.textContent = hasMtb
+            ? 'So close! Try again to beat the bell.'
+            : 'So close! Try a faster bike from the Shop to beat the bell.';
+        }
       }
     });
 
     ui.tabBikes.addEventListener('click', () => { currentShopTab = 'bikes'; renderShop(); });
-    ui.tabHair.addEventListener('click', () => { currentShopTab = 'hair'; renderShop(); });
+    if (ui.tabHair) ui.tabHair.addEventListener('click', () => { currentShopTab = 'hair'; renderShop(); });
     ui.tabBags.addEventListener('click', () => { currentShopTab = 'bags'; renderShop(); });
     ui.tabHelmets.addEventListener('click', () => { currentShopTab = 'helmets'; renderShop(); });
+
+    bindTapButton(ui.btnResShop, () => {
+      currentShopTab = 'bikes';
+      renderShop();
+      ui.resultOverlay.classList.add('hidden');
+      ui.shopOverlay.classList.remove('hidden');
+    });
 
     bindTapButton(ui.btnMusicToggle, toggleMusicSetting);
     bindTapButton(ui.btnPauseMusic, toggleMusicSetting);
@@ -10566,7 +10600,6 @@
             <img src="${ch.portrait}" alt="${ch.name}" />
           </div>
           <div class="char-name">${ch.name}</div>
-          ${selected ? '<div class="char-badge">✓ Playing as ' + ch.name + '</div>' : ''}
         `;
         btn.addEventListener('click', () => {
           audio.unlock();
@@ -11155,7 +11188,7 @@
 
     function triggerCrash(msg) {
       const cfg = LEVELS[state.levelIndex];
-      if (state.invulnTimer > 0 || state.landingGraceTimer > 0) return;
+      if (state.invulnTimer > 0) return;
       state.stunTimer = cfg.stunDuration || 0.85;
       state.invulnTimer = state.stunTimer + 0.85;
       state.bikeSpeed = state.isMountain ? 4.0 : 2.2;
@@ -11236,7 +11269,7 @@
           if (state.fromRampJump) {
             state.fromRampJump = false;
             state.landingGraceTimer = 0.45;
-            state.roofBounceWindow = 0.50;
+            state.roofBounceWindow = 0;
             spawnFxBurst(state.bikeX, groundY + 0.35, state.bikeZ, [0xfef08a, 0xfacc15, 0xffffff], 14, 4.4, 3.6, 0.48, 1.0);
           }
         }
@@ -11578,92 +11611,29 @@
           return false;
         }
 
-        // 4 DISTINCT JUNGLE MONKEYS: 1 boxing, 1 jumping, 1 diving into another lane, & 1 fleeing (running up the track)!
+        // 4 JUNGLE MONKEYS TOGETHER: clustered in a stationary dancing troupe!
         for (let i = 0; i < state.jungleMonkeys.length; i++) {
           const m = state.jungleMonkeys[i];
           const baseMY = getRoadHeight(m.z);
-          if (m.glbMixer) m.glbMixer.update(dt);
-
-          if (m.role === 'boxing') {
-            // Role 1: Boxing monkey squaring up and throwing rapid left-right punches!
-            m.x = m.startX + Math.sin(t * 4.2) * 0.45;
-            const swayY = m.glbMixer ? 0 : Math.abs(Math.sin(t * 9.5)) * 0.16;
-            m.group.position.set(m.x, baseMY + swayY, m.z);
-            m.group.rotation.y = Math.sin(t * 3.0) * 0.35;
-            if (!m.glbMixer && m.arms && m.legs) {
-              const jabL = Math.max(0, Math.sin(t * 14.0));
-              const jabR = Math.max(0, -Math.sin(t * 14.0));
-              m.arms[0].rotation.x = -0.95 - jabL * 0.95;
-              m.arms[1].rotation.x = -0.95 - jabR * 0.95;
-              m.legs[0].rotation.x = Math.sin(t * 9.5) * 0.25;
-              m.legs[1].rotation.x = -Math.sin(t * 9.5) * 0.25;
-            }
-          } else if (m.role === 'jumping') {
-            // Role 2: Jumping monkey launching high acrobatic leaps in its lane!
-            const jPhase = (t * 2.1 + m.phase) % 1.0;
-            const jumpH = Math.sin(jPhase * Math.PI) * 2.05;
-            m.group.position.set(m.x, baseMY + jumpH, m.z);
-            m.group.rotation.y = Math.sin(t * 2.4) * 0.25;
-            m.group.rotation.x = m.glbMixer ? 0 : (-Math.sin(jPhase * Math.PI) * 0.25);
-            if (!m.glbMixer && m.arms && m.legs) {
-              const up = Math.sin(jPhase * Math.PI);
-              m.arms[0].rotation.x = -up * 2.4;
-              m.arms[1].rotation.x = -up * 2.4;
-              m.legs[0].rotation.x = -up * 0.75;
-              m.legs[1].rotation.x = -up * 0.75;
-            }
-          } else if (m.role === 'diving') {
-            // Role 3: Monkey that waits by the side, then dives dramatically across into another lane!
-            const dToPlayer = state.bikeZ - m.z;
-            if (dToPlayer > 0 && dToPlayer <= 42 && m.diveT < 1.0) {
-              m.diveT = Math.min(1.0, m.diveT + dt * 1.45);
-            }
-            const u = m.diveT;
-            const arcY = Math.sin(u * Math.PI) * 1.15;
-            m.x = m.startX + (m.targetX - m.startX) * (u * (2 - u));
-            m.group.position.set(m.x, baseMY + arcY, m.z);
-            const isDiving = u > 0.01 && u < 0.98;
-            if (m.setGlbAnim) {
-              m.setGlbAnim(isDiving ? 'dive' : 'idle', 0.12);
-            }
-            const diveDir = (m.targetX - m.startX) >= 0 ? Math.PI / 2 : -Math.PI / 2;
-            m.group.rotation.y = isDiving ? diveDir : 0;
-            m.group.rotation.x = (!m.glbMixer && isDiving) ? 0.85 * Math.sin(u * Math.PI) : 0;
-            if (!m.glbMixer && m.arms && m.legs) {
-              m.arms[0].rotation.x = isDiving ? -2.2 : Math.sin(t * 6) * 0.2;
-              m.arms[1].rotation.x = isDiving ? -2.2 : -Math.sin(t * 6) * 0.2;
-              m.legs[0].rotation.x = isDiving ? 0.75 : 0;
-              m.legs[1].rotation.x = isDiving ? 0.75 : 0;
-            }
+          if (m.glbMixer) {
+            m.glbMixer.update(dt);
+            m.group.position.set(m.x, baseMY, m.z);
+            m.group.rotation.y = 0;
+            m.group.rotation.x = 0;
           } else {
-            // Role 4: Fleeing monkey running away up/ahead along the track when the player gets close!
-            const dToPlayer = state.bikeZ - m.z;
-            if (dToPlayer > 0 && dToPlayer <= 58) m.fleeing = true;
-            if (m.fleeing && m.z > -state.routeLength + 32) {
-              m.z -= 13.5 * dt;
-              // Gently weave around trees ahead while fleeing
-              const swayX = Math.sin(t * 3.8 + m.phase) * 0.8;
-              const candX = Math.max(-7.5, Math.min(7.5, m.startX + swayX));
-              if (!isPointNearRamp(candX, m.z, 0.8, 1.5)) m.x = candX;
-            }
-            if (m.setGlbAnim) {
-              m.setGlbAnim(m.fleeing ? 'flee' : 'idle', 0.15);
-            }
-            const scurry = m.glbMixer ? 0 : (m.fleeing ? Math.abs(Math.sin(t * 16)) * 0.32 : Math.abs(Math.sin(t * 5)) * 0.08);
-            m.group.position.set(m.x, getRoadHeight(m.z) + scurry, m.z);
-            m.group.rotation.y = m.fleeing ? Math.PI : 0; // Face player while taunting, turn away when fleeing!
-            if (!m.glbMixer && m.arms && m.legs) {
-              const spd = m.fleeing ? 20 : 6;
-              const sw = Math.sin(t * spd) * (m.fleeing ? 0.95 : 0.25);
-              m.arms[0].rotation.x = sw;
-              m.arms[1].rotation.x = -sw;
-              m.legs[0].rotation.x = -sw * 0.95;
-              m.legs[1].rotation.x = sw * 0.95;
+            const groove = Math.abs(Math.sin(t * 7.5 + m.phase)) * 0.16;
+            m.group.position.set(m.x, baseMY + groove, m.z);
+            m.group.rotation.y = Math.sin(t * 3.5 + m.phase) * 0.25;
+            if (m.arms && m.legs) {
+              m.arms[0].rotation.x = -0.85 - Math.sin(t * 8 + m.phase) * 0.55;
+              m.arms[1].rotation.x = -0.85 + Math.sin(t * 8 + m.phase) * 0.55;
+              m.legs[0].rotation.x = Math.sin(t * 7.5 + m.phase) * 0.25;
+              m.legs[1].rotation.x = -Math.sin(t * 7.5 + m.phase) * 0.25;
             }
           }
 
-          if (airborneHeight < 1.5 && Math.abs(state.bikeX - m.x) < 0.95 && Math.abs(state.bikeZ - m.z) < 0.95) {
-            triggerCrash('🐒 Cheeky monkey! Watch out!');
+          if (airborneHeight < 1.5 && Math.abs(state.bikeX - m.x) < 0.92 && Math.abs(state.bikeZ - m.z) < 0.92) {
+            triggerCrash('🐒 Cheeky dancing monkeys! Watch out!');
           }
         }
 
@@ -11796,7 +11766,7 @@
           }
         }
 
-        // Big Silverback Gorilla (Gorilla.glb) in the final straight: gets ANGRY -> RUNS straight toward the player (dodgeable!)
+        // Giant Stationary Silverback Gorilla (Gorilla.glb) in the final straight: stays put pounding chest angrily!
         if (state.jungleGorilla) {
           const gor = state.jungleGorilla;
           const distToPlayer = state.bikeZ - gor.z; // Positive while player is approaching from +Z
@@ -11807,64 +11777,28 @@
           if (distToPlayer > 0 && distToPlayer <= 84) {
             if (!gor.warned) {
               gor.warned = true;
-              gor.angryTimer = 1.6;
-              showToast('🦍 Watch out! The Silverback Gorilla is ANGRY!', 2200);
+              showToast('🦍 Watch out! Giant Angry Gorilla ahead!', 2200);
             }
-            if (gor.angryTimer > 0) gor.angryTimer -= dt;
-            if (!gor.isCharging && (gor.angryTimer <= 0 || distToPlayer <= 54)) {
-              gor.isCharging = true;
-              if (gor.runAction && gor.activeAction !== gor.runAction) {
-                gor.runAction.reset().play();
-                if (gor.activeAction) gor.activeAction.crossFadeTo(gor.runAction, 0.22, false);
-                gor.activeAction = gor.runAction;
-              }
-            }
-
-            // Aim gorilla directly toward the player
-            const aimYaw = Math.atan2(dxPlayer, Math.max(2.0, distToPlayer));
-            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 7);
+            const aimYaw = Math.atan2(dxPlayer, Math.max(2.0, distToPlayer)) * 0.45;
+            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 6);
             gor.head.rotation.y = aimYaw * 0.5;
-
-            if (gor.isCharging) {
-              // Run energetically toward the player (+Z uphill + lateral lane tracking!)
-              const moveStepX = Math.max(-4.8 * dt, Math.min(4.8 * dt, dxPlayer));
-              gor.x = Math.max(-7.6, Math.min(7.6, gor.x + moveStepX));
-              gor.z += 7.8 * dt;
-              const runY = getRoadHeight(gor.z);
-              const stomp = Math.sin(t * 14.0);
-              gor.group.position.set(gor.x, gor.glbMixer ? runY : (runY + Math.abs(stomp) * 0.18), gor.z);
-              gor.pointFinger.visible = false;
-              gor.legs[0].rotation.x = stomp * 0.65;
-              gor.legs[1].rotation.x = -stomp * 0.65;
-              gor.armL.rotation.x = -stomp * 0.72;
-              gor.armR.rotation.x = stomp * 0.72;
-            } else {
-              // Angry chest-pounding roar right before charging!
-              const thump = Math.sin(t * 16);
-              gor.group.position.set(gor.x, gor.glbMixer ? baseY : (baseY + Math.abs(thump) * 0.08), gor.z);
-              gor.pointFinger.visible = false;
-              gor.armL.rotation.x = -1.15 + thump * 0.48;
-              gor.armL.rotation.z = -0.58;
-              gor.armR.rotation.x = -1.15 - thump * 0.48;
-              gor.armR.rotation.z = 0.58;
-            }
           } else {
-            // Far away (or already passed): chest-beating idle facing uphill
-            gor.pointFinger.visible = false;
-            const beat = Math.sin(t * 14.5);
-            gor.group.position.set(gor.x, gor.glbMixer ? baseY : (baseY + Math.abs(beat) * 0.08), gor.z);
             gor.group.rotation.y *= 0.92;
             gor.head.rotation.y = Math.sin(t * 3.5) * 0.14;
-            gor.armL.rotation.x = -1.08 + beat * 0.42;
-            gor.armL.rotation.z = -0.58;
-            gor.armR.rotation.x = -1.08 - beat * 0.42;
-            gor.armR.rotation.z = 0.58;
-            gor.legs[0].rotation.x *= 0.85;
-            gor.legs[1].rotation.x *= 0.85;
           }
 
-          if (airborneHeight < 2.2 && Math.abs(state.bikeX - gor.x) < 1.35 && Math.abs(state.bikeZ - gor.z) < 1.15) {
-            triggerCrash('🦍 Ooh-ooh! Dodge the Silverback Gorilla!');
+          gor.pointFinger.visible = false;
+          const beat = Math.sin(t * 14.5);
+          gor.group.position.set(gor.x, gor.glbMixer ? baseY : (baseY + Math.abs(beat) * 0.08), gor.z);
+          gor.armL.rotation.x = -1.08 + beat * 0.42;
+          gor.armL.rotation.z = -0.58;
+          gor.armR.rotation.x = -1.08 - beat * 0.42;
+          gor.armR.rotation.z = 0.58;
+          gor.legs[0].rotation.x = 0;
+          gor.legs[1].rotation.x = 0;
+
+          if (airborneHeight < 2.2 && Math.abs(state.bikeX - gor.x) < 1.55 && Math.abs(state.bikeZ - gor.z) < 1.45) {
+            triggerCrash('🦍 Ooh-ooh! Dodge the Giant Gorilla!');
           }
         }
 
@@ -12009,14 +11943,14 @@
         }
 
         if (Math.abs(state.bikeX - c.x) < (c.veh.halfW + 0.32) && Math.abs(state.bikeZ - c.z) < (c.veh.halfL + 0.55)) {
-          if (airborneHeight < 1.65 && (state.fromRampJump || state.roofBounceWindow > 0)) {
+          const onVehicleRoof = state.fromRampJump && airborneHeight >= 0.72 && airborneHeight < 1.85 && Math.abs(state.bikeZ - c.z) < (c.veh.halfL + 0.15);
+          if (onVehicleRoof) {
             if (state.roofBounceCooldown <= 0) {
               state.roofBounceCooldown = 0.28;
               state.bikeY = Math.max(state.bikeY, groundY + 1.45);
               state.bikeVelY = 9.0;
               state.bikeSpeed += 3.5;
               state.fromRampJump = true;
-              state.landingGraceTimer = 0.45;
               camShakeTimer = 0.16;
               camShakeMag = 0.12;
               spawnFxBurst(state.bikeX, state.bikeY + 0.3, state.bikeZ, [0xfef08a, 0x4ade80, 0x38bdf8, 0xffffff], 18, 5.5, 4.8, 0.6, 1.15);
@@ -12024,7 +11958,7 @@
               triggerHaptic('medium');
               showToast('🤸 Roof Bounce! +Speed', 1250);
             }
-          } else if (airborneHeight < 1.35 && state.landingGraceTimer <= 0) {
+          } else if (airborneHeight < 1.35) {
             triggerCrash(c.veh.isPlow ? '🚜 Watch out for the Snow Plough!' : '🚗 Bump! Watch the traffic!');
           }
         }
@@ -12429,7 +12363,7 @@
 
       // Distance-cull far-away scenery (240m ahead on races, 165m ahead on hilly streets — zero pop-in!)
       if (state.cullableTrees && state.cullableTrees.length > 0) {
-        const maxAhead = state.isMountain ? 240 : 165;
+        const maxAhead = state.isJungle ? 195 : (state.isMountain ? 240 : 165);
         for (let i = 0; i < state.cullableTrees.length; i++) {
           const ct = state.cullableTrees[i];
           const dz = state.bikeZ - ct.position.z;

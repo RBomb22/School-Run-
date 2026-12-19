@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=12p" />
+  <link rel="stylesheet" href="./styles.css?v=12zb" />
   <script src="./vendor/three.min.js"></script>
   <script src="./vendor/GLTFLoader.js"></script>
 </head>
@@ -87,7 +87,7 @@
         <button class="steer-btn" id="btn-right" aria-label="Move Right">▶</button>
       </div>
       <button id="btn-pedal" aria-label="Push to go faster">
-        <span style="font-size:21px;line-height:1;">🚴</span>
+        <span style="font-size:24px;line-height:1;">🚴</span>
         <span class="pedal-label">Push to go faster</span>
       </button>
     </div>
@@ -109,7 +109,6 @@
         <button class="btn btn-shop home-sub-btn" id="btn-open-shop">🛍️ Shop</button>
         <button class="btn btn-hof home-sub-btn" id="btn-open-hof">🏆 Hall of Fame</button>
       </div>
-      <div class="home-tip">🏠 Grab all 3 morning items · 🚲 Steer &amp; hold PEDAL to beat the bell!</div>
     </div>
   </div>
 
@@ -120,7 +119,6 @@
         <h2 style="margin:0;font-size:24px;">🎒 Choose Your Character</h2>
         <div class="star-pill">⭐ <span id="char-stars">50</span></div>
       </div>
-      <p class="subtitle" style="margin-top:-6px;">Pick who you want to play as — the other 3 will race &amp; cheer you on!</p>
       <div class="char-select-grid" id="char-select-grid"></div>
       <button class="btn btn-success" style="width:100%;font-size:17px;" id="btn-char-continue">▶ Level Select</button>
       <button class="btn btn-secondary" style="width:100%;" id="btn-close-char">← Back to Home</button>
@@ -155,7 +153,7 @@
           <div class="diff-thumb"><img src="./art/diff-race.jpg" alt="Race" /></div>
           <div class="diff-info">
             <div class="diff-title">🏁 Race</div>
-            <div class="diff-sub">Mountain, Grand Canyon &amp; Jungle tracks</div>
+            <div class="diff-sub">Mountain &amp; Grand Canyon tracks</div>
           </div>
           <div class="diff-arrow">›</div>
         </button>
@@ -173,7 +171,7 @@
       </div>
       <p class="subtitle" style="margin-top:-6px;">Select a level to start your School Run!</p>
       <div class="level-list" id="level-list"></div>
-      <button class="btn btn-secondary" style="width:100%;" id="btn-close-levels">← Back to Mode</button>
+      <button class="btn btn-secondary" style="width:100%;" id="btn-close-levels">← Back</button>
     </div>
   </div>
 
@@ -194,12 +192,11 @@
   <div id="shop-overlay" class="overlay menu-bg hidden">
     <div class="card">
       <div class="menu-top-row">
-        <h2 style="margin:0;font-size:22px;">🛍️ Gear &amp; Hair Shop</h2>
+        <h2 style="margin:0;font-size:22px;">🛍️ Gear Shop</h2>
         <div class="star-pill">⭐ <span id="shop-stars">50</span></div>
       </div>
       <div class="shop-tabs">
         <button class="btn btn-primary" id="tab-bikes">🚲 Bikes</button>
-        <button class="btn btn-secondary" id="tab-hair">💇 Hair (Free)</button>
         <button class="btn btn-secondary" id="tab-bags">🎒 Bags</button>
         <button class="btn btn-secondary" id="tab-helmets">🪖 Helmets</button>
       </div>
@@ -264,6 +261,7 @@
           <div class="stat-lbl">Stars Earned</div>
         </div>
       </div>
+      <button class="btn btn-shop hidden" style="width:100%;" id="btn-res-shop">🚲 Get a faster bike in the Shop →</button>
       <div class="btn-row">
         <button class="btn btn-primary" id="btn-res-retry">↻ Replay</button>
         <button class="btn btn-success" id="btn-res-next">Next Level ▶</button>
@@ -272,6 +270,6 @@
     </div>
   </div>
 
-  <script src="./game.js?v=12p"></script>
+  <script src="./game.js?v=12zc"></script>
 </body>
 </html>
