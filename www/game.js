@@ -1816,9 +1816,16 @@
             rotor.rotation.z = Math.PI / 2;
             rotor.position.x = -0.052;
             wg.add(rotor);
-            for (let k = 0; k < 12; k++) {
-              const a = (k / 12) * Math.PI * 2;
-              const knob = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.036, 0.046), knobMat);
+            // 8 chunkier tread lugs + 2 bright orange reflectors so wheel forward rotation never aliases backwards at high race speeds!
+            const reflMat = makeGlossyMat(0xf97316, 0.25, 0.3);
+            [-0.21, 0.21].forEach(ry => {
+              const refl = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.075, 0.036), reflMat);
+              refl.position.set(0, ry, 0);
+              wg.add(refl);
+            });
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2;
+              const knob = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.042, 0.058), knobMat);
               knob.position.set(0, Math.sin(a) * 0.365, Math.cos(a) * 0.365);
               knob.rotation.x = -a;
               wg.add(knob);
@@ -4967,10 +4974,10 @@
       { id: 9,  room: 'living',  x: -5.05, z:  1.55, next: [8, 10] },         // TV Room NW of coffee table
       { id: 10, room: 'living',  x: -5.05, z:  4.05, next: [9, 11] },         // TV Room SW of coffee table
       { id: 11, room: 'living',  x: -2.1,  z:  4.05, next: [8, 10] },         // TV Room SE of coffee table
-      { id: 12, room: 'kitchen', x:  1.95, z:  1.55, next: [1, 13, 15] },     // Kitchen NW of breakfast table
-      { id: 13, room: 'kitchen', x:  4.63, z:  1.8,  next: [12, 14] },        // Kitchen NE of breakfast table
-      { id: 14, room: 'kitchen', x:  4.63, z:  4.25, next: [13, 15] },        // Kitchen SE of breakfast table
-      { id: 15, room: 'kitchen', x:  1.95, z:  4.25, next: [12, 14] }         // Kitchen SW of breakfast table
+      { id: 12, room: 'kitchen', x:  1.65, z:  1.65, next: [1, 13, 15] },     // Kitchen NW of breakfast table
+      { id: 13, room: 'kitchen', x:  4.50, z:  1.75, next: [12, 14] },        // Kitchen NE of breakfast table
+      { id: 14, room: 'kitchen', x:  4.50, z:  4.25, next: [13, 15] },        // Kitchen SE of breakfast table
+      { id: 15, room: 'kitchen', x:  1.65, z:  4.25, next: [12, 14] }         // Kitchen SW of breakfast table
     ];
 
     function findNearestHouseNode(px, pz) {
@@ -5526,8 +5533,8 @@
       const counter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.88, 0.72), makeMat(0x475569, 0.65));
       counter.position.set(3.9, 0.44, 5.42); counter.castShadow = true;
       houseGroup.add(fridge, fHandle, counter);
-      addColliderBox(5.32, 0.72, 0.94, 0.84);
-      addColliderBox(3.9, 5.42, 3.22, 0.74);
+      addColliderBox(5.30, 0.74, 1.06, 0.94);
+      addColliderBox(3.9, 5.42, 3.30, 0.82);
 
       // ---- CONCEPT A HOUSE UPGRADES (Level 1): OPENED DOORS, WALL ART, FULL KITCHEN, BATHROOM TILES, PERGOLA & LUSH GARDEN! ----
       if (state.conceptA) {
@@ -5679,7 +5686,7 @@
           houseGroup.add(upperCab);
         });
         houseGroup.add(kNorthCab, kNorthTop, stoveTop, ovenDoor, yellowKettle, rangeHood, hoodChimney);
-        addColliderBox(3.25, 0.52, 2.66, 0.78);
+        addColliderBox(3.25, 0.54, 2.74, 0.88);
 
         // East wall sink counter & coffee maker (x = 5.46, z = 2.0..4.5)
         const kEastCab = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.82, 2.5), creamCab);
@@ -5693,7 +5700,7 @@
         const coffeeMaker = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.24), makeMat(0x1e293b, 0.4));
         coffeeMaker.position.set(5.46, 1.06, 2.32);
         houseGroup.add(kEastCab, kEastTop, kSink, kFaucet, coffeeMaker);
-        addColliderBox(5.46, 3.25, 0.78, 2.60);
+        addColliderBox(5.46, 3.25, 0.86, 2.68);
 
         // Colourful fridge magnets on the front of the fridge!
         const magCols = [0xef4444, 0xfacc15, 0x3b82f6, 0x22c55e, 0xec4899, 0xf97316];
@@ -5705,8 +5712,8 @@
       }
 
       const tableGrp = new THREE.Group();
-      tableGrp.position.set(3.22, 0, 2.95);
-      tableGrp.scale.set(0.76, 1, 0.78);
+      tableGrp.position.set(3.05, 0, 2.98);
+      tableGrp.scale.set(0.68, 1, 0.70);
       const oakMat = makeMat(0xb45309, 0.6, 0.05);
       const darkOakMat = makeMat(0x78350f, 0.68, 0.05);
 
@@ -5788,7 +5795,7 @@
         cerealBox, milkCarton, milkTop, chairLeft, chairRight
       );
       houseGroup.add(tableGrp);
-      addColliderBox(3.22, 2.95, 1.96, 1.18);
+      addColliderBox(3.05, 2.98, 1.86, 1.10);
 
       // ---- 3 MORNING PICKUP TASKS (Teeth, Bag, Breakfast — boy is already dressed!) ----
       function addTask(key, x, z, ringColor, buildPropFn) {
@@ -9075,7 +9082,7 @@
         // The other 3 characters (everyone except the chosen player!) are the 3 AI Racers!
         const otherRacers = getOtherCharacters();
         const aiTiers = [
-          { difficulty: 'expert', label: 'Expert', targetTime: isCanyon ? 38.0 : 40.0, laneIdx: 3 },
+          { difficulty: 'expert', label: 'Expert', targetTime: isCanyon ? 38.1 : 40.0, laneIdx: 3 },
           { difficulty: 'medium', label: 'Medium', targetTime: isCanyon ? 45.0 : 47.0, laneIdx: 1 },
           { difficulty: 'medium', label: 'Medium', targetTime: isCanyon ? 41.5 : 43.5, laneIdx: 4 }
         ];
@@ -9112,7 +9119,7 @@
             name: sp.name,
             difficulty: sp.difficulty,
             targetTime: sp.targetTime,
-            baseSpeed: cfg.routeLength / sp.targetTime,
+            baseSpeed: (cfg.routeLength + 4 + (isCanyon ? 5.6 : 5.0)) / sp.targetTime,
             speed: 14.0,
             laneIdx: sp.laneIdx,
             x: startX,
@@ -9301,10 +9308,79 @@
         }
       });
 
-      // Cute golden puppy excitedly running around the podium!
+      // Cute sculpted puppy.glb excitedly running around the podium!
       const podiumPup = createCutePuppy3D();
       podiumPup.group.position.set(0, 0.05, 3.1);
       podiumGroup.add(podiumPup.group);
+      loadGlbAsset('puppy').then(gltf => {
+        if (!gltf || !gltf.scene || !podiumPup || !podiumPup.group) return;
+        const pModel = gltf.scene.clone(true);
+        const box = new THREE.Box3().setFromObject(pModel);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const scale = 0.86 / Math.max(0.001, size.y);
+        pModel.scale.setScalar(scale);
+        pModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+        podiumPup.glbUniforms = [];
+        pModel.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.tangent) {
+              obj.geometry.deleteAttribute('tangent');
+            }
+            if (obj.material) {
+              const pupUniforms = { uTime: { value: 0 }, uMove: { value: 1.0 }, uWagSpeed: { value: 18.0 } };
+              podiumPup.glbUniforms.push(pupUniforms);
+              const fixMat = mat => {
+                const safeMap = mat.map ? bakeSafeGlbTexture(mat.map, 512) : null;
+                const opts = {
+                  map: safeMap,
+                  color: safeMap ? 0xffffff : (mat.color || 0xffffff),
+                  roughness: 0.78,
+                  metalness: 0.04,
+                  side: THREE.DoubleSide
+                };
+                if (mat.normalMap && !IS_MOBILE_GPU) {
+                  opts.normalMap = mat.normalMap;
+                  opts.normalScale = new THREE.Vector2(1.15, 1.15);
+                }
+                const newMat = new THREE.MeshStandardMaterial(opts);
+                newMat.customProgramCacheKey = () => 'podium_puppy_trot_v1';
+                newMat.onBeforeCompile = shader => {
+                  shader.uniforms.uTime = pupUniforms.uTime;
+                  shader.uniforms.uMove = pupUniforms.uMove;
+                  shader.uniforms.uWagSpeed = pupUniforms.uWagSpeed;
+                  shader.vertexShader = 'uniform float uTime;\nuniform float uMove;\nuniform float uWagSpeed;\n' + shader.vertexShader;
+                  shader.vertexShader = shader.vertexShader.replace(
+                    '#include <begin_vertex>',
+                    `#include <begin_vertex>
+                    float pawMask = smoothstep(0.32, 0.02, position.y);
+                    float diagPhase = (position.x * position.z >= 0.0) ? 0.0 : 3.14159;
+                    float strideSin = sin(uTime * 16.0 + diagPhase);
+                    float strideLift = max(0.0, cos(uTime * 16.0 + diagPhase));
+                    transformed.x += strideSin * 0.11 * pawMask * uMove;
+                    transformed.y += strideLift * 0.055 * pawMask * uMove;
+                    float tailX = smoothstep(-0.18, -0.34, position.x);
+                    float tailY = smoothstep(0.28, 0.42, position.y);
+                    float tailZ = smoothstep(0.14, 0.05, abs(position.z));
+                    float tailMask = tailX * tailY * tailZ;
+                    transformed.z += sin(uTime * uWagSpeed) * 0.12 * tailMask;`
+                  );
+                };
+                return newMat;
+              };
+              obj.material = Array.isArray(obj.material) ? obj.material.map(fixMat) : fixMat(obj.material);
+            }
+          }
+        });
+        podiumPup.group.children.forEach(ch => { ch.visible = false; });
+        podiumPup.group.add(pModel);
+        podiumPup.glbModel = pModel;
+        podiumPup.glbBaseY = pModel.position.y;
+      });
 
       streetGroup.add(podiumGroup);
       state.podiumScene = {
@@ -10352,7 +10428,7 @@
     // =========================================================================
     // 11. HOUSE PHASE UPDATE LOOP
     // =========================================================================
-    function isCollidingHouse(nx, nz, r = 0.38) {
+    function isCollidingHouse(nx, nz, r = 0.44) {
       if (nx < -6.0 + 0.15 + r || nx > 6.0 - 0.15 - r || nz < -6.0 + 0.15 + r) return true;
       if (nz > 6.0 - 0.15 - r && Math.abs(nx) > 1.05) return true;
       // Keep the front door 100% solid while shut so the player never glitches through before collecting all 3 items!
@@ -10408,15 +10484,20 @@
       if (curSpd > 0.02) {
         const dxStep = state.playerVelX * dt;
         const dzStep = state.playerVelZ * dt;
-        if (!isCollidingHouse(state.playerX + dxStep, state.playerZ)) {
-          state.playerX += dxStep;
-        } else {
-          state.playerVelX = 0;
-        }
-        if (!isCollidingHouse(state.playerX, state.playerZ + dzStep)) {
-          state.playerZ += dzStep;
-        } else {
-          state.playerVelZ = 0;
+        const subSteps = Math.max(1, Math.min(4, Math.ceil(Math.hypot(dxStep, dzStep) / 0.10)));
+        const sx = dxStep / subSteps;
+        const sz = dzStep / subSteps;
+        for (let st = 0; st < subSteps; st++) {
+          if (!isCollidingHouse(state.playerX + sx, state.playerZ)) {
+            state.playerX += sx;
+          } else {
+            state.playerVelX = 0;
+          }
+          if (!isCollidingHouse(state.playerX, state.playerZ + sz)) {
+            state.playerZ += sz;
+          } else {
+            state.playerVelZ = 0;
+          }
         }
         if (mag > 0.08) {
           const targetRot = Math.atan2(mx, mz);
@@ -10869,7 +10950,8 @@
         // Blink gently during brief invulnerability after crash
         state.bikeRig.group.visible = state.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
 
-        const wheelSpin = state.bikeSpeed * dt * 2.6;
+        // Clamp per-frame angular step below Nyquist so wheel tread lugs visibly roll forward at every speed!
+        const wheelSpin = Math.min(0.24, state.bikeSpeed * dt * 1.15);
         state.bikeRig.bike.frontWheel.rotation.x -= wheelSpin;
         state.bikeRig.bike.backWheel.rotation.x -= wheelSpin;
 
@@ -11777,7 +11859,7 @@
               }
 
               // Look ahead for obstacles (only change lanes when grounded, not stunned, and not crossing the Jungle bridge!)
-              const lookDist = ai.difficulty === 'expert' ? 19.5 : 14.5;
+              const lookDist = (state.isCanyon && ai.difficulty === 'expert') ? 23.5 : (ai.difficulty === 'expert' ? 19.5 : 14.5);
               if (!onJungleBridgeApproach && !ai.airborne && ai.stunTimer <= 0 && ai.laneCooldown <= 0 && isAiLaneBlocked(ai.laneIdx, ai.z, lookDist)) {
                 const cands = [ai.laneIdx - 1, ai.laneIdx + 1, ai.laneIdx - 2, ai.laneIdx + 2]
                   .filter(l => l >= 0 && l < activeLanes.length);
@@ -11790,9 +11872,12 @@
                 }
               }
 
-              // Organic pace calibrated to finish around targetTime (42s Expert, 45.6s & 49.5s Mediums)
-              const paceWave = 1.0 + Math.sin(t * 0.9 + ai.phase) * 0.035;
-              const targetSpd = ai.stunTimer > 0 ? 3.5 : (ai.baseSpeed * paceWave);
+              // Organic pace calibrated so Canyon Expert finishes right around 38.1s
+              const paceWave = 1.0 + Math.sin(t * 0.9 + ai.phase) * 0.032;
+              const totalRaceDist = state.routeLength + 4;
+              const expectedZ = 4 - (state.elapsedTime / Math.max(1, ai.targetTime)) * totalRaceDist;
+              const paceCorr = Math.max(0.92, Math.min(1.08, 1.0 + (ai.z - expectedZ) * 0.014));
+              const targetSpd = ai.stunTimer > 0 ? 3.5 : (ai.baseSpeed * paceWave * paceCorr);
               ai.speed += (targetSpd - ai.speed) * Math.min(1, dt * 3.5);
               ai.z -= ai.speed * dt;
 
@@ -11916,7 +12001,7 @@
               ai.rig.group.rotation.x = ai.rotX;
               ai.rig.group.visible = ai.invulnTimer <= 0 || Math.floor(t * 16) % 2 === 0;
 
-              const wSpin = ai.speed * dt * 2.5;
+              const wSpin = Math.min(0.24, ai.speed * dt * 1.15);
               ai.rig.bike.frontWheel.rotation.x -= wSpin;
               ai.rig.bike.backWheel.rotation.x -= wSpin;
               const pPh = t * 12 + ai.phase;
@@ -12092,12 +12177,23 @@
             const pz = Math.sin(angle) * rz;
             const tx = -Math.sin(angle) * rx;
             const tz = Math.cos(angle) * rz;
-            ps.puppy.group.position.set(px, 0.05 + Math.abs(Math.sin(t * 15)) * 0.16, pz);
+            ps.puppy.group.position.set(px, 0.04 + Math.abs(Math.sin(t * 15)) * 0.14, pz);
             ps.puppy.group.rotation.y = Math.atan2(tx, tz);
-            ps.puppy.tailPivot.rotation.z = Math.sin(t * 22) * 0.6;
-            ps.puppy.legs.forEach((leg, idx) => {
-              leg.rotation.x = Math.sin(t * 18 + (idx % 2 === 0 ? 0 : Math.PI)) * 0.6;
-            });
+            if (ps.puppy.glbModel) {
+              ps.puppy.glbModel.rotation.z = Math.sin(t * 15) * 0.09;
+              if (ps.puppy.glbUniforms) {
+                ps.puppy.glbUniforms.forEach(u => {
+                  u.uTime.value = t;
+                  u.uMove.value = 1.0;
+                  u.uWagSpeed.value = 18.0;
+                });
+              }
+            } else {
+              ps.puppy.tailPivot.rotation.z = Math.sin(t * 22) * 0.6;
+              ps.puppy.legs.forEach((leg, idx) => {
+                leg.rotation.x = Math.sin(t * 18 + (idx % 2 === 0 ? 0 : Math.PI)) * 0.6;
+              });
+            }
           }
           camera.position.x = ps.centerX + Math.sin(t * 0.35) * 3.4;
           camera.position.y = ps.centerY + 4.6;
