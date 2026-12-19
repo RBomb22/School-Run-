@@ -981,12 +981,27 @@
     }
 
     // ---- DROP-IN .GLB 3D MODEL MANAGER (add model names here as you drop .glb files into www/models/) ----
-    const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, puppy: true, backpack: true, helmet: true, 'road-bike': true, house1: true, house2: true, house3: true, house_new: true };
+    const AVAILABLE_GLB_MODELS = { boy: true, boy2: true, girl1: true, girl2: true, tree2: true, evergreen: true, puppy: true, backpack: true, helmet: true, 'road-bike': true, Gorilla: true, monkey: true, 'pyramid ruins': true, house1: true, house2: true, house3: true, house_new: true };
+    const sharedLawnTexCache = {};
+    function getSharedLawnTexture(rx, ry, anisotropy = 4) {
+      const key = `${rx}x${ry}`;
+      if (!sharedLawnTexCache[key]) {
+        const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(rx, ry);
+        t.anisotropy = IS_MOBILE_GPU ? Math.min(2, anisotropy) : anisotropy;
+        t.encoding = THREE.sRGBEncoding;
+        t.userData = { sharedAsset: true };
+        sharedLawnTexCache[key] = t;
+      }
+      return sharedLawnTexCache[key];
+    }
     const gltfLoader = (typeof THREE.GLTFLoader === 'function') ? new THREE.GLTFLoader() : null;
     const glbCache = {}; // url -> Promise<gltf | null>
     function loadGlbAsset(name) {
       if (!gltfLoader || !AVAILABLE_GLB_MODELS[name]) return Promise.resolve(null);
-      const url = `./models/${name}.glb?v=12c`;
+      const url = `./models/${encodeURIComponent(name)}.glb?v=12o`;
       if (!glbCache[url]) {
         glbCache[url] = new Promise(resolve => {
           gltfLoader.load(
@@ -4962,22 +4977,22 @@
 
     // Connected room & doorway navigation graph (wide-open loops around BOTH TV room & kitchen tables!)
     const HOUSE_NAV_NODES = [
-      { id: 0,  room: 'hall',    x:  0.0,  z: -1.35, next: [1, 3, 6] },       // Upper hall (Bedroom & Bath doors)
-      { id: 1,  room: 'hall',    x:  0.0,  z:  1.5,  next: [0, 2, 8, 12] },   // Mid hall (Living & Kitchen doors)
-      { id: 2,  room: 'hall',    x:  0.0,  z:  3.55, next: [1] },             // Lower hall
-      { id: 3,  room: 'bedroom', x: -2.2,  z: -1.35, next: [0, 4, 5] },       // Bedroom door entry
-      { id: 4,  room: 'bedroom', x: -4.4,  z: -1.65, next: [3, 5] },          // Bedroom foot of bed
-      { id: 5,  room: 'bedroom', x: -2.2,  z: -3.55, next: [3, 4] },          // Bedroom side of bed
-      { id: 6,  room: 'bath',    x:  2.3,  z: -1.35, next: [0, 7] },          // Bathroom door entry
+      { id: 0,  room: 'hall',    x:  0.0,  z: -1.55, next: [1, 3, 6] },       // Upper hall (Bedroom & Bath doors)
+      { id: 1,  room: 'hall',    x:  0.0,  z:  1.55, next: [0, 2, 8, 12] },   // Mid hall (Living & Kitchen doors)
+      { id: 2,  room: 'hall',    x:  0.0,  z:  4.0,  next: [1] },             // Lower hall / Front Door
+      { id: 3,  room: 'bedroom', x: -2.0,  z: -1.55, next: [0, 4, 5] },       // Bedroom wide door entry
+      { id: 4,  room: 'bedroom', x: -4.4,  z: -1.70, next: [3, 5] },          // Bedroom foot of bed
+      { id: 5,  room: 'bedroom', x: -2.2,  z: -3.65, next: [3, 4] },          // Bedroom side of bed
+      { id: 6,  room: 'bath',    x:  2.0,  z: -1.55, next: [0, 7] },          // Bathroom wide door entry
       { id: 7,  room: 'bath',    x:  3.1,  z: -3.45, next: [6] },             // Bathroom open center
-      { id: 8,  room: 'living',  x: -2.1,  z:  1.55, next: [1, 9, 11] },      // TV Room NE of coffee table
+      { id: 8,  room: 'living',  x: -2.0,  z:  1.55, next: [1, 9, 11] },      // TV Room NE of coffee table
       { id: 9,  room: 'living',  x: -5.05, z:  1.55, next: [8, 10] },         // TV Room NW of coffee table
       { id: 10, room: 'living',  x: -5.05, z:  4.05, next: [9, 11] },         // TV Room SW of coffee table
       { id: 11, room: 'living',  x: -2.1,  z:  4.05, next: [8, 10] },         // TV Room SE of coffee table
-      { id: 12, room: 'kitchen', x:  1.65, z:  1.65, next: [1, 13, 15] },     // Kitchen NW of breakfast table
-      { id: 13, room: 'kitchen', x:  4.50, z:  1.75, next: [12, 14] },        // Kitchen NE of breakfast table
-      { id: 14, room: 'kitchen', x:  4.50, z:  4.25, next: [13, 15] },        // Kitchen SE of breakfast table
-      { id: 15, room: 'kitchen', x:  1.65, z:  4.25, next: [12, 14] }         // Kitchen SW of breakfast table
+      { id: 12, room: 'kitchen', x:  1.72, z:  1.72, next: [1, 13, 15] },     // Kitchen NW of breakfast table
+      { id: 13, room: 'kitchen', x:  4.48, z:  1.72, next: [12, 14] },        // Kitchen NE of breakfast table (right by fridge!)
+      { id: 14, room: 'kitchen', x:  4.48, z:  4.42, next: [13, 15] },        // Kitchen SE of breakfast table
+      { id: 15, room: 'kitchen', x:  1.72, z:  4.42, next: [12, 14] }         // Kitchen SW of breakfast table
     ];
 
     function findNearestHouseNode(px, pz) {
@@ -5059,11 +5074,7 @@
       state.tasks = { teeth: false, bag: false, breakfast: false };
 
       const lawnTex = (!isSnow && state.conceptA)
-        ? (() => {
-            const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
-            t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
-            return t;
-          })()
+        ? getSharedLawnTexture(10, 10, 4)
         : getProceduralTexture(isSnow ? 'snow' : 'grass', isSnow ? 7 : 14, isSnow ? 7 : 14);
       const lawn = new THREE.Mesh(
         new THREE.PlaneGeometry(75, 75),
@@ -5326,39 +5337,40 @@
       addWall(0, -6.0, 12.3, 0.3);
       addWall(-6.0, 0, 0.3, 12.3);
       addWall( 6.0, 0, 0.3, 12.3);
-      addWall(-3.75, 6.0, 4.7, 0.3);
-      addWall( 3.75, 6.0, 4.7, 0.3);
+      addWall(-3.75, 6.0, 4.5, 0.3);
+      addWall( 3.75, 6.0, 4.5, 0.3);
 
-      addWall(-3.55, 0.0, 5.1, 0.26);
-      addWall( 3.55, 0.0, 5.1, 0.26);
+      // Extra-wide room & hallway doorways (2.5m hall throat, 3.22m room doorways) so moving room-to-room is effortless!
+      addWall(-3.625, 0.0, 4.75, 0.26);
+      addWall( 3.625, 0.0, 4.75, 0.26);
 
-      addWall(-1.05, -4.25, 0.24, 3.5);
-      addWall(-1.05,  4.25, 0.24, 3.5);
-      addWall( 1.05, -4.25, 0.24, 3.5);
-      addWall( 1.05,  4.25, 0.24, 3.5);
+      addWall(-1.05, -4.675, 0.24, 2.65);
+      addWall(-1.05,  4.675, 0.24, 2.65);
+      addWall( 1.05, -4.675, 0.24, 2.65);
+      addWall( 1.05,  4.675, 0.24, 2.65);
 
       const frameMat = makeMat(0x78350f, 0.68, 0.06);
       const doorWoodMat = makeMat(0x9a3412, 0.62, 0.06);
       const brassMat = makeGlossyMat(0xfacc15, 0.2, 0.8);
 
-      // Compact, clean warm-oak front doorway frame (fits the house scale with zero visual clutter!)
-      [-1.12, 1.12].forEach(jx => {
+      // Wide warm-oak front doorway frame matching the 3.0m wall opening
+      [-1.38, 1.38].forEach(jx => {
         const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.86, 0.34), frameMat);
         jamb.position.set(jx, 0.93, 6.0);
         jamb.castShadow = true;
         houseGroup.add(jamb);
       });
-      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.44, 0.18, 0.38), frameMat);
+      const doorHeader = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.18, 0.38), frameMat);
       doorHeader.position.set(0, 1.94, 6.0);
       doorHeader.castShadow = true;
-      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.14, 0.05, 0.34), makeMat(0x94a3b8, 0.7));
+      const threshold = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.05, 0.34), makeMat(0x94a3b8, 0.7));
       threshold.position.set(0, 0.055, 6.0);
       houseGroup.add(doorHeader, threshold);
 
-      // Nice panelled warm-oak front door (starts SHUT flush in the doorway, smoothly swings open outward once all 3 items are collected!)
+      // Wide panelled warm-oak front door (starts SHUT flush in the doorway, smoothly swings open outward once all 3 items are collected!)
       const doorPivot = new THREE.Group();
-      doorPivot.position.set(1.04, 0.02, 5.98);
-      const doorW = 2.08;
+      doorPivot.position.set(1.30, 0.02, 5.98);
+      const doorW = 2.60;
       const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(doorW, 1.84, 0.12), doorWoodMat);
       doorLeaf.position.set(-doorW * 0.5, 0.92, 0);
       doorLeaf.castShadow = true;
@@ -5712,7 +5724,7 @@
       }
 
       const tableGrp = new THREE.Group();
-      tableGrp.position.set(3.05, 0, 2.98);
+      tableGrp.position.set(3.10, 0, 3.30);
       tableGrp.scale.set(0.68, 1, 0.70);
       const oakMat = makeMat(0xb45309, 0.6, 0.05);
       const darkOakMat = makeMat(0x78350f, 0.68, 0.05);
@@ -5795,22 +5807,43 @@
         cerealBox, milkCarton, milkTop, chairLeft, chairRight
       );
       houseGroup.add(tableGrp);
-      addColliderBox(3.05, 2.98, 1.86, 1.10);
+      addColliderBox(3.10, 3.30, 1.76, 1.06);
 
-      // ---- 3 MORNING PICKUP TASKS (Teeth, Bag, Breakfast — boy is already dressed!) ----
+      // ---- 3 MORNING PICKUP TASKS (Teeth, Bag, Breakfast — bright green high-contrast circles!) ----
       function addTask(key, x, z, ringColor, buildPropFn) {
         const g = new THREE.Group();
         g.position.set(x, 0, z);
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(0.55, 0.78, 28),
-          new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+        const ring = new THREE.Group();
+        const outerRim = new THREE.Mesh(
+          new THREE.RingGeometry(0.76, 0.92, 32),
+          new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
         );
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.y = 0.075;
+        outerRim.rotation.x = -Math.PI / 2;
+        outerRim.position.y = 0.074;
+        const mainRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.46, 0.76, 32),
+          new THREE.MeshBasicMaterial({ color: ringColor, side: THREE.DoubleSide, transparent: true, opacity: 1.0 })
+        );
+        mainRing.rotation.x = -Math.PI / 2;
+        mainRing.position.y = 0.077;
+        const innerRim = new THREE.Mesh(
+          new THREE.RingGeometry(0.38, 0.46, 32),
+          new THREE.MeshBasicMaterial({ color: 0x86efac, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+        );
+        innerRim.rotation.x = -Math.PI / 2;
+        innerRim.position.y = 0.078;
+        const innerGlow = new THREE.Mesh(
+          new THREE.CircleGeometry(0.38, 32),
+          new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide, transparent: true, opacity: 0.30, depthWrite: false })
+        );
+        innerGlow.rotation.x = -Math.PI / 2;
+        innerGlow.position.y = 0.075;
+        ring.add(outerRim, mainRing, innerRim, innerGlow);
+
         // Soft glowing vertical beacon beam so tasks pop cleanly in the house!
         const beam = new THREE.Mesh(
           new THREE.CylinderGeometry(0.42, 0.62, 2.2, 16, 1, true),
-          new THREE.MeshBasicMaterial({ color: ringColor, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+          new THREE.MeshBasicMaterial({ color: ringColor, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false })
         );
         beam.position.y = 1.15;
         const prop = buildPropFn();
@@ -5820,7 +5853,7 @@
         state.taskMeshes[key] = { group: g, prop, ring, beam, x, z };
       }
 
-      addTask('teeth', 3.4, -4.15, 0x06b6d4, () => {
+      addTask('teeth', 3.4, -4.15, 0x22c55e, () => {
         const g = new THREE.Group();
         const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.68, 10), makeGlossyMat(0x06b6d4, 0.25));
         handle.rotation.z = 0.55;
@@ -5834,7 +5867,7 @@
       });
 
       const eqBag = getEquippedBag();
-      addTask('bag', -2.35, 3.25, eqBag.color, () => {
+      addTask('bag', -5.02, 1.48, 0x22c55e, () => {
         const g = new THREE.Group();
         const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.24), makeMat(eqBag.color, 0.65));
         const p = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.2, 0.08), makeMat(eqBag.accent, 0.65));
@@ -5844,7 +5877,7 @@
         return g;
       });
 
-      addTask('breakfast', 2.45, 4.15, 0xf59e0b, () => {
+      addTask('breakfast', 4.48, 1.72, 0x22c55e, () => {
         const g = new THREE.Group();
         const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), makeGlossyMat(0xfacc15, 0.25));
         const milk = new THREE.Mesh(new THREE.CircleGeometry(0.25, 14), makeMat(0xffffff, 0.4));
@@ -5863,6 +5896,18 @@
       exitRing.position.set(0, 0.08, 5.5);
       houseGroup.add(exitRing);
       state.exitRing = exitRing;
+
+      // Subtle glowing tap-to-walk target ring inside the house
+      const tapMarker = new THREE.Mesh(
+        new THREE.RingGeometry(0.24, 0.36, 20),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      tapMarker.rotation.x = -Math.PI / 2;
+      tapMarker.position.y = 0.078;
+      tapMarker.visible = false;
+      houseGroup.add(tapMarker);
+      houseTarget.active = false;
+      houseTarget.mesh = tapMarker;
 
       state.player = createStudentCharacter(false, true, getEquippedHair(), eqBag.color, eqBag.accent, getEquippedHelmet());
       if (state.player.backpack) state.player.backpack.visible = false;
@@ -6179,15 +6224,7 @@
 
       // Ground lowered to -0.22 with consistent segment density so it never pokes through hills
       const streetGroundTex = !isSnow
-        ? (() => {
-            const t = new THREE.TextureLoader().load('./art/lawn-grass.jpg');
-            t.wrapS = THREE.RepeatWrapping;
-            t.wrapT = THREE.RepeatWrapping;
-            t.repeat.set(20, Math.ceil(totalLen / 8));
-            t.anisotropy = 8;
-            t.encoding = THREE.sRGBEncoding;
-            return t;
-          })()
+        ? getSharedLawnTexture(20, Math.ceil(totalLen / 8), 8)
         : getProceduralTexture('snow', 18, Math.ceil(totalLen / 14));
       const groundMat = new THREE.MeshStandardMaterial({
         map: streetGroundTex,
@@ -6776,8 +6813,10 @@
         const laneIdx = i % 2 === 0 ? 1 : 2;
         const dir = laneIdx === 1 ? 1 : -1;
         const pathInfo = getCarPathInfo(laneIdx);
-        const spacing = (pathInfo.total - 38) / Math.max(1, cfg.carCount);
-        const s = 38 + i * spacing;
+        // Generous 72m+ clear runway at the start before the first oncoming vehicle appears!
+        const firstCarS = 84;
+        const spacing = (pathInfo.total - (firstCarS + 10)) / Math.max(1, cfg.carCount);
+        const s = firstCarS + i * spacing;
         const pose = sampleCarPath(s, laneIdx, dir);
         const usePlow = isSnow && (i % 2 === 0);
         const useBus = !isSnow && ((i === 1 && cfg.carCount <= 2) || (i > 0 && i % 3 === 0));
@@ -6820,9 +6859,10 @@
       const carpetMat = makeMat(0xdc2626, 0.78, 0.05);
       carpetMat.polygonOffset = true;
       carpetMat.polygonOffsetFactor = -3;
-      const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 10.0), carpetMat);
+      const carpet = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 10.0), carpetMat);
       carpet.rotation.x = -Math.PI / 2;
       carpet.position.set(0, finishY + 0.23, finishZ + 0.3);
+      carpet.receiveShadow = true;
       streetGroup.add(carpet);
 
       const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -2 });
@@ -7155,10 +7195,10 @@
         const f = createStudentCharacter(false, true, ch.hair, ch.bagColor, ch.bikeAccent, null, ch.skinColor);
         f.shirtMat.color.setHex(ch.shirtColor);
         if (f.pantsMat) f.pantsMat.color.setHex(ch.pantsColor);
-        f.group.position.set(fp.x, finishY + 0.14, fp.z);
+        f.group.position.set(fp.x, finishY + 0.23, fp.z);
         f.group.rotation.y = fp.rot;
         streetGroup.add(f.group);
-        const friendEntry = { char: f, baseY: finishY + 0.14, phase: idx * 1.4, glbMixer: null };
+        const friendEntry = { char: f, baseY: finishY + 0.23, phase: idx * 1.4, glbMixer: null };
         state.schoolFriends.push(friendEntry);
         attachRecoloredBoyGlb(f.group, {
           modelName: ch.id,
@@ -7974,11 +8014,17 @@
         const stoneMat = makeStylizedMat(0x6b7280, 0.9, 0.04);
         const mossStoneMat = makeStylizedMat(0x166534, 0.9, 0.02);
 
-        // A PLAYFUL TROOP OF 3 MONKEYS running around close together as a group!
+        // 4 DISTINCT JUNGLE MONKEYS: 1 boxing, 1 jumping, 1 diving into another lane, & 1 fleeing up the track!
         const monkeyFur = makeStylizedMat(0x7c2d12, 0.84, 0.02);
         const monkeyFace = makeStylizedMat(0xfed7aa, 0.82, 0.02);
         const mEyeMat = makeMat(0x0f172a, 0.2);
-        [-268, -276, -284].forEach((mz, mi) => {
+        const monkeySpecs = [
+          { role: 'boxing',  z: -242, laneIdx: 1, targetLane: 1 },
+          { role: 'jumping', z: -298, laneIdx: 4, targetLane: 4 },
+          { role: 'diving',  z: -502, laneIdx: 0, targetLane: 2 },
+          { role: 'fleeing', z: -558, laneIdx: 3, targetLane: 3 }
+        ];
+        monkeySpecs.forEach((ms, mi) => {
           const mg = new THREE.Group();
           const mBody = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), monkeyFur);
           mBody.scale.set(0.85, 1.1, 0.85);
@@ -7998,14 +8044,14 @@
           mTail.position.set(0, 0.65, -0.35);
           mTail.rotation.y = Math.PI / 2;
 
-          // Articulated monkey arms & legs with tan paws/feet!
+          const gloveMat = makeStylizedMat(0xef4444, 0.45, 0.08);
           const mArms = [];
           [-0.28, 0.28].forEach(ax => {
             const armPiv = new THREE.Group();
             armPiv.position.set(ax, 0.72, 0.02);
             const armMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.44, 6), monkeyFur);
             armMesh.position.y = -0.2;
-            const paw = new THREE.Mesh(new THREE.SphereGeometry(0.068, 6, 6), monkeyFace);
+            const paw = new THREE.Mesh(new THREE.SphereGeometry(ms.role === 'boxing' ? 0.115 : 0.068, 8, 6), ms.role === 'boxing' ? gloveMat : monkeyFace);
             paw.position.y = -0.42;
             armPiv.add(armMesh, paw);
             mg.add(armPiv);
@@ -8026,21 +8072,89 @@
           });
 
           mg.add(mBody, mHead, mSnout, mTail);
-          mg.scale.setScalar(1.22);
+          mg.scale.setScalar(1.24);
 
-          const mx = -3.2 + mi * 3.2;
-          mg.position.set(mx, getRoadHeight(mz), mz);
+          const mx = activeLanes[ms.laneIdx];
+          mg.position.set(mx, getRoadHeight(ms.z), ms.z);
+          mg.rotation.y = ms.role === 'fleeing' ? Math.PI : 0;
           streetGroup.add(mg);
-          state.jungleMonkeys.push({
+          const mEntry = {
             group: mg,
+            role: ms.role,
             arms: mArms,
             legs: mLegs,
             x: mx,
-            z: mz,
-            dir: mi % 2 === 0 ? 1 : -1,
-            speed: 3.3 + mi * 0.45,
-            phase: mi * 1.4
-          });
+            z: ms.z,
+            startX: mx,
+            targetX: activeLanes[ms.targetLane],
+            laneIdx: ms.laneIdx,
+            diveT: 0,
+            fleeing: false,
+            phase: mi * 1.4,
+            glbMixer: null
+          };
+          state.jungleMonkeys.push(mEntry);
+
+          // Automatic drop-in support for www/models/monkey.glb (direct gltfLoader load so SkinnedMesh skeleton binds cleanly in Three r128!)
+          if (gltfLoader && AVAILABLE_GLB_MODELS.monkey) {
+            gltfLoader.load('./models/monkey.glb?v=12j', gltf => {
+              if (!gltf || !gltf.scene || !mg) return;
+              const mModel = gltf.scene;
+              mModel.position.set(0, 0, 0);
+              mModel.rotation.set(0, 0, 0);
+              mModel.scale.set(1, 1, 1);
+              mModel.updateMatrixWorld(true);
+              const box = new THREE.Box3().setFromObject(mModel);
+              const size = new THREE.Vector3();
+              const center = new THREE.Vector3();
+              box.getSize(size);
+              box.getCenter(center);
+              const scale = 1.25 / Math.max(0.001, size.y);
+              mModel.scale.setScalar(scale);
+              mModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+              normalizeCharacterGlbMaterials(mModel);
+              mg.scale.setScalar(1.0);
+              mg.children.forEach(c => { c.visible = false; });
+              mg.add(mModel);
+              if (gltf.animations && gltf.animations.length > 0) {
+                const mixer = new THREE.AnimationMixer(mModel);
+                const pickClip = re => gltf.animations.find(a => re.test(a.name)) || gltf.animations[0];
+                const makeAction = rawClip => {
+                  const clip = rawClip.clone();
+                  clip.tracks.forEach(tr => {
+                    if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                      const v = tr.values, bx = v[0], bz = v[2];
+                      for (let k = 0; k < v.length; k += 3) { v[k] = bx; v[k + 2] = bz; }
+                    }
+                  });
+                  return mixer.clipAction(clip);
+                };
+                const actions = {
+                  idle: makeAction(pickClip(/dance|idle/i)),
+                  box: makeAction(pickClip(/box|punch|fight|hit|angry/i)),
+                  jump: makeAction(pickClip(/jump|leap/i)),
+                  dive: makeAction(pickClip(/dive|roll|dash/i)),
+                  flee: makeAction(pickClip(/run|flee|walk/i))
+                };
+                actions.dive.setLoop(THREE.LoopOnce, 1);
+                actions.dive.clampWhenFinished = true;
+                const initKey = ms.role === 'boxing' ? 'box'
+                  : (ms.role === 'jumping' ? 'jump' : 'idle');
+                actions[initKey].time = (mi * 0.35) % Math.max(0.4, actions[initKey].getClip().duration || 1);
+                actions[initKey].play();
+                mEntry.glbMixer = mixer;
+                mEntry.glbCurAnim = initKey;
+                mEntry.setGlbAnim = (nextKey, fade = 0.16) => {
+                  if (!actions[nextKey] || mEntry.glbCurAnim === nextKey) return;
+                  const prev = actions[mEntry.glbCurAnim];
+                  const next = actions[nextKey];
+                  next.reset().fadeIn(fade).play();
+                  if (prev) prev.fadeOut(fade);
+                  mEntry.glbCurAnim = nextKey;
+                };
+              }
+            });
+          }
         });
 
         // ---- 1 PROWLING BLACK PANTHER ----
@@ -8290,8 +8404,59 @@
             legs: gLegs,
             x: gx,
             z: gz,
-            warned: false
+            warned: false,
+            angryTimer: 0,
+            isCharging: false,
+            glbMixer: null,
+            angryAction: null,
+            runAction: null,
+            activeAction: null
           };
+          // Swap in sculpted animated www/models/Gorilla.glb (direct gltfLoader load so SkinnedMesh skeleton binds cleanly in Three r128!)
+          if (gltfLoader && AVAILABLE_GLB_MODELS.Gorilla) {
+            gltfLoader.load('./models/Gorilla.glb?v=12i', gltf => {
+              if (!gltf || !gltf.scene || !state.jungleGorilla || state.jungleGorilla.group !== gg) return;
+              const gModel = gltf.scene;
+              gModel.position.set(0, 0, 0);
+              gModel.rotation.set(0, 0, 0);
+              gModel.scale.set(1, 1, 1);
+              gModel.updateMatrixWorld(true);
+              const box = new THREE.Box3().setFromObject(gModel);
+              const size = new THREE.Vector3();
+              const center = new THREE.Vector3();
+              box.getSize(size);
+              box.getCenter(center);
+              const scale = 2.65 / Math.max(0.001, size.y);
+              gModel.scale.setScalar(scale);
+              gModel.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
+              normalizeCharacterGlbMaterials(gModel);
+              gg.scale.setScalar(1.0);
+              gg.children.forEach(ch => { ch.visible = false; });
+              gg.add(gModel);
+              if (gltf.animations && gltf.animations.length > 0) {
+                const gMixer = new THREE.AnimationMixer(gModel);
+                const stripRootMotion = clip => {
+                  const c = clip.clone();
+                  c.tracks.forEach(tr => {
+                    if (/\.position$/i.test(tr.name) && /hips|root/i.test(tr.name)) {
+                      const v = tr.values, bx = v[0], bz = v[2];
+                      for (let k = 0; k < v.length; k += 3) { v[k] = bx; v[k + 2] = bz; }
+                    }
+                  });
+                  return c;
+                };
+                const rawAngry = gltf.animations.find(a => /angry/i.test(a.name)) || gltf.animations[0];
+                const rawRun = gltf.animations.find(a => /^run$/i.test(a.name) || /run/i.test(a.name)) || rawAngry;
+                const angryAct = gMixer.clipAction(stripRootMotion(rawAngry));
+                const runAct = gMixer.clipAction(stripRootMotion(rawRun));
+                angryAct.play();
+                state.jungleGorilla.glbMixer = gMixer;
+                state.jungleGorilla.angryAction = angryAct;
+                state.jungleGorilla.runAction = runAct;
+                state.jungleGorilla.activeAction = angryAct;
+              }
+            });
+          }
         }
 
         // 3. CROCODILE LAGOON JUMP (-824 -> -852, glowing emerald water + 5 SNAPPING CROCODILES!)
@@ -8948,8 +9113,8 @@
 
         // ---- ANCIENT MAYAN TEMPLE RUINS & DENSE JUNGLE BACKDROP BEHIND THE FINISH LINE ----
         const templeDarkStone = makeStylizedMat(0x4b5563, 0.92, 0.04);
-        // 1. Grand Stepped Mossy Stone Temple Pyramid rising behind the podium clearing
-        const pyrZ = finishZ - 46;
+        // 1. Grand Pyramid Ruins GLB rising behind the podium clearing (procedural tiers fallback if offline/missing)
+        const pyrZ = finishZ - 42;
         const pyrGrp = new THREE.Group();
         const tiers = [
           { w: 28, h: 4.2, d: 22, y: 2.1 },
@@ -8965,60 +9130,30 @@
           mTrim.position.y = tr.y + tr.h * 0.5;
           pyrGrp.add(blk, mTrim);
         });
-        // Temple summit sanctuary & doorway
         const sanctuary = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.4, 6.2), templeStone);
         sanctuary.position.y = 17.3;
         const sanctRoof = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.0, 7.0), templeMoss);
         sanctRoof.position.y = 19.7;
         const doorway = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.0, 0.4), makeMat(0x111827, 0.95));
         doorway.position.set(0, 16.6, 3.05);
-        // Central stone staircase climbing up the front of the pyramid
         const stairs = new THREE.Mesh(new THREE.BoxGeometry(5.2, 15.6, 1.6), templeDarkStone);
         stairs.position.set(0, 7.2, 9.2);
         stairs.rotation.x = -0.46;
         pyrGrp.add(sanctuary, sanctRoof, doorway, stairs);
         pyrGrp.position.set(0, finishY, pyrZ);
+        tryAttachGlb(pyrGrp, 'pyramid ruins', 19.0, 0, -0.05, false);
         streetGroup.add(pyrGrp);
 
-        // 2. Flanking ruined stone columns, broken walls & mossy blocks behind the finish line
-        [
-          { x: -15.5, z: finishZ - 18, h: 7.2, tilt: 0.08 },
-          { x: 15.5,  z: finishZ - 19, h: 6.4, tilt: -0.1 },
-          { x: -22.0, z: finishZ - 28, h: 8.8, tilt: -0.05 },
-          { x: 22.0,  z: finishZ - 27, h: 8.2, tilt: 0.06 },
-          { x: -12.0, z: finishZ - 32, h: 5.5, tilt: 0.14 },
-          { x: 12.5,  z: finishZ - 33, h: 5.8, tilt: -0.12 }
-        ].forEach(ruin => {
-          const rCol = new THREE.Mesh(new THREE.BoxGeometry(2.4, ruin.h, 2.4), templeStone);
-          rCol.position.set(ruin.x, finishY + ruin.h * 0.5, ruin.z);
-          rCol.rotation.z = ruin.tilt;
-          rCol.castShadow = true;
-          const rCap = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), templeMoss);
-          rCap.position.set(ruin.x - Math.sin(ruin.tilt) * ruin.h * 0.5, finishY + ruin.h, ruin.z);
-          rCap.rotation.z = ruin.tilt;
-          streetGroup.add(rCol, rCap);
-        });
-        // Broken low stone walls flanking the courtyard
-        [-18.5, 18.5].forEach(wx => {
-          const wall = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.2, 1.8), templeDarkStone);
-          wall.position.set(wx, finishY + 1.6, finishZ - 23);
-          wall.rotation.y = wx < 0 ? 0.25 : -0.25;
-          const wallMoss = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.5, 2.0), templeMoss);
-          wallMoss.position.set(wx, finishY + 3.35, finishZ - 23);
-          wallMoss.rotation.y = wx < 0 ? 0.25 : -0.25;
-          streetGroup.add(wall, wallMoss);
-        });
-
-        // 3. Dense towering rainforest backdrop surrounding & framing the ruins behind the finish line!
+        // 2. Dense towering rainforest backdrop surrounding & framing the pyramid ruins behind the finish line!
         if (state._createJungleCanopyTree3D && state._createPalmTree3D) {
           for (let bi = 0; bi < 44; bi++) {
             const bx = -46 + (bi % 11) * 9.2 + ((bi * 7) % 5) - 2;
             const row = Math.floor(bi / 11);
             const bz = finishZ - 17 - row * 12.5 - ((bi * 3) % 5);
-            // Keep the immediate podium clearing open in front of the temple
-            if (Math.abs(bx) < 12.5 && bz > finishZ - 32) continue;
-            // Keep the front face of the central pyramid visible
-            if (Math.abs(bx) < 15.5 && bz <= finishZ - 32 && bz >= finishZ - 54) continue;
+            // Keep the immediate podium clearing open in front of the ruins
+            if (Math.abs(bx) < 12.5 && bz > finishZ - 26) continue;
+            // Keep the sculpted pyramid ruins footprint clear of clipping trees
+            if (Math.abs(bx) < 21.5 && bz <= finishZ - 22 && bz >= finishZ - 62) continue;
             const bTree = (bi % 3 === 0)
               ? state._createPalmTree3D(bi + 41, true)
               : state._createJungleCanopyTree3D(bi + 19);
@@ -9399,6 +9534,7 @@
     const keys = {};
     const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
     const houseDrag = { active: false, pointerId: null, startX: 0, startY: 0, dx: 0, dy: 0 };
+    const houseTarget = { active: false, x: 0, z: 0, mesh: null };
     const streetSwipe = { pointerId: null, startX: 0, swiped: false };
     const pedalTouch = { pointerId: null, startX: 0, swiped: false };
 
@@ -9472,15 +9608,56 @@
       ui.joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
     }
 
+    const houseRaycaster = new THREE.Raycaster();
+    const houseFloorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const houseHitPt = new THREE.Vector3();
+    function setHouseWalkTargetFromPointer(clientX, clientY) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ndc = new THREE.Vector2(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1
+      );
+      houseRaycaster.setFromCamera(ndc, camera);
+      if (!houseRaycaster.ray.intersectPlane(houseFloorPlane, houseHitPt)) return;
+
+      const frontOpen = Object.values(state.tasks).every(Boolean);
+      const tx = Math.max(-5.5, Math.min(5.5, houseHitPt.x));
+      const tz = Math.max(-5.5, Math.min(frontOpen ? 6.4 : 5.32, houseHitPt.z));
+
+      let gx = tx, gz = tz;
+      if (isCollidingHouse(gx, gz, 0.44)) {
+        // Snap touched spot inside furniture/wall to the nearest clear walkable tile
+        let found = false;
+        for (let rad = 0.28; rad <= 2.2 && !found; rad += 0.28) {
+          for (let ai = 0; ai < 12; ai++) {
+            const ang = (ai / 12) * Math.PI * 2;
+            const cx = tx + Math.cos(ang) * rad;
+            const cz = tz + Math.sin(ang) * rad;
+            if (!isCollidingHouse(cx, cz, 0.44)) {
+              gx = cx; gz = cz; found = true; break;
+            }
+          }
+        }
+        if (!found) return;
+      }
+      houseTarget.active = true;
+      houseTarget.x = gx;
+      houseTarget.z = gz;
+      if (houseTarget.mesh) {
+        houseTarget.mesh.position.set(gx, 0.082, gz);
+        houseTarget.mesh.visible = true;
+      }
+    }
+
     renderer.domElement.addEventListener('pointerdown', e => {
       audio.unlock();
-      if (state.mode === 'house' && houseDrag.pointerId === null) {
+      if (state.mode === 'house') {
         houseDrag.active = true;
         houseDrag.pointerId = e.pointerId;
         houseDrag.startX = e.clientX;
         houseDrag.startY = e.clientY;
-        houseDrag.dx = 0;
-        houseDrag.dy = 0;
+        setHouseWalkTargetFromPointer(e.clientX, e.clientY);
       } else if (state.mode === 'street' && streetSwipe.pointerId === null) {
         streetSwipe.pointerId = e.pointerId;
         streetSwipe.startX = e.clientX;
@@ -9490,18 +9667,7 @@
 
     window.addEventListener('pointermove', e => {
       if (state.mode === 'house' && houseDrag.active && e.pointerId === houseDrag.pointerId) {
-        let dx = e.clientX - houseDrag.startX;
-        let dy = e.clientY - houseDrag.startY;
-        const maxD = 54;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 8) {
-          const mag = Math.min(1, dist / maxD);
-          houseDrag.dx = (dx / dist) * mag;
-          houseDrag.dy = (dy / dist) * mag;
-        } else {
-          houseDrag.dx = 0;
-          houseDrag.dy = 0;
-        }
+        setHouseWalkTargetFromPointer(e.clientX, e.clientY);
       }
       if (state.mode === 'street' && e.pointerId === streetSwipe.pointerId && !streetSwipe.swiped) {
         const diff = e.clientX - streetSwipe.startX;
@@ -9822,8 +9988,15 @@
 
     function startLevel(idx) {
       stopCelebrationEffects();
-      state.levelIndex = idx;
-      const cfg = LEVELS[idx];
+      resetAllInputState();
+      if (splashOverlayTimer) { clearTimeout(splashOverlayTimer); splashOverlayTimer = null; }
+      if (splashOverlayEl) splashOverlayEl.classList.remove('active');
+
+      const safeIdx = (typeof idx === 'number' && idx >= 0 && idx < LEVELS.length) ? idx : 0;
+      state.levelIndex = safeIdx;
+      const cfg = LEVELS[safeIdx];
+      state.podiumScene = null;
+      state.frontDoorOpenedSound = false;
       state.isMountain = !!cfg.isMountain;
       state.isMountainRace = !!cfg.isMountainRace;
       state.isCanyon = !!cfg.isCanyon;
@@ -9832,6 +10005,11 @@
       state.cliffLaunched = false;
       state.riverLaunched = false;
       state.pupFloatT = 0;
+      state.stunTimer = 0;
+      state.invulnTimer = 0;
+      state.slowTimer = 0;
+      state.pedalBoostTimer = 0;
+      camShakeTimer = 0;
       state.routeLength = cfg.routeLength;
       state.hillAmp = cfg.hillAmp;
       state.timeLeft = cfg.timeLimit;
@@ -9847,6 +10025,8 @@
       if (diffOverlayEl) diffOverlayEl.classList.add('hidden');
       const levelsOverlayEl = document.getElementById('levels-overlay');
       if (levelsOverlayEl) levelsOverlayEl.classList.add('hidden');
+      const settingsOverlayEl = document.getElementById('settings-overlay');
+      if (settingsOverlayEl) settingsOverlayEl.classList.add('hidden');
       ui.hofOverlay.classList.add('hidden');
       ui.shopOverlay.classList.add('hidden');
       ui.pauseOverlay.classList.add('hidden');
@@ -9899,6 +10079,7 @@
       applyWeatherTheme(cfg.isSnow ? 'snow' : 'sunny');
       snowParticles.visible = !!cfg.isSnow;
 
+      clearGroup(streetGroup);
       buildHouseWorld(!!cfg.isSnow, cfg.id);
       houseGroup.visible = true;
       streetGroup.visible = false;
@@ -9954,9 +10135,79 @@
       showToast(cfg.isSnow ? '❄️ Watch out for Snow Ploughs & Snowmen!' : '🚲 Pedal & Swipe to Sunnyvale School!', 2200);
     }
 
+    function resetAllInputState() {
+      if (joy.pointerId !== null && ui.joystickZone && ui.joystickZone.releasePointerCapture) {
+        try { ui.joystickZone.releasePointerCapture(joy.pointerId); } catch (e) {}
+      }
+      joy.active = false;
+      joy.pointerId = null;
+      joy.dx = 0;
+      joy.dy = 0;
+      if (ui.joystickKnob) ui.joystickKnob.style.transform = 'translate(0px, 0px)';
+
+      houseDrag.active = false;
+      houseDrag.pointerId = null;
+      houseDrag.dx = 0;
+      houseDrag.dy = 0;
+
+      houseTarget.active = false;
+      if (houseTarget.mesh) houseTarget.mesh.visible = false;
+
+      streetSwipe.pointerId = null;
+      streetSwipe.swiped = false;
+
+      if (pedalTouch.pointerId !== null && ui.btnPedal && ui.btnPedal.releasePointerCapture) {
+        try { ui.btnPedal.releasePointerCapture(pedalTouch.pointerId); } catch (e) {}
+      }
+      pedalTouch.pointerId = null;
+      pedalTouch.swiped = false;
+      state.pedaling = false;
+      if (ui.btnPedal) ui.btnPedal.classList.remove('active');
+
+      Object.keys(keys).forEach(k => { keys[k] = false; });
+    }
+
+    function bindTapButton(el, handler) {
+      if (!el) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let trackingTouch = false;
+      let lastFireAt = 0;
+      const fire = e => {
+        const now = performance.now();
+        if (now - lastFireAt < 220) return;
+        lastFireAt = now;
+        if (e) e.stopPropagation();
+        audio.unlock();
+        handler();
+      };
+      el.addEventListener('touchstart', e => {
+        if (!e.touches || !e.touches[0]) return;
+        trackingTouch = true;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener('touchend', e => {
+        if (!trackingTouch || !e.changedTouches || !e.changedTouches[0]) return;
+        trackingTouch = false;
+        const ct = e.changedTouches[0];
+        if (Math.hypot(ct.clientX - touchStartX, ct.clientY - touchStartY) > 28) return;
+        const rect = el.getBoundingClientRect();
+        const pad = 16;
+        if (ct.clientX >= rect.left - pad && ct.clientX <= rect.right + pad &&
+            ct.clientY >= rect.top - pad && ct.clientY <= rect.bottom + pad) {
+          if (e.cancelable) e.preventDefault();
+          fire(e);
+        }
+      }, { passive: false });
+      el.addEventListener('touchcancel', () => { trackingTouch = false; }, { passive: true });
+      el.addEventListener('click', fire);
+    }
+
     function togglePause(pauseIt) {
       if (pauseIt) {
         if (state.mode !== 'house' && state.mode !== 'street') return;
+        resetAllInputState();
         state.prevMode = state.mode;
         state.mode = 'paused';
         ui.pauseOverlay.classList.remove('hidden');
@@ -9969,6 +10220,7 @@
     }
 
     function finishLevel(won) {
+      resetAllInputState();
       state.mode = 'result';
       state.lastRunWon = !!won;
       state.pedaling = false;
@@ -10223,6 +10475,8 @@
 
     function returnToMenu() {
       stopCelebrationEffects();
+      resetAllInputState();
+      state.podiumScene = null;
       state.mode = 'menu';
       state.pedaling = false;
       ui.btnPedal.classList.remove('active');
@@ -10277,15 +10531,15 @@
     ui.tabBags.addEventListener('click', () => { currentShopTab = 'bags'; renderShop(); });
     ui.tabHelmets.addEventListener('click', () => { currentShopTab = 'helmets'; renderShop(); });
 
-    ui.btnMusicToggle.addEventListener('click', toggleMusicSetting);
-    ui.btnPauseMusic.addEventListener('click', toggleMusicSetting);
-    ui.btnPause.addEventListener('click', () => togglePause(true));
-    ui.btnResume.addEventListener('click', () => togglePause(false));
-    ui.btnRestart.addEventListener('click', () => startLevel(state.levelIndex));
-    ui.btnQuit.addEventListener('click', returnToMenu);
+    bindTapButton(ui.btnMusicToggle, toggleMusicSetting);
+    bindTapButton(ui.btnPauseMusic, toggleMusicSetting);
+    bindTapButton(ui.btnPause, () => togglePause(true));
+    bindTapButton(ui.btnResume, () => togglePause(false));
+    bindTapButton(ui.btnRestart, () => startLevel(state.levelIndex));
+    bindTapButton(ui.btnQuit, returnToMenu);
 
-    ui.btnResRetry.addEventListener('click', () => startLevel(state.levelIndex));
-    ui.btnResNext.addEventListener('click', () => {
+    bindTapButton(ui.btnResRetry, () => startLevel(state.levelIndex));
+    bindTapButton(ui.btnResNext, () => {
       if (state.levelIndex + 1 < LEVELS.length) startLevel(state.levelIndex + 1);
       else returnToMenu();
     });
@@ -10381,7 +10635,7 @@
       });
     }
 
-    ui.btnResMenu.addEventListener('click', () => {
+    bindTapButton(ui.btnResMenu, () => {
       returnToMenu();
       if (levelsOverlay) levelsOverlay.classList.remove('hidden');
     });
@@ -10430,7 +10684,7 @@
     // =========================================================================
     function isCollidingHouse(nx, nz, r = 0.44) {
       if (nx < -6.0 + 0.15 + r || nx > 6.0 - 0.15 - r || nz < -6.0 + 0.15 + r) return true;
-      if (nz > 6.0 - 0.15 - r && Math.abs(nx) > 1.05) return true;
+      if (nz > 6.0 - 0.15 - r && Math.abs(nx) > 1.28) return true;
       // Keep the front door 100% solid while shut so the player never glitches through before collecting all 3 items!
       const frontDoorOpen = Object.values(state.tasks).every(Boolean);
       if (!frontDoorOpen && nz > 5.38) return true;
@@ -10464,19 +10718,85 @@
       if (keys['ArrowRight'] || keys['KeyD']) mx += 1;
       if (keys['ArrowUp'] || keys['KeyW']) mz -= 1;
       if (keys['ArrowDown'] || keys['KeyS']) mz += 1;
-      if (joy.active) {
-        mx += joy.dx;
-        mz += joy.dy;
-      } else if (houseDrag.active) {
-        mx += houseDrag.dx;
-        mz += houseDrag.dy;
+
+      const isHouseLineClear = (x0, z0, x1, z1) => {
+        const d = Math.hypot(x1 - x0, z1 - z0);
+        const steps = Math.max(2, Math.ceil(d / 0.28));
+        for (let s = 1; s < steps; s++) {
+          const f = s / steps;
+          if (isCollidingHouse(x0 + (x1 - x0) * f, z0 + (z1 - z0) * f, 0.42)) return false;
+        }
+        return true;
+      };
+      const findBestClearHouseNode = (px, pz) => {
+        let bestClear = -1, bestClearD = Infinity;
+        let bestAny = 0, bestAnyD = Infinity;
+        for (let i = 0; i < HOUSE_NAV_NODES.length; i++) {
+          const n = HOUSE_NAV_NODES[i];
+          const d = Math.hypot(n.x - px, n.z - pz);
+          if (d < bestAnyD) { bestAnyD = d; bestAny = n.id; }
+          if (d < bestClearD && isHouseLineClear(px, pz, n.x, n.z)) { bestClearD = d; bestClear = n.id; }
+        }
+        return bestClear !== -1 ? bestClear : bestAny;
+      };
+
+      if (Math.hypot(mx, mz) > 0.08 || joy.active) {
+        if (joy.active) { mx += joy.dx; mz += joy.dy; }
+        houseTarget.active = false;
+        if (houseTarget.mesh) houseTarget.mesh.visible = false;
+      } else if (houseTarget.active) {
+        const dRem = Math.hypot(houseTarget.x - state.playerX, houseTarget.z - state.playerZ);
+        if (dRem <= 0.22) {
+          houseTarget.active = false;
+          if (houseTarget.mesh) houseTarget.mesh.visible = false;
+        } else {
+          let goalX = houseTarget.x;
+          let goalZ = houseTarget.z;
+          if (!isHouseLineClear(state.playerX, state.playerZ, houseTarget.x, houseTarget.z)) {
+            const sId = findBestClearHouseNode(state.playerX, state.playerZ);
+            const gId = findBestClearHouseNode(houseTarget.x, houseTarget.z);
+            const nPath = (sId === gId) ? [sId] : [sId].concat(computeHousePath(sId, gId, 999, 999));
+            // String-pull to the furthest visible waypoint on the path for smooth cornering!
+            let pickedIdx = 0;
+            for (let pi = nPath.length - 1; pi >= 0; pi--) {
+              const nd = HOUSE_NAV_NODES[nPath[pi]];
+              if (isHouseLineClear(state.playerX, state.playerZ, nd.x, nd.z)) {
+                pickedIdx = pi;
+                break;
+              }
+            }
+            let nd = HOUSE_NAV_NODES[nPath[pickedIdx]];
+            if (Math.hypot(nd.x - state.playerX, nd.z - state.playerZ) < 0.35) {
+              if (pickedIdx + 1 < nPath.length) {
+                nd = HOUSE_NAV_NODES[nPath[pickedIdx + 1]];
+                goalX = nd.x; goalZ = nd.z;
+              } else {
+                goalX = houseTarget.x; goalZ = houseTarget.z;
+              }
+            } else {
+              goalX = nd.x; goalZ = nd.z;
+            }
+          }
+          const gdx = goalX - state.playerX;
+          const gdz = goalZ - state.playerZ;
+          const gLen = Math.hypot(gdx, gdz);
+          if (gLen > 0.04) {
+            mx = gdx / gLen;
+            mz = gdz / gLen;
+          }
+        }
+      }
+
+      if (houseTarget.mesh && houseTarget.mesh.visible) {
+        const pulse = 1.0 + Math.sin(t * 7.0) * 0.16;
+        houseTarget.mesh.scale.setScalar(pulse);
       }
 
       const mag = Math.hypot(mx, mz);
-      const speed = 4.86;
+      const speed = 5.4;
       const targetVx = mag > 0.08 ? (mx * (Math.min(1, mag) / mag) * speed) : 0;
       const targetVz = mag > 0.08 ? (mz * (Math.min(1, mag) / mag) * speed) : 0;
-      const accel = mag > 0.08 ? Math.min(1, dt * 14) : Math.min(1, dt * 16);
+      const accel = mag > 0.08 ? Math.min(1, dt * 18) : Math.min(1, dt * 20);
       state.playerVelX = (state.playerVelX || 0) + (targetVx - (state.playerVelX || 0)) * accel;
       state.playerVelZ = (state.playerVelZ || 0) + (targetVz - (state.playerVelZ || 0)) * accel;
       const curSpd = Math.hypot(state.playerVelX, state.playerVelZ);
@@ -10491,12 +10811,31 @@
           if (!isCollidingHouse(state.playerX + sx, state.playerZ)) {
             state.playerX += sx;
           } else {
-            state.playerVelX = 0;
+            // Gentle doorway corner-slide assist when walking perpendicular to a wall corner
+            let nudged = false;
+            if (Math.abs(sx) > Math.abs(sz) * 0.6) {
+              for (const nDir of [-1, 1]) {
+                if (!isCollidingHouse(state.playerX + sx, state.playerZ + nDir * 0.18)) {
+                  state.playerZ += nDir * Math.min(0.06, Math.abs(sx) * 0.8);
+                  nudged = true; break;
+                }
+              }
+            }
+            if (!nudged) state.playerVelX = 0;
           }
           if (!isCollidingHouse(state.playerX, state.playerZ + sz)) {
             state.playerZ += sz;
           } else {
-            state.playerVelZ = 0;
+            let nudged = false;
+            if (Math.abs(sz) > Math.abs(sx) * 0.6) {
+              for (const nDir of [-1, 1]) {
+                if (!isCollidingHouse(state.playerX + nDir * 0.18, state.playerZ + sz)) {
+                  state.playerX += nDir * Math.min(0.06, Math.abs(sz) * 0.8);
+                  nudged = true; break;
+                }
+              }
+            }
+            if (!nudged) state.playerVelZ = 0;
           }
         }
         if (mag > 0.08) {
@@ -11239,32 +11578,90 @@
           return false;
         }
 
-        // Playful bounding jungle monkeys (bounce around any tree trunk OR jump ramp instead of clipping through!)
+        // 4 DISTINCT JUNGLE MONKEYS: 1 boxing, 1 jumping, 1 diving into another lane, & 1 fleeing (running up the track)!
         for (let i = 0; i < state.jungleMonkeys.length; i++) {
           const m = state.jungleMonkeys[i];
-          const nextMX = m.x + m.dir * m.speed * dt;
-          let hitObstacle = isPointNearRamp(nextMX, m.z, 1.05, 1.6);
-          if (!hitObstacle) {
-            for (let j = 0; j < state.trailTrees.length; j++) {
-              const tr = state.trailTrees[j];
-              if (Math.abs(tr.z - m.z) < 2.2 && Math.abs(tr.x - nextMX) < 1.55) { hitObstacle = true; break; }
+          const baseMY = getRoadHeight(m.z);
+          if (m.glbMixer) m.glbMixer.update(dt);
+
+          if (m.role === 'boxing') {
+            // Role 1: Boxing monkey squaring up and throwing rapid left-right punches!
+            m.x = m.startX + Math.sin(t * 4.2) * 0.45;
+            const swayY = m.glbMixer ? 0 : Math.abs(Math.sin(t * 9.5)) * 0.16;
+            m.group.position.set(m.x, baseMY + swayY, m.z);
+            m.group.rotation.y = Math.sin(t * 3.0) * 0.35;
+            if (!m.glbMixer && m.arms && m.legs) {
+              const jabL = Math.max(0, Math.sin(t * 14.0));
+              const jabR = Math.max(0, -Math.sin(t * 14.0));
+              m.arms[0].rotation.x = -0.95 - jabL * 0.95;
+              m.arms[1].rotation.x = -0.95 - jabR * 0.95;
+              m.legs[0].rotation.x = Math.sin(t * 9.5) * 0.25;
+              m.legs[1].rotation.x = -Math.sin(t * 9.5) * 0.25;
+            }
+          } else if (m.role === 'jumping') {
+            // Role 2: Jumping monkey launching high acrobatic leaps in its lane!
+            const jPhase = (t * 2.1 + m.phase) % 1.0;
+            const jumpH = Math.sin(jPhase * Math.PI) * 2.05;
+            m.group.position.set(m.x, baseMY + jumpH, m.z);
+            m.group.rotation.y = Math.sin(t * 2.4) * 0.25;
+            m.group.rotation.x = m.glbMixer ? 0 : (-Math.sin(jPhase * Math.PI) * 0.25);
+            if (!m.glbMixer && m.arms && m.legs) {
+              const up = Math.sin(jPhase * Math.PI);
+              m.arms[0].rotation.x = -up * 2.4;
+              m.arms[1].rotation.x = -up * 2.4;
+              m.legs[0].rotation.x = -up * 0.75;
+              m.legs[1].rotation.x = -up * 0.75;
+            }
+          } else if (m.role === 'diving') {
+            // Role 3: Monkey that waits by the side, then dives dramatically across into another lane!
+            const dToPlayer = state.bikeZ - m.z;
+            if (dToPlayer > 0 && dToPlayer <= 42 && m.diveT < 1.0) {
+              m.diveT = Math.min(1.0, m.diveT + dt * 1.45);
+            }
+            const u = m.diveT;
+            const arcY = Math.sin(u * Math.PI) * 1.15;
+            m.x = m.startX + (m.targetX - m.startX) * (u * (2 - u));
+            m.group.position.set(m.x, baseMY + arcY, m.z);
+            const isDiving = u > 0.01 && u < 0.98;
+            if (m.setGlbAnim) {
+              m.setGlbAnim(isDiving ? 'dive' : 'idle', 0.12);
+            }
+            const diveDir = (m.targetX - m.startX) >= 0 ? Math.PI / 2 : -Math.PI / 2;
+            m.group.rotation.y = isDiving ? diveDir : 0;
+            m.group.rotation.x = (!m.glbMixer && isDiving) ? 0.85 * Math.sin(u * Math.PI) : 0;
+            if (!m.glbMixer && m.arms && m.legs) {
+              m.arms[0].rotation.x = isDiving ? -2.2 : Math.sin(t * 6) * 0.2;
+              m.arms[1].rotation.x = isDiving ? -2.2 : -Math.sin(t * 6) * 0.2;
+              m.legs[0].rotation.x = isDiving ? 0.75 : 0;
+              m.legs[1].rotation.x = isDiving ? 0.75 : 0;
+            }
+          } else {
+            // Role 4: Fleeing monkey running away up/ahead along the track when the player gets close!
+            const dToPlayer = state.bikeZ - m.z;
+            if (dToPlayer > 0 && dToPlayer <= 58) m.fleeing = true;
+            if (m.fleeing && m.z > -state.routeLength + 32) {
+              m.z -= 13.5 * dt;
+              // Gently weave around trees ahead while fleeing
+              const swayX = Math.sin(t * 3.8 + m.phase) * 0.8;
+              const candX = Math.max(-7.5, Math.min(7.5, m.startX + swayX));
+              if (!isPointNearRamp(candX, m.z, 0.8, 1.5)) m.x = candX;
+            }
+            if (m.setGlbAnim) {
+              m.setGlbAnim(m.fleeing ? 'flee' : 'idle', 0.15);
+            }
+            const scurry = m.glbMixer ? 0 : (m.fleeing ? Math.abs(Math.sin(t * 16)) * 0.32 : Math.abs(Math.sin(t * 5)) * 0.08);
+            m.group.position.set(m.x, getRoadHeight(m.z) + scurry, m.z);
+            m.group.rotation.y = m.fleeing ? Math.PI : 0; // Face player while taunting, turn away when fleeing!
+            if (!m.glbMixer && m.arms && m.legs) {
+              const spd = m.fleeing ? 20 : 6;
+              const sw = Math.sin(t * spd) * (m.fleeing ? 0.95 : 0.25);
+              m.arms[0].rotation.x = sw;
+              m.arms[1].rotation.x = -sw;
+              m.legs[0].rotation.x = -sw * 0.95;
+              m.legs[1].rotation.x = sw * 0.95;
             }
           }
-          if (nextMX > 8.2 || nextMX < -8.2 || hitObstacle) {
-            m.dir = -m.dir;
-          } else {
-            m.x = nextMX;
-          }
-          const hop = Math.abs(Math.sin(t * 7.5 + m.phase)) * 0.72;
-          m.group.position.set(m.x, getRoadHeight(m.z) + hop, m.z);
-          m.group.rotation.y = m.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-          if (m.arms && m.legs) {
-            const mSwing = Math.sin(t * 14 + m.phase) * 0.85;
-            m.arms[0].rotation.x = mSwing;
-            m.arms[1].rotation.x = -mSwing;
-            m.legs[0].rotation.x = -mSwing * 0.9;
-            m.legs[1].rotation.x = mSwing * 0.9;
-          }
+
           if (airborneHeight < 1.5 && Math.abs(state.bikeX - m.x) < 0.95 && Math.abs(state.bikeZ - m.z) < 0.95) {
             triggerCrash('🐒 Cheeky monkey! Watch out!');
           }
@@ -11399,53 +11796,63 @@
           }
         }
 
-        // Big Silverback Gorilla in the final straight: beats chest -> points at player -> slowly moves into player's lane (dodgeable!)
+        // Big Silverback Gorilla (Gorilla.glb) in the final straight: gets ANGRY -> RUNS straight toward the player (dodgeable!)
         if (state.jungleGorilla) {
           const gor = state.jungleGorilla;
           const distToPlayer = state.bikeZ - gor.z; // Positive while player is approaching from +Z
           const dxPlayer = state.bikeX - gor.x;
           const baseY = getRoadHeight(gor.z);
+          if (gor.glbMixer) gor.glbMixer.update(dt);
 
-          if (distToPlayer > 0 && distToPlayer <= 72) {
+          if (distToPlayer > 0 && distToPlayer <= 84) {
             if (!gor.warned) {
               gor.warned = true;
-              showToast('🦍 Watch out! The Silverback Gorilla spotted you!', 2200);
+              gor.angryTimer = 1.6;
+              showToast('🦍 Watch out! The Silverback Gorilla is ANGRY!', 2200);
             }
-            // Turn head & body slightly toward the player
-            const aimYaw = Math.max(-0.55, Math.min(0.55, dxPlayer * 0.08));
-            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 6);
+            if (gor.angryTimer > 0) gor.angryTimer -= dt;
+            if (!gor.isCharging && (gor.angryTimer <= 0 || distToPlayer <= 54)) {
+              gor.isCharging = true;
+              if (gor.runAction && gor.activeAction !== gor.runAction) {
+                gor.runAction.reset().play();
+                if (gor.activeAction) gor.activeAction.crossFadeTo(gor.runAction, 0.22, false);
+                gor.activeAction = gor.runAction;
+              }
+            }
+
+            // Aim gorilla directly toward the player
+            const aimYaw = Math.atan2(dxPlayer, Math.max(2.0, distToPlayer));
+            gor.group.rotation.y += (aimYaw - gor.group.rotation.y) * Math.min(1, dt * 7);
             gor.head.rotation.y = aimYaw * 0.5;
 
-            // Point right arm straight forward at the player!
-            gor.pointFinger.visible = true;
-            gor.armR.rotation.x += (-1.52 - gor.armR.rotation.x) * Math.min(1, dt * 10);
-            gor.armR.rotation.z += (0.06 - gor.armR.rotation.z) * Math.min(1, dt * 10);
-
-            if (distToPlayer <= 52) {
-              // Lumber briskly sideways toward the player's lane (3.8 m/s — exciting but still cleanly dodgeable!)
-              const moveStep = Math.max(-3.8 * dt, Math.min(3.8 * dt, dxPlayer));
-              const nextGX = Math.max(-7.6, Math.min(7.6, gor.x + moveStep));
-              gor.x = nextGX;
-              const stomp = Math.sin(t * 12.0);
-              gor.group.position.set(gor.x, baseY + Math.abs(stomp) * 0.18, gor.z);
-              gor.legs[0].rotation.x = stomp * 0.52;
-              gor.legs[1].rotation.x = -stomp * 0.52;
-              gor.armL.rotation.x = -0.45 + stomp * 0.45;
-              gor.armL.rotation.z = -0.22;
+            if (gor.isCharging) {
+              // Run energetically toward the player (+Z uphill + lateral lane tracking!)
+              const moveStepX = Math.max(-4.8 * dt, Math.min(4.8 * dt, dxPlayer));
+              gor.x = Math.max(-7.6, Math.min(7.6, gor.x + moveStepX));
+              gor.z += 7.8 * dt;
+              const runY = getRoadHeight(gor.z);
+              const stomp = Math.sin(t * 14.0);
+              gor.group.position.set(gor.x, gor.glbMixer ? runY : (runY + Math.abs(stomp) * 0.18), gor.z);
+              gor.pointFinger.visible = false;
+              gor.legs[0].rotation.x = stomp * 0.65;
+              gor.legs[1].rotation.x = -stomp * 0.65;
+              gor.armL.rotation.x = -stomp * 0.72;
+              gor.armR.rotation.x = stomp * 0.72;
             } else {
-              // Pointing while giving a warning chest thump with left arm
-              const thump = Math.sin(t * 14);
-              gor.group.position.set(gor.x, baseY + Math.abs(thump) * 0.06, gor.z);
-              gor.armL.rotation.x = -1.05 + thump * 0.38;
+              // Angry chest-pounding roar right before charging!
+              const thump = Math.sin(t * 16);
+              gor.group.position.set(gor.x, gor.glbMixer ? baseY : (baseY + Math.abs(thump) * 0.08), gor.z);
+              gor.pointFinger.visible = false;
+              gor.armL.rotation.x = -1.15 + thump * 0.48;
               gor.armL.rotation.z = -0.58;
-              gor.legs[0].rotation.x *= 0.85;
-              gor.legs[1].rotation.x *= 0.85;
+              gor.armR.rotation.x = -1.15 - thump * 0.48;
+              gor.armR.rotation.z = 0.58;
             }
           } else {
-            // Far away (or already passed): Classic alternating chest-beating!
+            // Far away (or already passed): chest-beating idle facing uphill
             gor.pointFinger.visible = false;
             const beat = Math.sin(t * 14.5);
-            gor.group.position.set(gor.x, baseY + Math.abs(beat) * 0.08, gor.z);
+            gor.group.position.set(gor.x, gor.glbMixer ? baseY : (baseY + Math.abs(beat) * 0.08), gor.z);
             gor.group.rotation.y *= 0.92;
             gor.head.rotation.y = Math.sin(t * 3.5) * 0.14;
             gor.armL.rotation.x = -1.08 + beat * 0.42;

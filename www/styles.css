@@ -45,6 +45,7 @@
       -webkit-backdrop-filter: blur(8px);
       z-index: 40;
       overflow-y: auto;
+      touch-action: pan-y;
       transition: background 0.3s ease;
     }
 
@@ -183,6 +184,7 @@
       font-weight: 700;
       cursor: pointer;
       color: #fff;
+      touch-action: manipulation;
       transition: transform 0.12s ease, filter 0.12s ease;
       display: inline-flex;
       align-items: center;
@@ -194,7 +196,7 @@
     }
 
     .btn:active {
-      transform: translateY(3px);
+      transform: scale(0.97);
       box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
     }
 
@@ -736,6 +738,7 @@
 
     .hud-pause-btn {
       pointer-events: auto;
+      touch-action: manipulation;
       width: 42px;
       height: 42px;
       border-radius: 50%;
@@ -935,13 +938,16 @@
       border: 4px solid #bbf7d0;
       color: #fff;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 700;
+      line-height: 1.15;
+      padding: 8px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(22, 163, 74, 0.55);
       transition: transform 0.08s ease;
@@ -952,10 +958,108 @@
       background: radial-gradient(circle at 35% 30%, #86efac, #16a34a);
     }
 
+    .pedal-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.12;
+      max-width: 88px;
+    }
+
     .speed-tag {
       font-size: 11px;
       color: #dcfce7;
       opacity: 0.9;
+    }
+
+    /* ==================== LEVEL 1 TRANSLUCENT FINGER TUTORIALS ==================== */
+    .finger-hint {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0.82;
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.48));
+    }
+
+    .finger-house {
+      top: 56%;
+      left: 62%;
+    }
+
+    .finger-road {
+      bottom: max(136px, calc(env(safe-area-inset-bottom) + 124px));
+      left: 50%;
+    }
+
+    .finger-tap-ring {
+      position: absolute;
+      top: 2px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      background: rgba(56, 189, 248, 0.25);
+      animation: fingerTapRing 1.4s ease-out infinite;
+    }
+
+    .finger-house .finger-icon {
+      animation: fingerTapPress 1.4s ease-in-out infinite;
+    }
+
+    .finger-swipe-track {
+      width: 170px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      margin-bottom: -8px;
+    }
+
+    .swipe-arrow {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .finger-swipe-anim {
+      animation: fingerSwipeSide 1.7s ease-in-out infinite;
+    }
+
+    .finger-caption {
+      margin-top: 2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.56);
+      color: rgba(248, 250, 252, 0.92);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @keyframes fingerTapPress {
+      0%, 100% { transform: translate(6px, 14px) scale(1); }
+      45% { transform: translate(0px, 6px) scale(0.88); }
+      65% { transform: translate(0px, 6px) scale(0.88); }
+    }
+
+    @keyframes fingerTapRing {
+      0% { transform: scale(0.5); opacity: 0; }
+      40% { transform: scale(0.7); opacity: 0.95; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    @keyframes fingerSwipeSide {
+      0%, 100% { transform: translateX(-52px) rotate(-8deg); }
+      50% { transform: translateX(52px) rotate(8deg); }
     }
 
     /* Result / Pause stats */

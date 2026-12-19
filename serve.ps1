@@ -26,7 +26,7 @@ try {
   while ($Listener.IsListening) {
     $Context = $Listener.GetContext()
     try {
-      $ReqPath = $Context.Request.Url.AbsolutePath
+      $ReqPath = [System.Uri]::UnescapeDataString($Context.Request.Url.AbsolutePath)
       if ($ReqPath -eq '/') { $ReqPath = '/index.html' }
       $SafeRel = $ReqPath.TrimStart('/').Replace('/', [System.IO.Path]::DirectorySeparatorChar)
       $FullPath = Join-Path $Root $SafeRel
