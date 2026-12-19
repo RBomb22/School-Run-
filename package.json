@@ -1,6 +1,6 @@
 {
   "name": "school-run",
-  "version": "8.0.0",
+  "version": "14.0.0",
   "description": "School Run! — 3D morning rush & downhill mountain biking arcade game packaged for Web and Apple iOS App Store.",
   "private": true,
   "scripts": {

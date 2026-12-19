@@ -25,6 +25,11 @@ workflows:
             npx cap add ios
           fi
           npx cap sync ios
+      - name: Generate iOS App Icons and Splash Screens
+        script: |
+          if [ -d "resources" ]; then
+            npm run assets
+          fi
       - name: Configure iOS Info.plist for full-screen game
         script: |
           /usr/libexec/PlistBuddy -c "Add :UIStatusBarHidden bool true" ios/App/App/Info.plist || \

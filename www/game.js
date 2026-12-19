@@ -267,7 +267,7 @@
         hillAmp: 0,
         rampCount: 15,
         treeCount: 72,
-        hikerCount: 38,
+        hikerCount: 19,
         crashPenalty: 1.0,
         stunDuration: 0.85,
         rewardStars: 12,
