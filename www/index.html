@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=12zb" />
+  <link rel="stylesheet" href="./styles.css?v=12zg" />
   <script src="./vendor/three.min.js"></script>
   <script src="./vendor/GLTFLoader.js"></script>
 </head>
@@ -96,7 +96,7 @@
   <!-- ==================== MAIN MENU (HOME SCREEN) ==================== -->
   <div id="menu-overlay" class="overlay menu-bg home-screen">
     <div class="home-topbar">
-      <div class="star-pill home-star-pill">⭐ <span id="menu-stars">50</span></div>
+      <div class="star-pill home-star-pill">⭐ <span id="menu-stars">5</span></div>
       <div class="icon-row">
         <button class="btn btn-secondary home-icon-btn" id="btn-music-toggle">🔊 Music</button>
         <button class="btn btn-secondary home-icon-btn" id="btn-open-settings" aria-label="Settings and Privacy">⚙️</button>
@@ -117,7 +117,7 @@
     <div class="card char-card-wrap">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:24px;">🎒 Choose Your Character</h2>
-        <div class="star-pill">⭐ <span id="char-stars">50</span></div>
+        <div class="star-pill">⭐ <span id="char-stars">5</span></div>
       </div>
       <div class="char-select-grid" id="char-select-grid"></div>
       <button class="btn btn-success" style="width:100%;font-size:17px;" id="btn-char-continue">▶ Level Select</button>
@@ -130,22 +130,17 @@
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:24px;">🎯 Select Mode</h2>
-        <div class="star-pill">⭐ <span id="diff-stars">50</span></div>
+        <div class="menu-top-actions">
+          <button class="btn btn-shop header-shop-btn" id="btn-diff-shop">🛍️ Shop</button>
+          <div class="star-pill">⭐ <span id="diff-stars">5</span></div>
+        </div>
       </div>
       <div class="diff-list">
-        <button class="diff-btn diff-easy" id="btn-diff-easy">
-          <div class="diff-thumb"><img src="./art/diff-easy.jpg" alt="Easy School Run" /></div>
+        <button class="diff-btn diff-easy" id="btn-diff-school">
+          <div class="diff-thumb"><img src="./art/diff-easy.jpg" alt="School Run" /></div>
           <div class="diff-info">
-            <div class="diff-title">☀️ Easy School Run</div>
-            <div class="diff-sub">Levels 1–5 · Sunny neighbourhood runs</div>
-          </div>
-          <div class="diff-arrow">›</div>
-        </button>
-        <button class="diff-btn diff-hard" id="btn-diff-hard">
-          <div class="diff-thumb"><img src="./art/diff-hard.jpg" alt="Late School Run" /></div>
-          <div class="diff-info">
-            <div class="diff-title">❄️ Late School Run</div>
-            <div class="diff-sub">Levels 6–10 · Busy traffic &amp; winter snow</div>
+            <div class="diff-title">🏫 School Run</div>
+            <div class="diff-sub">Levels 1–10 · Sunny &amp; winter snow runs</div>
           </div>
           <div class="diff-arrow">›</div>
         </button>
@@ -167,7 +162,10 @@
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:24px;" id="levels-title">🗺️ Select Level</h2>
-        <div class="star-pill">⭐ <span id="levels-stars">50</span></div>
+        <div class="menu-top-actions">
+          <button class="btn btn-shop header-shop-btn" id="btn-levels-shop">🛍️ Shop</button>
+          <div class="star-pill">⭐ <span id="levels-stars">5</span></div>
+        </div>
       </div>
       <p class="subtitle" style="margin-top:-6px;">Select a level to start your School Run!</p>
       <div class="level-list" id="level-list"></div>
@@ -193,7 +191,7 @@
     <div class="card">
       <div class="menu-top-row">
         <h2 style="margin:0;font-size:22px;">🛍️ Gear Shop</h2>
-        <div class="star-pill">⭐ <span id="shop-stars">50</span></div>
+        <div class="star-pill">⭐ <span id="shop-stars">5</span></div>
       </div>
       <div class="shop-tabs">
         <button class="btn btn-primary" id="tab-bikes">🚲 Bikes</button>
@@ -270,6 +268,6 @@
     </div>
   </div>
 
-  <script src="./game.js?v=12zd"></script>
+  <script src="./game.js?v=12zh"></script>
 </body>
 </html>

@@ -176,7 +176,8 @@
         stunDuration: 0.85,
         rewardStars: 8,
         isSnow: true,
-        isMountain: false
+        isMountain: false,
+        requiresPrevLevel: 5
       },
       {
         id: 7,
@@ -432,12 +433,14 @@
       return CHARACTER_CATALOG.filter(c => c.id !== selId);
     }
 
-    // Fresh Version 5 save slot starting with 50 stars
+    // Fresh Version 5 save slot starting with 5 stars
     const SAVE_KEY = 'school_run_3d_save_v5';
     let saveData = {
-      stars: 50,
+      stars: 5,
       clearedLevels: [],
       bestTimes: {},
+      bestChars: {},
+      raceBestMedals: {},
       ownedBikes: ['red_cruiser'],
       equippedBike: 'red_cruiser',
       ownedHair: ['short_brown'],
@@ -498,6 +501,9 @@
       if (!parsed || typeof parsed !== 'object') return;
       saveData = Object.assign(saveData, parsed);
       if (!saveData.bestTimes || typeof saveData.bestTimes !== 'object') saveData.bestTimes = {};
+      if (!saveData.bestChars || typeof saveData.bestChars !== 'object') saveData.bestChars = {};
+      if (!saveData.raceBestMedals || typeof saveData.raceBestMedals !== 'object') saveData.raceBestMedals = {};
+      if (saveData.raceBestMedal && !saveData.raceBestMedals[12]) saveData.raceBestMedals[12] = saveData.raceBestMedal;
       if (!Array.isArray(saveData.clearedLevels)) saveData.clearedLevels = [];
       if (!Array.isArray(saveData.ownedBikes)) saveData.ownedBikes = ['red_cruiser'];
       const validBikeIds = new Set(BIKE_CATALOG.map(b => b.id));
@@ -1036,6 +1042,7 @@
     const bakedGlbTexCache = new WeakMap();
     function bakeSafeGlbTexture(tex, maxDim = 512) {
       if (!tex || !tex.image) return tex;
+      if (tex.userData && tex.userData.bakedSafe) return tex;
       if (!IS_MOBILE_GPU) {
         tex.encoding = THREE.sRGBEncoding;
         return tex;
@@ -1064,8 +1071,10 @@
         safeTex.magFilter = THREE.LinearFilter;
         safeTex.anisotropy = 1;
         safeTex.encoding = THREE.sRGBEncoding;
+        safeTex.userData = { bakedSafe: true, sharedAsset: true };
         safeTex.needsUpdate = true;
         bakedGlbTexCache.set(tex, safeTex);
+        bakedGlbTexCache.set(safeTex, safeTex);
         if (typeof img.close === 'function') { try { img.close(); } catch (e) {} }
         tex.dispose();
         return safeTex;
@@ -1290,8 +1299,10 @@
         const tex = new THREE.CanvasTexture(canvas);
         tex.encoding = THREE.sRGBEncoding;
         tex.flipY = srcTex.flipY;
-        tex.wrapS = srcTex.wrapS;
-        tex.wrapT = srcTex.wrapT;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.anisotropy = 1;
+        tex.userData = { bakedSafe: true, sharedAsset: true };
         tex.needsUpdate = true;
         recoloredChildTexCache[key] = tex;
         return tex;
@@ -1337,6 +1348,31 @@
           o.material = Array.isArray(o.material) ? o.material.map(fixCharMat) : fixCharMat(o.material);
         }
       });
+    }
+
+    // Builds a mobile-safe MeshStandardMaterial for puppy.glb so textures never turn black on older iPads.
+    function createSafePuppyMaterial(mat, customCacheKey) {
+      const safeMap = mat.map ? bakeSafeGlbTexture(mat.map, 512) : null;
+      if (IS_MOBILE_GPU) {
+        if (mat.normalMap) { mat.normalMap.dispose(); mat.normalMap = null; }
+        if (mat.roughnessMap) { mat.roughnessMap.dispose(); mat.roughnessMap = null; }
+        if (mat.metalnessMap) { mat.metalnessMap.dispose(); mat.metalnessMap = null; }
+        if (mat.aoMap) { mat.aoMap.dispose(); mat.aoMap = null; }
+      }
+      const opts = {
+        map: safeMap,
+        color: safeMap ? 0xffffff : (mat.color || 0xffffff),
+        roughness: 0.78,
+        metalness: 0.04,
+        side: THREE.DoubleSide
+      };
+      if (mat.normalMap && !IS_MOBILE_GPU) {
+        opts.normalMap = mat.normalMap;
+        opts.normalScale = new THREE.Vector2(1.15, 1.15);
+      }
+      const stdMat = new THREE.MeshStandardMaterial(opts);
+      if (customCacheKey) stdMat.customProgramCacheKey = () => customCacheKey;
+      return stdMat;
     }
 
     // Loads an independent SkinnedMesh instance of any character GLB (boy, boy2, girl1, girl2) for school friends & podium rivals!
@@ -1456,8 +1492,10 @@
         const tex = new THREE.CanvasTexture(canvas);
         tex.encoding = THREE.sRGBEncoding;
         tex.flipY = srcTex.flipY;
-        tex.wrapS = srcTex.wrapS;
-        tex.wrapT = srcTex.wrapT;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.anisotropy = 1;
+        tex.userData = { bakedSafe: true, sharedAsset: true };
         tex.needsUpdate = true;
         recoloredBagTexCache[cacheKey] = tex;
         return tex;
@@ -1495,21 +1533,29 @@
             }
             if (obj.material) {
               const fixMat = mat => {
-                const recolored = mat.map ? recolorBackpackTexture(mat.map, primaryHex, accentHex) : null;
-                if (mat.map && !recolored) mat.map.encoding = THREE.sRGBEncoding;
+                const safeMap = mat.map ? bakeSafeGlbTexture(mat.map, 512) : null;
+                if (IS_MOBILE_GPU) {
+                  if (mat.normalMap) { mat.normalMap.dispose(); mat.normalMap = null; }
+                  if (mat.roughnessMap) { mat.roughnessMap.dispose(); mat.roughnessMap = null; }
+                  if (mat.metalnessMap) { mat.metalnessMap.dispose(); mat.metalnessMap = null; }
+                  if (mat.aoMap) { mat.aoMap.dispose(); mat.aoMap = null; }
+                }
+                const recolored = safeMap ? recolorBackpackTexture(safeMap, primaryHex, accentHex) : null;
+                const finalMap = recolored || safeMap || null;
                 const matOpts = {
-                  map: recolored || mat.map || null,
+                  map: finalMap,
                   color: recolored ? 0xffffff : primaryHex,
                   roughness: 0.72,
                   metalness: 0.05,
                   side: THREE.DoubleSide
                 };
-                if (mat.normalMap) {
+                if (mat.normalMap && !IS_MOBILE_GPU) {
                   matOpts.normalMap = mat.normalMap;
                   matOpts.normalScale = new THREE.Vector2(1.15, 1.15);
                 }
                 const stdMat = new THREE.MeshStandardMaterial(matOpts);
                 if (openTop) {
+                  stdMat.customProgramCacheKey = () => 'backpack_open_top_v1';
                   // Slice open the zipped top dome of backpack.glb so the puppy sits genuinely INSIDE the open bag!
                   stdMat.onBeforeCompile = shader => {
                     shader.uniforms.uBagClipY = { value: clipLocalY };
@@ -1888,14 +1934,24 @@
             }
             const hasTex = obj.material && !Array.isArray(obj.material) && obj.material.map;
             if (hasTex) {
-              obj.material.map.encoding = THREE.sRGBEncoding;
-              obj.material = new THREE.MeshStandardMaterial({
-                map: obj.material.map,
-                normalMap: obj.material.normalMap || null,
+              const rawMat = obj.material;
+              const safeMap = bakeSafeGlbTexture(rawMat.map, 512);
+              if (IS_MOBILE_GPU) {
+                if (rawMat.normalMap) { rawMat.normalMap.dispose(); rawMat.normalMap = null; }
+                if (rawMat.roughnessMap) { rawMat.roughnessMap.dispose(); rawMat.roughnessMap = null; }
+                if (rawMat.metalnessMap) { rawMat.metalnessMap.dispose(); rawMat.metalnessMap = null; }
+                if (rawMat.aoMap) { rawMat.aoMap.dispose(); rawMat.aoMap = null; }
+              }
+              const hOpts = {
+                map: safeMap,
                 roughness: 0.78,
                 metalness: 0.04,
                 side: THREE.DoubleSide
-              });
+              };
+              if (rawMat.normalMap && !IS_MOBILE_GPU) {
+                hOpts.normalMap = rawMat.normalMap;
+              }
+              obj.material = new THREE.MeshStandardMaterial(hOpts);
             } else {
               const houseMat = new THREE.MeshStandardMaterial({
                 color: 0xffffff,
@@ -1903,6 +1959,7 @@
                 metalness: 0.03,
                 side: THREE.DoubleSide
               });
+              houseMat.customProgramCacheKey = () => 'stylized_house_shader_v1';
               houseMat.onBeforeCompile = shader => {
                 shader.uniforms.uMinY = { value: minY };
                 shader.uniforms.uSpanY = { value: spanY };
@@ -2028,19 +2085,7 @@
             }
             if (obj.material) {
               const fixMat = mat => {
-                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
-                const opts = {
-                  map: mat.map || null,
-                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
-                  roughness: 0.78,
-                  metalness: 0.04,
-                  side: THREE.DoubleSide
-                };
-                if (mat.normalMap) {
-                  opts.normalMap = mat.normalMap;
-                  opts.normalScale = new THREE.Vector2(1.15, 1.15);
-                }
-                const stdMat = new THREE.MeshStandardMaterial(opts);
+                const stdMat = createSafePuppyMaterial(mat, 'backpack_puppy_clip_v1');
                 // Cleanly clip the puppy's lower torso/legs inside the bag so nothing ever pokes through the sides!
                 // During the Grand Canyon zero-G float (uInBag = 0, uFloat = 1), his full body pops out and waves all 4 legs + wags his tail!
                 stdMat.onBeforeCompile = shader => {
@@ -6051,19 +6096,7 @@
               state.puppy.glbUniforms = state.puppy.glbUniforms || [];
               state.puppy.glbUniforms.push(pupUniforms);
               const fixMat = mat => {
-                if (mat.map) mat.map.encoding = THREE.sRGBEncoding;
-                const opts = {
-                  map: mat.map || null,
-                  color: mat.map ? 0xffffff : (mat.color || 0xffffff),
-                  roughness: 0.78,
-                  metalness: 0.04,
-                  side: THREE.DoubleSide
-                };
-                if (mat.normalMap) {
-                  opts.normalMap = mat.normalMap;
-                  opts.normalScale = new THREE.Vector2(1.15, 1.15);
-                }
-                const newMat = new THREE.MeshStandardMaterial(opts);
+                const newMat = createSafePuppyMaterial(mat, 'house_puppy_trot_v1');
                 // Smooth GPU vertex animation: lively tail wagging + diagonal 4-paw trot stride!
                 newMat.onBeforeCompile = shader => {
                   shader.uniforms.uTime = pupUniforms.uTime;
@@ -9748,7 +9781,7 @@
       });
     }
 
-    let selectedDifficulty = 'easy';
+    let selectedDifficulty = 'school';
 
     function renderMenuLevels() {
       ui.menuStars.textContent = saveData.stars;
@@ -9760,18 +9793,14 @@
       const levelsTitleEl = document.getElementById('levels-title');
       if (levelsTitleEl) {
         levelsTitleEl.textContent =
-          selectedDifficulty === 'easy' ? '☀️ Easy School Run'
-          : selectedDifficulty === 'hard' ? '❄️ Late School Run'
-          : '🏁 Race';
+          selectedDifficulty === 'race' ? '🏁 Race' : '🏫 School Run';
       }
       updateMusicButtons();
       ui.levelList.innerHTML = '';
 
       LEVELS.forEach((lv, idx) => {
         const inBucket =
-          selectedDifficulty === 'easy' ? (lv.id >= 1 && lv.id <= 5)
-          : selectedDifficulty === 'hard' ? (lv.id >= 6 && lv.id <= 10)
-          : !!lv.isMountain;
+          selectedDifficulty === 'race' ? !!lv.isMountain : (lv.id >= 1 && lv.id <= 10);
         if (!inBucket || lv.hiddenInSelection) return;
 
         const cleared = saveData.clearedLevels.includes(lv.id);
@@ -9788,8 +9817,11 @@
 
         const best = saveData.bestTimes ? saveData.bestTimes[lv.id] : undefined;
         const prefix = lv.isJungle ? '🌴 ' : (lv.isCanyon ? '🏜️ ' : (lv.isMountainRace ? '🏁 ' : (lv.isMountain ? '🏔️ ' : (lv.isSnow ? `❄️ Lv ${lv.id}: ` : `Lv ${lv.id}: `))));
-        const medalIcon = lv.isMountainRace && saveData.raceBestMedal
-          ? (saveData.raceBestMedal === 1 ? '🥇' : (saveData.raceBestMedal === 2 ? '🥈' : '🥉'))
+        const raceMedal = lv.isMountainRace
+          ? ((saveData.raceBestMedals && saveData.raceBestMedals[lv.id]) || (lv.id === 12 ? saveData.raceBestMedal : 0))
+          : 0;
+        const medalIcon = raceMedal
+          ? (raceMedal === 1 ? '🥇' : (raceMedal === 2 ? '🥈' : '🥉'))
           : '';
         const reqBike = lv.requiresBike ? BIKE_CATALOG.find(b => b.id === lv.requiresBike) : null;
         const lockSub = needsPrev
@@ -9806,12 +9838,12 @@
           ? `<div class="level-reward">🔒 Locked</div><div class="level-time" style="color:#fde047;">${lockSub}</div>`
           : lv.isMountain
             ? `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : (lv.isMountainRace ? '🏁 4-Rider Race' : '⏱ Time Trial')}</div>`
-            : `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">⏱ ${lv.timeLimit}s</div>`;
+            : `<div class="level-reward">+${lv.rewardStars} ⭐</div><div class="level-time">${typeof best === 'number' ? `⚡ Best ${formatRunDuration(best)}` : `⏱ ${lv.timeLimit}s`}</div>`;
 
         btn.innerHTML = `
           <div class="level-left">
             <div class="level-name">
-              <span>${prefix}${lv.name}</span>
+              <span>${prefix}${lv.name}${medalIcon ? ` ${medalIcon}` : ''}</span>
               ${cleared && !isLocked ? '<span style="color:#4ade80;">✓</span>' : ''}
             </div>
           </div>
@@ -9843,6 +9875,7 @@
       LEVELS.forEach(lv => {
         if (lv.hiddenInSelection) return;
         const best = saveData.bestTimes ? saveData.bestTimes[lv.id] : undefined;
+        const bestChar = saveData.bestChars ? saveData.bestChars[lv.id] : undefined;
         const hasRec = typeof best === 'number' && isFinite(best);
         const row = document.createElement('div');
         row.className =
@@ -9871,8 +9904,11 @@
             <div class="hof-level-title">${title}</div>
             <div class="hof-level-sub">${sub}</div>
           </div>
-          <div class="hof-time-badge ${hasRec ? '' : 'empty'}">
-            ${hasRec ? `⚡ ${formatRunDuration(best)}` : 'Not completed'}
+          <div class="hof-right">
+            ${hasRec && bestChar ? `<span class="hof-char-badge">${bestChar}</span>` : ''}
+            <div class="hof-time-badge ${hasRec ? '' : 'empty'}">
+              ${hasRec ? `⚡ ${formatRunDuration(best)}` : 'Not completed'}
+            </div>
           </div>
         `;
         ui.hofList.appendChild(row);
@@ -10003,6 +10039,7 @@
       const safeIdx = (typeof idx === 'number' && idx >= 0 && idx < LEVELS.length) ? idx : 0;
       state.levelIndex = safeIdx;
       const cfg = LEVELS[safeIdx];
+      selectedDifficulty = cfg.isMountain ? 'race' : 'school';
       state.podiumScene = null;
       state.frontDoorOpenedSound = false;
       state.isMountain = !!cfg.isMountain;
@@ -10233,6 +10270,14 @@
       }
     }
 
+    function getNextSameModeLevel(levelIndex) {
+      const cur = LEVELS[levelIndex];
+      const next = LEVELS[levelIndex + 1];
+      if (!cur || !next || next.hiddenInSelection) return null;
+      if (!!next.isMountain !== !!cur.isMountain) return null;
+      return next;
+    }
+
     function finishLevel(won) {
       hideFingerHints('both');
       resetAllInputState();
@@ -10250,6 +10295,9 @@
       let isNewRecord = false;
       let racePlace = 1;
       let unlockedRaceNow = false;
+      let unlockedNextNow = false;
+      const nextSameLv = getNextSameModeLevel(state.levelIndex);
+      const nextWasLocked = !!(nextSameLv && isLevelLocked(nextSameLv));
 
       if (won) {
         const hadRaceUnlocked = saveData.clearedLevels.includes(11);
@@ -10273,6 +10321,13 @@
           if (racePlace <= 3) {
             if (!saveData.raceBestMedal || racePlace < saveData.raceBestMedal) {
               saveData.raceBestMedal = racePlace;
+            }
+            if (!saveData.raceBestMedals || typeof saveData.raceBestMedals !== 'object') {
+              saveData.raceBestMedals = {};
+            }
+            const prevMedal = saveData.raceBestMedals[cfg.id];
+            if (!prevMedal || racePlace < prevMedal) {
+              saveData.raceBestMedals[cfg.id] = racePlace;
             }
           }
 
@@ -10298,13 +10353,18 @@
           saveData.clearedLevels.push(cfg.id);
         }
         if (!saveData.bestTimes) saveData.bestTimes = {};
+        if (!saveData.bestChars) saveData.bestChars = {};
         const prevBest = saveData.bestTimes[cfg.id];
         if (typeof prevBest !== 'number' || elapsedSec < prevBest) {
           saveData.bestTimes[cfg.id] = Number(elapsedSec.toFixed(1));
+          saveData.bestChars[cfg.id] = getSelectedCharacter().name;
           isNewRecord = true;
         }
         if (cfg.id === 11 && !hadRaceUnlocked) {
           unlockedRaceNow = true;
+        }
+        if (nextWasLocked && nextSameLv && !isLevelLocked(nextSameLv)) {
+          unlockedNextNow = true;
         }
         persistSave();
         audio.win();
@@ -10335,13 +10395,19 @@
           ui.resultMsg.textContent = unlockedRaceNow
             ? 'Mountain Race & Grand Canyon Race are now unlocked!'
             : 'Great ride! Try Mountain Race or Grand Canyon Race next!';
+        } else if (cfg.id === 10) {
+          ui.resultEmoji.textContent = '🎓';
+          ui.resultTitle.textContent = 'School Run Complete!';
+          ui.resultMsg.textContent = 'All 10 School Run levels cleared! Try Race Mode next!';
         } else {
-          ui.resultEmoji.textContent = isNewRecord ? '🎆' : '🏆';
+          ui.resultEmoji.textContent = (unlockedNextNow || isNewRecord) ? '🎆' : '🏆';
           ui.resultTitle.textContent = 'Made It On Time!';
-          ui.resultMsg.textContent = '';
+          ui.resultMsg.textContent = unlockedNextNow && nextSameLv
+            ? `Lv ${nextSameLv.id}: ${nextSameLv.name} is now unlocked!`
+            : '';
         }
 
-        if (isNewRecord || unlockedRaceNow || (cfg.isMountainRace && racePlace <= 3)) {
+        if (isNewRecord || unlockedRaceNow || unlockedNextNow || cfg.id === 10 || (cfg.isMountainRace && racePlace <= 3)) {
           state.fireworksActive = true;
           state.fireworkSpawnTimer = 0.25;
           ui.resultOverlay.classList.add('fireworks-mode');
@@ -10369,9 +10435,13 @@
         triggerHaptic('success');
       }
 
-      ui.resNewRecord.classList.toggle('hidden', !isNewRecord && !unlockedRaceNow);
+      ui.resNewRecord.classList.toggle('hidden', !isNewRecord && !unlockedRaceNow && !unlockedNextNow);
       if (unlockedRaceNow) {
-        ui.resNewRecord.textContent = '🏁 Mountain Race Unlocked!';
+        ui.resNewRecord.textContent = '🏁 Races Unlocked!';
+      } else if (unlockedNextNow && nextSameLv) {
+        ui.resNewRecord.textContent = nextSameLv.id === 6
+          ? '❄️ Winter Unlocked: Lv 6!'
+          : `🔓 Unlocked Lv ${nextSameLv.id}: ${nextSameLv.name}!`;
       } else {
         ui.resNewRecord.textContent = '🎆 New Course Record!';
       }
@@ -10385,10 +10455,9 @@
       }
       ui.resStars.textContent = won ? `+${earned} ⭐` : '0 ⭐';
 
-      const nextIdx = state.levelIndex + 1;
-      const nextLv = LEVELS[nextIdx];
+      const nextLv = nextSameLv;
       const nextLocked = nextLv && isLevelLocked(nextLv);
-      const showNext = won && !!nextLv && !nextLv.hiddenInSelection && !nextLocked;
+      const showNext = won && !!nextLv && !nextLocked;
       ui.btnResNext.classList.toggle('hidden', !showNext);
 
       ui.resultMsg.classList.toggle('hidden', !ui.resultMsg.textContent);
@@ -10534,15 +10603,25 @@
       renderShop();
       ui.shopOverlay.classList.remove('hidden');
     });
+    const btnDiffShop = document.getElementById('btn-diff-shop');
+    const btnLevelsShop = document.getElementById('btn-levels-shop');
+    [btnDiffShop, btnLevelsShop].forEach(btn => {
+      if (btn) {
+        btn.addEventListener('click', () => {
+          audio.unlock();
+          renderShop();
+          ui.shopOverlay.classList.remove('hidden');
+        });
+      }
+    });
     ui.btnCloseShop.addEventListener('click', () => {
       ui.shopOverlay.classList.add('hidden');
       renderMenuLevels();
       if (state.mode === 'result') {
         ui.resultOverlay.classList.remove('hidden');
-        const nextIdx = state.levelIndex + 1;
-        const nextLv = LEVELS[nextIdx];
+        const nextLv = getNextSameModeLevel(state.levelIndex);
         const nextLocked = nextLv && isLevelLocked(nextLv);
-        ui.btnResNext.classList.toggle('hidden', !(state.lastRunWon && !!nextLv && !nextLv.hiddenInSelection && !nextLocked));
+        ui.btnResNext.classList.toggle('hidden', !(state.lastRunWon && !!nextLv && !nextLocked));
         if (!state.lastRunWon && ui.btnResShop) {
           const hasMtb = saveData.ownedBikes && saveData.ownedBikes.includes('mountain_pro');
           ui.btnResShop.classList.toggle('hidden', !!hasMtb);
@@ -10574,7 +10653,8 @@
 
     bindTapButton(ui.btnResRetry, () => startLevel(state.levelIndex));
     bindTapButton(ui.btnResNext, () => {
-      if (state.levelIndex + 1 < LEVELS.length) startLevel(state.levelIndex + 1);
+      const nextLv = getNextSameModeLevel(state.levelIndex);
+      if (nextLv) startLevel(state.levelIndex + 1);
       else returnToMenu();
     });
     const btnOpenLevels = document.getElementById('btn-open-levels');
@@ -10607,6 +10687,14 @@
           saveData.selectedChar = ch.id;
           persistSave();
           renderCharacterSelect();
+          if (charOverlay) charOverlay.classList.add('hidden');
+          if (diffOverlay) {
+            if (diffStarsEl) diffStarsEl.textContent = saveData.stars;
+            diffOverlay.classList.remove('hidden');
+          } else {
+            renderMenuLevels();
+            if (levelsOverlay) levelsOverlay.classList.remove('hidden');
+          }
         });
         charSelectGrid.appendChild(btn);
       });
@@ -10621,8 +10709,7 @@
     }
     const diffOverlay = document.getElementById('difficulty-overlay');
     const diffStarsEl = document.getElementById('diff-stars');
-    const btnDiffEasy = document.getElementById('btn-diff-easy');
-    const btnDiffHard = document.getElementById('btn-diff-hard');
+    const btnDiffSchool = document.getElementById('btn-diff-school');
     const btnDiffRace = document.getElementById('btn-diff-race');
     const btnCloseDiff = document.getElementById('btn-close-diff');
 
@@ -10634,8 +10721,7 @@
       if (levelsOverlay) levelsOverlay.classList.remove('hidden');
     }
 
-    if (btnDiffEasy) btnDiffEasy.addEventListener('click', () => openDifficultyLevels('easy'));
-    if (btnDiffHard) btnDiffHard.addEventListener('click', () => openDifficultyLevels('hard'));
+    if (btnDiffSchool) btnDiffSchool.addEventListener('click', () => openDifficultyLevels('school'));
     if (btnDiffRace) btnDiffRace.addEventListener('click', () => openDifficultyLevels('race'));
 
     if (btnCharContinue && charOverlay && diffOverlay) {
@@ -10691,9 +10777,12 @@
       btnResetSave.addEventListener('click', () => {
         if (!window.confirm('Reset all stars, gear, and Hall of Fame records?')) return;
         saveData = {
-          stars: 50,
+          stars: 5,
           clearedLevels: [],
           bestTimes: {},
+          bestChars: {},
+          raceBestMedals: {},
+          raceBestMedal: 0,
           ownedBikes: ['red_cruiser'],
           equippedBike: 'red_cruiser',
           ownedHair: ['short_brown'],

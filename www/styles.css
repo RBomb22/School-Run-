@@ -160,6 +160,20 @@
       flex-wrap: wrap;
     }
 
+    .menu-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-shop-btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+
     .star-pill {
       display: inline-flex;
       align-items: center;
@@ -592,6 +606,24 @@
       background: rgba(51, 65, 85, 0.35);
       border-color: rgba(100, 116, 139, 0.35);
       font-size: 12px;
+    }
+
+    .hof-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hof-char-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(51, 65, 85, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
     }
 
     .record-pill {
